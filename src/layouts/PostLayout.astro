@@ -2,7 +2,6 @@
 import '../styles/prose.css';
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import { getRelativeLocaleUrl } from 'astro:i18n';
 import FormattedDate from '../components/FormattedDate.astro';
 import PostComments from '../components/PostComments.astro';
 import Sidebar from '../components/Sidebar.astro';
@@ -25,7 +24,6 @@ interface Props {
 	part?: number;
 	prev?: Post;
 	next?: Post;
-	activeNav?: 'series' | 'about';
 	// Language of the file being shown and the languages that have their own file
 	contentLang?: Lang;
 	translations?: Lang[];
@@ -44,7 +42,6 @@ const {
 	part,
 	prev,
 	next,
-	activeNav = 'series',
 	contentLang,
 	translations,
 } = Astro.props;
@@ -59,7 +56,7 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 	title={title}
 	description={description}
 	image={heroImage}
-	activeNav={activeNav}
+	activeNav="series"
 	contentLang={contentLang}
 	translations={translations}
 >
@@ -83,9 +80,7 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 											{series.ancestors.map((parent) => (
 												<a href={parent.url}>{parent.title}</a>
 											))}
-											<a href={series.url}>
-												{t('level.chapter')} {series.position}: {series.entry.data.title}
-											</a>
+											<a href={series.url}>{series.entry.data.title}</a>
 											<a href={series.url}>
 												{t('post.part')} {part}/{series.posts.length}
 											</a>
@@ -100,14 +95,14 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 							{
 								pubDate && (
 									<div class="post-footer d-flex align-items-center flex-column flex-sm-row">
-										<a href={getRelativeLocaleUrl(lang, 'about')} class="author d-flex align-items-center flex-wrap">
+										<div class="author d-flex align-items-center flex-wrap">
 											<div class="avatar">
 												<img src={authorAvatar} alt="" class="img-fluid" />
 											</div>
 											<div class="title">
 												<span>{author}</span>
 											</div>
-										</a>
+										</div>
 										<div class="d-flex align-items-center flex-wrap">
 											<div class="date">
 												<i class="icon-clock" />
@@ -179,7 +174,4 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 			<Sidebar series={series} current={part} />
 		</div>
 	</div>
-
-	<!-- Full-width content under the article and sidebar, e.g. the contact block on the About page -->
-	<slot name="after" />
 </MainLayout>

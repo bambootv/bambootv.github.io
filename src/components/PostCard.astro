@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getLang } from '../i18n/ui';
 import { type Post, getRelativeTime } from '../lib/posts';
 import FormattedDate from './FormattedDate.astro';
@@ -9,17 +8,15 @@ interface Props {
 	post: Post;
 	// Shown in the theme's category slot instead of the series name, e.g. "Bài 2"
 	label?: string;
-	// Extra attributes for the card, e.g. sort keys on the posts page
-	[attribute: `data-${string}`]: string | number | undefined;
 }
 
-const { post, label, ...attributes } = Astro.props;
+const { post, label } = Astro.props;
 const { title, description, pubDate, heroImage, author, authorAvatar, commentCount } = post.entry.data;
 const lang = getLang(Astro.currentLocale);
 const hasComments = commentCount !== undefined;
 ---
 
-<div class="post col-xl-6" {...attributes}>
+<div class="post col-xl-6">
 	{
 		heroImage && (
 			<div class="post-thumbnail">
@@ -41,12 +38,12 @@ const hasComments = commentCount !== undefined;
 		</a>
 		<p class="text-muted">{description}</p>
 		<footer class="post-footer d-flex align-items-center">
-			<a href={getRelativeLocaleUrl(lang, 'about')} class="author d-flex align-items-center flex-wrap">
+			<div class="author d-flex align-items-center flex-wrap">
 				<div class="avatar">
 					<img src={authorAvatar} alt="" class="img-fluid" />
 				</div>
 				<div class="title"><span>{author}</span></div>
-			</a>
+			</div>
 			<div class:list={['date', { 'meta-last': !hasComments }]}>
 				<i class="icon-clock"></i>
 				<time datetime={pubDate.toISOString()}>{getRelativeTime(pubDate, lang)}</time>
