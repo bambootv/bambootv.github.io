@@ -3,6 +3,7 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
+import rehypeFigure from './src/lib/rehype-figure.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,17 +12,18 @@ export default defineConfig({
 		defaultLocale: 'vi',
 		locales: ['vi', 'en'],
 		routing: {
-			prefixDefaultLocale: false,
+			prefixDefaultLocale: true,
 		},
 	},
-	// The posts page became /random/
-	redirects: {
-		'/blog': '/random/',
-		'/en/blog': '/en/random/',
+	markdown: {
+		// Lone images in posts get a caption (applies to .mdx too)
+		rehypePlugins: [rehypeFigure],
 	},
 	integrations: [
 		mdx(),
 		sitemap({
+			// The root only redirects to /vi/ or /en/
+			filter: (page) => page !== 'https://bambootv.github.io/',
 			i18n: {
 				defaultLocale: 'vi',
 				locales: { vi: 'vi-VN', en: 'en-US' },

@@ -29,4 +29,4 @@ Một phút để hiểu vì sao quỹ dự phòng nên là việc đầu tiên.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Quỹ dự phòng: lớp đệm đầu tiên](/tai-chinh/series/tiet-kiem-va-dau-tu/quy-du-phong/).
+Muốn hiểu kỹ hơn thì đọc bài [Quỹ dự phòng: lớp đệm đầu tiên](/vi/tai-chinh/series/tiet-kiem-va-dau-tu/quy-du-phong/).

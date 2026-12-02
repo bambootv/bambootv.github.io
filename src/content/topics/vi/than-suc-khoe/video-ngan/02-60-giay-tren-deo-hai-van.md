@@ -29,4 +29,4 @@ Một tiếng leo đèo, rút gọn còn một phút.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Đèo Hải Vân và phố Hội](/than-suc-khoe/series/dap-xe-xuyen-viet/deo-hai-van-hoi-an/).
+Muốn hiểu kỹ hơn thì đọc bài [Đèo Hải Vân và phố Hội](/vi/than-suc-khoe/series/dap-xe-xuyen-viet/deo-hai-van-hoi-an/).

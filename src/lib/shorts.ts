@@ -1,6 +1,6 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { type ShortSource, shorts } from '../data/shorts';
-import type { Lang } from '../i18n/ui';
+import { type Lang, pagePath } from '../i18n/ui';
 import { type SeriesRef, getTopics } from './posts';
 
 export interface Short {
@@ -41,7 +41,7 @@ export async function getShorts(lang: Lang): Promise<Short[]> {
 			id,
 			title: short.title,
 			channel: short.channel,
-			url: getRelativeLocaleUrl(lang, `random/${id}`),
+			url: getRelativeLocaleUrl(lang, pagePath('shorts', lang, id)),
 			source: `https://www.youtube.com/shorts/${id}`,
 			place: findPlace(short),
 		};

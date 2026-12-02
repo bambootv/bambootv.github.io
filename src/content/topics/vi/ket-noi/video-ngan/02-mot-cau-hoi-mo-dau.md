@@ -29,4 +29,4 @@ Thay "Dạo này thế nào?" bằng một câu hỏi khác.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Bắt chuyện với người lạ](/ket-noi/series/ky-nang-giao-tiep/bat-chuyen-voi-nguoi-la/).
+Muốn hiểu kỹ hơn thì đọc bài [Bắt chuyện với người lạ](/vi/ket-noi/series/ky-nang-giao-tiep/bat-chuyen-voi-nguoi-la/).

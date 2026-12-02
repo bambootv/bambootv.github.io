@@ -1,4 +1,4 @@
-// UI strings for both languages. Vietnamese is served at `/`, English at `/en/`.
+// UI strings for both languages. Vietnamese is served at `/vi/`, English at `/en/`.
 
 export const languages = {
   vi: "VI",
@@ -38,9 +38,10 @@ const vi = {
   "home.newsletter.placeholder": "Nhập địa chỉ email của bạn",
   "home.newsletter.submit": "Đăng ký",
   "nav.home": "Trang chủ",
-  "nav.topics": "Chủ đề",
-  "nav.series": "Loạt bài",
-  "nav.random": "Ngẫu nhiên",
+  "nav.map": "Bản đồ",
+  "nav.series": "Chủ đề",
+  "nav.shorts": "Video ngắn",
+  "nav.projects": "Dự án",
   "short.prev": "Video trước",
   "short.next": "Video kế tiếp",
   "short.mute": "Tắt tiếng",
@@ -54,13 +55,19 @@ const vi = {
   "post.next": "Bài sau",
   "post.fallback":
     "Bài này chưa có bản tiếng Việt. Đang hiển thị bản tiếng Anh.",
-  "level.topic": "Chủ đề",
-  "level.series": "Loạt bài",
-  "count.series": "loạt bài",
+  "post.readTime": "phút đọc",
+  "post.save": "Lưu bài",
+  "post.share": "Chia sẻ",
+  "post.views": "lượt xem",
+  "post.comments": "bình luận",
+  "series.inThis": "Trong chủ đề này",
+  "level.topic": "Lĩnh vực",
+  "level.series": "Chủ đề",
+  "count.oneSeries": "chủ đề",
+  "count.series": "chủ đề",
   "count.post": "bài",
   "count.posts": "bài",
-  "series.inThis": "Trong loạt bài này",
-  "footer.rights": "Đã đăng ký bản quyền.",
+  "footer.license": "Bài viết dùng giấy phép",
   "404.title": "Không tìm thấy trang",
   "404.lead": "Trang bạn tìm không tồn tại.",
   "404.hint": "Có thể trang đã bị chuyển đi hoặc xoá.",
@@ -69,35 +76,38 @@ const vi = {
 
 const en: Record<keyof typeof vi, string> = {
   "site.description":
-    "Bamboo's blog about work, inner calm and connecting with people: web development, cycling across Vietnam, good books and small habits.",
+    "Bamboo's blog about working, cultivating the mind and connecting with people: web development, cycling across Vietnam, good books and small habits.",
   "home.hero.title":
-    "Learning a craft, cycling across Vietnam and practising calm",
-  "home.hero.cta": "Explore the topics",
-  "home.hero.scroll": "Scroll Down",
-  "home.intro.title": "Hi, I'm Bamboo",
+    "Today is the youngest you will ever be for the rest of your life!",
+  "home.hero.cta": "Let's explore together",
+  "home.hero.scroll": "Scroll down",
+  "home.intro.title": "Hi, you can call me Bamboo.",
   "home.intro.text":
-    "I'm a <strong>web developer</strong> learning to go fullstack, someone who loves <strong>cycling across Vietnam</strong>, and someone learning to slow down. This blog records the three things I care about most: <strong>doing</strong> good work, keeping a <strong>calm mind</strong>, and <strong>connecting</strong> with the people around me.",
+    "I work as a programmer, once rode in Cycling Across Vietnam, and I'm learning to slow down. I hope this little corner of the internet can become a bigger point of contact between us.",
   "home.shortcut.mind.title": "It's all just thoughts",
   "home.shortcut.mind.text":
     "Where you place your mind is where your life will be.",
   "home.shortcut.do.title": "Go and do something",
   "home.shortcut.do.text":
-    "Each day, are you more of a producer or a consumer?",
+    "Each day, do you usually play the producer or the consumer?",
   "home.shortcut.people.title": "Humans are herd animals",
-  "home.shortcut.people.text": "What if you lived alone on this Earth?",
-  "home.divider.text": "Stay calm, and no one will dare look down on you.",
+  "home.shortcut.people.text":
+    "If you lived all alone on this Earth, how would you live?",
+  "home.divider.text":
+    "If one day you feel this life no longer has meaning, that is the day you stopped creating value.",
   "home.divider.cta": "Read more",
-  "home.latest.title": "Latest from the blog",
+  "home.latest.title": "New on the blog",
   "home.latest.lead": "The most recent posts.",
   "home.newsletter.title": "Get new posts by email",
   "home.newsletter.lead":
-    "Whenever there's a new post on programming, cycling or self-cultivation, I'll send a short email. No ads, unsubscribe any time.",
-  "home.newsletter.placeholder": "Type your email address",
+    "Whenever there's a new post, you'll get an email.",
+  "home.newsletter.placeholder": "Enter your email address",
   "home.newsletter.submit": "Subscribe",
   "nav.home": "Home",
-  "nav.topics": "Topics",
-  "nav.series": "Series",
-  "nav.random": "Random",
+  "nav.map": "Map",
+  "nav.series": "Topics",
+  "nav.shorts": "Shorts",
+  "nav.projects": "Projects",
   "short.prev": "Previous video",
   "short.next": "Next video",
   "short.mute": "Mute",
@@ -105,23 +115,29 @@ const en: Record<keyof typeof vi, string> = {
   "short.source": "Watch on YouTube",
   "short.share": "Share",
   "short.copied": "Link copied",
-  "post.updated": "Last updated on",
+  "post.updated": "Last updated",
   "post.part": "Part",
-  "post.prev": "Previous Post",
-  "post.next": "Next Post",
+  "post.prev": "Previous post",
+  "post.next": "Next post",
   "post.fallback":
     "This post is not available in English yet. Showing the Vietnamese version.",
-  "level.topic": "Topic",
-  "level.series": "Series",
-  "count.series": "series",
+  "post.readTime": "min read",
+  "post.save": "Save",
+  "post.share": "Share",
+  "post.views": "views",
+  "post.comments": "comments",
+  "series.inThis": "In this topic",
+  "level.topic": "Area",
+  "level.series": "Topic",
+  "count.oneSeries": "topic",
+  "count.series": "topics",
   "count.post": "post",
   "count.posts": "posts",
-  "series.inThis": "In this series",
-  "footer.rights": "All rights reserved.",
-  "404.title": "Page Not Found",
-  "404.lead": "The page you are looking for doesn't exist.",
-  "404.hint": "It might have been moved or deleted.",
-  "404.home": "Back to Home",
+  "footer.license": "Posts licensed under",
+  "404.title": "Page not found",
+  "404.lead": "The page you are looking for does not exist.",
+  "404.hint": "It may have been moved or deleted.",
+  "404.home": "Back to home",
 };
 
 export const ui = { vi, en };
@@ -138,19 +154,41 @@ export function useTranslations(lang: Lang) {
   return (key: UIKey) => ui[lang][key];
 }
 
-// "2 loạt bài" / "1 post", "4 posts"
+// "2 chủ đề" / "1 topic", "4 posts"
 export function useCounts(lang: Lang) {
   const t = useTranslations(lang);
   return {
-    series: (n: number) => `${n} ${t("count.series")}`,
+    series: (n: number) => `${n} ${t(n === 1 ? "count.oneSeries" : "count.series")}`,
     posts: (n: number) => `${n} ${t(n === 1 ? "count.post" : "count.posts")}`,
   };
 }
 
-// '/en/series/mobile-app/' -> 'series/mobile-app/', '/random/' -> 'random/'
+// '/en/shorts/abc/' -> 'shorts/abc/', '/vi/video-ngan/' -> 'video-ngan/'
 export function stripLocale(pathname: string): string {
   const [, first, ...rest] = pathname.split("/");
-  return first !== defaultLang && first in languages
-    ? rest.join("/")
-    : pathname.slice(1);
+  return first in languages ? rest.join("/") : pathname.slice(1);
+}
+
+// Top-level pages, with their URL segment in each language: '/vi/ban-do/' and '/en/map/' are one page.
+// The Vietnamese page lives in src/pages/vi/<vi>/, its English wrapper in src/pages/en/<en>/.
+export const pages = {
+  map: { vi: "ban-do", en: "map" },
+  series: { vi: "chu-de", en: "topics" },
+  shorts: { vi: "video-ngan", en: "shorts" },
+  projects: { vi: "du-an", en: "projects" },
+} as const satisfies Record<string, Record<Lang, string>>;
+
+export type PageKey = keyof typeof pages;
+
+// pagePath('shorts', 'en', 'abc') -> 'shorts/abc', for getRelativeLocaleUrl
+export function pagePath(key: PageKey, lang: Lang, rest = ""): string {
+  return [pages[key][lang], rest].filter(Boolean).join("/");
+}
+
+// A path without its locale, moved to another language: 'video-ngan/abc/' -> 'shorts/abc/'.
+// Paths that don't start with a page segment (topics, series, posts) stay as they are.
+export function translatePath(path: string, from: Lang, to: Lang): string {
+  const [first, ...rest] = path.split("/");
+  const page = Object.values(pages).find((slugs) => slugs[from] === first);
+  return page ? [page[to], ...rest].join("/") : path;
 }

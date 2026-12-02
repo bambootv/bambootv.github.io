@@ -1,6 +1,6 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { type Lang, defaultLang, locales } from '../i18n/ui';
+import { type Lang, defaultLang, locales, pages } from '../i18n/ui';
 
 // Content ids mirror the folders in `src/content/topics/`, always three levels deep:
 //   topic   <lang>/<topic>
@@ -69,7 +69,7 @@ const routeOf = (path: string) => {
 };
 
 // Top-level URL segments that already mean something, so a topic can't use them
-const RESERVED = ['blog', 'random', 'topics', 'series', 'img', 'css', 'js', 'fonts', ...locales];
+const RESERVED = [...Object.values(pages).flatMap((slugs) => Object.values(slugs)), 'img', 'css', 'js', 'fonts', ...locales];
 
 // Own language first, then the default language, then whatever exists.
 function pick<T extends { id: string }>(candidates: T[], lang: Lang) {

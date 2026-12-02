@@ -29,4 +29,4 @@ Một phút cho một mẹo giữ tiền lại trong ví.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Chờ 24 giờ trước khi mua](/tai-chinh/series/quan-ly-thu-chi/cho-24-gio/).
+Muốn hiểu kỹ hơn thì đọc bài [Chờ 24 giờ trước khi mua](/vi/tai-chinh/series/quan-ly-thu-chi/cho-24-gio/).

@@ -1,16 +1,161 @@
-/* Styles for Markdown content rendered inside the theme's `.post-body`.
-   The vendored theme only styles headings and paragraphs there. */
+/* Styles for the post page: the Medium-style header and the Markdown body inside the theme's `.post-body`.
+   The font stays the theme's Open Sans; sizes, line length, spacing and colours follow Medium. */
+
+/* Reading view: one centred column about 680px wide, as on Medium (the row's col-12 would be full width) */
+.blog-post.post-reading {
+	max-width: 710px;
+	margin: 0 auto;
+}
+
+/* Header: chips, title, subtitle, byline, action bar ---------------------- */
+
+.blog-post .post-header {
+	margin-bottom: 32px;
+}
+
+.blog-post .post-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 20px;
+}
+
+.blog-post .post-chips a {
+	padding: 4px 12px;
+	border: 1px solid #e6e6e6;
+	border-radius: 100px;
+	color: #242424;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	text-decoration: none;
+	transition: border-color 0.2s;
+}
+
+.blog-post .post-chips a:hover {
+	border-color: #242424;
+}
+
+.blog-post .post-header h1 {
+	margin: 0;
+	color: #242424;
+	font-size: 2.625rem;
+	font-weight: 700;
+	line-height: 1.24;
+	letter-spacing: -0.016em;
+}
+
+.blog-post .post-subtitle {
+	margin: 12px 0 0;
+	color: #6b6b6b;
+	font-size: 1.375rem;
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+.blog-post .post-byline {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 28px;
+	font-size: 0.875rem;
+	line-height: 1.45;
+}
+
+.blog-post .post-byline-avatar {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.blog-post .post-byline-author {
+	color: #242424;
+	font-weight: 600;
+}
+
+.blog-post .post-byline-info {
+	display: flex;
+	flex-wrap: wrap;
+	color: #6b6b6b;
+}
+
+.blog-post .post-byline-info > * + *::before {
+	content: '·';
+	margin: 0 6px;
+}
+
+.blog-post .post-actions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 28px;
+	padding: 6px 8px;
+	border-top: 1px solid #f2f2f2;
+	border-bottom: 1px solid #f2f2f2;
+	color: #6b6b6b;
+	font-size: 0.875rem;
+}
+
+.blog-post .post-actions > div {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+}
+
+.blog-post .post-actions a,
+.blog-post .post-actions span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.blog-post .post-actions a:hover {
+	color: #242424;
+}
+
+.blog-post .post-actions .fa {
+	font-size: 1.15rem;
+}
+
+@media (max-width: 575.98px) {
+	.blog-post .post-header h1 {
+		font-size: 2rem;
+	}
+
+	.blog-post .post-subtitle {
+		font-size: 1.125rem;
+	}
+}
+
+/* Cover image, below the header as on Medium */
 
 .blog-post .post-thumbnail img {
 	height: auto;
+	margin-bottom: 0;
 }
 
-/* Markdown can't add the theme's `.lead` class, so the opening paragraph gets its look */
-.blog-post .post-body > p:first-child:not(.lead) {
-	font-size: 1.3rem;
-	font-weight: 300;
-	line-height: 1.5;
-	color: inherit;
+/* Body --------------------------------------------------------------------- */
+
+.blog-post .post-body {
+	margin-top: 40px;
+	color: #242424;
+	font-size: 1.125rem;
+	line-height: 1.75;
+	word-break: break-word;
+}
+
+.blog-post .post-body p:not(.lead),
+.blog-post .post-body li {
+	font-size: 1em;
+	line-height: 1.75;
+	color: #242424;
+}
+
+.blog-post .post-body p {
+	margin: 0 0 1.6em;
 }
 
 .blog-post .post-body h2,
@@ -18,14 +163,42 @@
 .blog-post .post-body h4,
 .blog-post .post-body h5,
 .blog-post .post-body h6 {
-	margin: 1.6em 0 0.6em;
+	margin: 1.9em 0 0.5em;
+	color: #242424;
+	font-weight: 700;
+	letter-spacing: -0.016em;
+}
+
+.blog-post .post-body h2 {
+	font-size: 1.4em;
+	line-height: 1.3;
+}
+
+.blog-post .post-body h3 {
+	font-size: 1.15em;
+	line-height: 1.35;
+}
+
+.blog-post .post-body h4,
+.blog-post .post-body h5,
+.blog-post .post-body h6 {
+	font-size: 1em;
+	line-height: 1.4;
+}
+
+/* A heading straight after the cover image or another heading needs no extra gap */
+.blog-post .post-body > :first-child {
+	margin-top: 0;
 }
 
 .blog-post .post-body ul,
 .blog-post .post-body ol {
-	margin-bottom: 30px;
-	line-height: 1.7em;
-	color: #555;
+	margin: 0 0 1.6em;
+	padding-left: 1.6em;
+}
+
+.blog-post .post-body li + li {
+	margin-top: 0.5em;
 }
 
 .blog-post .post-body li p {
@@ -37,19 +210,34 @@
 	height: auto;
 }
 
+/* Images on their own line become figures with a caption (src/lib/rehype-figure.mjs) */
+.blog-post .post-body figure {
+	margin: 2.2em 0;
+}
+
+.blog-post .post-body figure img {
+	display: block;
+	margin: 0 auto;
+}
+
+.blog-post .post-body figcaption {
+	margin-top: 10px;
+	color: #6b6b6b;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	text-align: center;
+}
+
 .blog-post .post-body a {
+	color: inherit;
 	text-decoration: underline;
 }
 
 .blog-post .post-body blockquote {
-	margin-bottom: 30px;
-	padding: 20px;
-	border: 1px solid #eee;
-	border-left: 6px solid #eee;
-	border-top-right-radius: 5px;
-	border-bottom-right-radius: 5px;
-	font-size: 1.05em;
-	line-height: 1.7em;
+	margin: 0 0 1.6em;
+	padding-left: 20px;
+	border-left: 3px solid #242424;
+	font-style: italic;
 }
 
 .blog-post .post-body blockquote p:last-child {
@@ -57,34 +245,36 @@
 }
 
 .blog-post .post-body pre {
-	margin-bottom: 30px;
-	padding: 1.2em 1.4em;
-	border-radius: 6px;
-	font-size: 0.9em;
+	margin: 0 0 1.6em;
+	padding: 1.4em 1.6em;
+	border-radius: 4px;
+	background: #f9f9f9;
+	font-size: 0.85em;
 	line-height: 1.6;
 	overflow-x: auto;
 }
 
 .blog-post .post-body :not(pre) > code {
-	padding: 2px 6px;
+	padding: 2px 5px;
 	border-radius: 3px;
-	background: #f4f4f4;
-	color: #c7254e;
-	font-size: 0.9em;
+	background: #f2f2f2;
+	color: #242424;
+	font-size: 0.85em;
 }
 
 .blog-post .post-body table {
 	display: block;
 	width: 100%;
-	margin-bottom: 30px;
+	margin-bottom: 1.6em;
 	border-collapse: collapse;
+	font-size: 0.9em;
 	overflow-x: auto;
 }
 
 .blog-post .post-body th,
 .blog-post .post-body td {
 	padding: 8px 12px;
-	border: 1px solid #ddd;
+	border: 1px solid #e6e6e6;
 }
 
 .blog-post .post-body th {
@@ -92,7 +282,92 @@
 }
 
 .blog-post .post-body hr {
-	margin: 40px 0;
+	margin: 2.5em 0;
+}
+
+/* Tags at the end of the post: grey pills, as on Medium */
+.blog-post .post-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 40px;
+}
+
+.blog-post .post-tags .tag {
+	margin: 0;
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 100px;
+	background: #f2f2f2;
+	color: #242424;
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.43;
+	text-transform: none;
+}
+
+.blog-post .post-tags .tag:hover {
+	background: #e6e6e6;
+	color: #242424;
+}
+
+/* The series list at the end of a post, above prev/next */
+.blog-post .post-series {
+	margin-top: 48px;
+	padding: 24px 28px;
+	border: 1px solid #f2f2f2;
+	border-radius: 4px;
+}
+
+.blog-post .post-series-head span {
+	display: block;
+	color: #6b6b6b;
+	font-size: 0.8125rem;
+}
+
+.blog-post .post-series-head a {
+	color: #242424;
+	font-size: 1.25rem;
+	font-weight: 700;
+	letter-spacing: -0.016em;
+	text-decoration: none;
+}
+
+.blog-post .post-series ol {
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.blog-post .post-series li {
+	display: flex;
+	gap: 12px;
+	padding: 6px 0;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+.blog-post .post-series-part {
+	flex: 0 0 1.5em;
+	color: #a8a8a8;
+	text-align: right;
+}
+
+.blog-post .post-series li a {
+	color: #6b6b6b;
+	text-decoration: none;
+}
+
+.blog-post .post-series li a:hover,
+.blog-post .post-series-head a:hover {
+	color: #242424;
+	text-decoration: underline;
+}
+
+.blog-post .post-series li.current,
+.blog-post .post-series li.current .post-series-part {
+	color: #242424;
+	font-weight: 600;
 }
 
 /* Short vertical video (9:16, like YouTube Shorts) inside a post.

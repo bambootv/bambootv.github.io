@@ -1,6 +1,6 @@
 # Bamboo Blog
 
-Blog cá nhân dựng bằng [Astro](https://astro.build), xuất ra file tĩnh và chạy trên GitHub Pages tại <https://bambootv.github.io>. Giao diện dùng theme Bootstrap Blog (Bootstrap Temple). Nội dung song ngữ: tiếng Việt ở `/`, tiếng Anh ở `/en/`.
+Blog cá nhân dựng bằng [Astro](https://astro.build), xuất ra file tĩnh và chạy trên GitHub Pages tại <https://bambootv.github.io>. Giao diện dùng theme Bootstrap Blog (Bootstrap Temple). Nội dung song ngữ: tiếng Việt ở `/vi/`, tiếng Anh ở `/en/`. Vào `/` thì tự chuyển sang `/vi/` hoặc `/en/`: theo lựa chọn VI/EN lần trước, chưa chọn thì theo ngôn ngữ trình duyệt (có tiếng Việt → `/vi/`, còn lại → `/en/`).
 
 ## Lệnh
 
@@ -16,59 +16,64 @@ Sau khi sửa `src/content.config.ts` hoặc đổi tên thư mục nội dung, 
 
 Push lên nhánh `deployment` thì GitHub Actions tự build và deploy (`.github/workflows/deploy.yml`).
 
-## Nội dung: chủ đề → loạt bài → bài viết
+## Nội dung: lĩnh vực → chủ đề → bài viết
 
-Cố định ba cấp: chủ đề và loạt bài là thư mục có `index.md`, bài viết là file đánh số trong thư mục loạt bài.
+Cố định ba cấp: lĩnh vực và chủ đề là thư mục có `index.md`, bài viết là file đánh số trong thư mục chủ đề.
 
 ```
 src/content/topics/
   vi/
-    than-suc-khoe/                   chủ đề (topic)
+    than-suc-khoe/                   lĩnh vực (topic)
       index.md
-      dap-xe-xuyen-viet/             loạt bài (series)
+      dap-xe-xuyen-viet/             chủ đề (series)
         index.md
-        01-chon-xe-va-do-nghe.md     Bài 1 của loạt bài
+        01-chon-xe-va-do-nghe.md     Bài 1 của chủ đề
         02-luyen-the-luc-truoc-chuyen-di.md     Bài 2
     tam-thuc/
   en/                                bản dịch, chỉ tạo khi có (xem "Bản tiếng Anh")
 ```
 
-Sáu chủ đề, nở dần từ trong ra ngoài theo `order`: Trí tuệ (`tri-tue`), Tâm thức (`tam-thuc`), Thân - Sức khoẻ (`than-suc-khoe`), Công việc (`cong-viec`), Kết nối (`ket-noi`), Tài chính (`tai-chinh`).
+Sáu lĩnh vực, nở dần từ trong ra ngoài theo `order`: Trí tuệ (`tri-tue`), Tâm thức (`tam-thuc`), Thân - Sức khoẻ (`than-suc-khoe`), Công việc (`cong-viec`), Kết nối (`ket-noi`), Tài chính (`tai-chinh`).
 
 | Đường dẫn | Trang |
 |---|---|
-| `/` | Trang chủ; ba khối featured là ba shortcut cố định (xem "Ba shortcut ở trang chủ") |
-| `/topics/` | Mọi chủ đề (menu "Chủ đề"), mỗi chủ đề một cụm: hàng link loạt bài và năm bài mới nhất theo `pubDate` |
-| `/series/` | Mọi loạt bài của mọi chủ đề (menu "Loạt bài") |
-| `/than-suc-khoe/series/` | Một chủ đề và các loạt bài của nó |
-| `/than-suc-khoe/series/dap-xe-xuyen-viet/` | Một loạt bài và các bài |
-| `/than-suc-khoe/series/dap-xe-xuyen-viet/chon-xe-va-do-nghe/` | Một bài viết |
-| `/random/` | Lưới video ngắn (menu "Ngẫu nhiên"), xáo lại mỗi lần mở; `/blog/` cũ chuyển hướng về đây |
-| `/random/<mã video>/` | Trình xem dọc kiểu YouTube Shorts |
+| `/vi/` | Trang chủ; ba khối featured là ba shortcut cố định (xem "Ba shortcut ở trang chủ") |
+| `/vi/ban-do/` | Bản đồ: mọi lĩnh vực (menu "Bản đồ"), mỗi lĩnh vực một cụm: hàng link chủ đề và năm bài mới nhất theo `pubDate` |
+| `/vi/chu-de/` | Mọi chủ đề của mọi lĩnh vực (menu "Chủ đề") |
+| `/vi/than-suc-khoe/series/` | Một lĩnh vực và các chủ đề của nó |
+| `/vi/than-suc-khoe/series/dap-xe-xuyen-viet/` | Một chủ đề và các bài |
+| `/vi/than-suc-khoe/series/dap-xe-xuyen-viet/chon-xe-va-do-nghe/` | Một bài viết |
+| `/vi/video-ngan/` | Lưới video ngắn (menu "Video ngắn"), xáo lại mỗi lần mở |
+| `/vi/video-ngan/<mã video>/` | Trình xem dọc kiểu YouTube Shorts |
+| `/vi/du-an/` | Dự án (menu "Dự án"), hiện là các thẻ mẫu viết tay trong `src/pages/vi/du-an/index.astro` |
+
+Bản tiếng Anh của các trang menu có đường dẫn tiếng Anh: `/en/map/`, `/en/topics/`, `/en/shorts/`, `/en/projects/`. Bảng tên đường dẫn theo ngôn ngữ là `pages` trong `src/i18n/ui.ts`; nút VI/EN tự chuyển sang đúng trang.
+
+Link tới bài khác viết trong Markdown phải có đầu `/vi/` (hoặc `/en/`), ví dụ `[Hít thở đúng cách](/vi/than-suc-khoe/series/an-ngu-tho/hit-tho-dung-cach/)`. Link cũ không có `/vi/` vẫn mở được vì trang 404 tự chuyển sang `/vi/...`.
 
 Quy tắc:
 
-- **Đường dẫn đi theo thư mục**, có thêm chữ `series` ngay sau tên chủ đề, và dùng chung cho cả hai ngôn ngữ. Đổi tên hay chuyển thư mục là đổi đường dẫn.
-- **Bài viết chỉ nằm trong thư mục loạt bài**, và trong loạt bài không có thư mục con. Tên file bài phải bắt đầu bằng số.
-- **Tên chủ đề không được trùng trang sẵn có**: `blog`, `random`, `topics`, `series`, `en`, `vi`, `img`, `css`, `js`, `fonts`.
-- **Số ở đầu tên file** là thứ tự bài trong loạt bài. Số này không nằm trong đường dẫn: `01-chon-xe-va-do-nghe.md` thành `.../dap-xe-xuyen-viet/chon-xe-va-do-nghe/`. Đổi thứ tự bài thì đổi số, link không đổi.
-- **Thứ tự chủ đề, loạt bài** theo trường `order` trong `index.md`.
-- **"Bài n/N"** đếm trong loạt bài. Nút bài trước / bài sau dừng ở đầu, cuối loạt bài.
+- **Đường dẫn đi theo thư mục**, có thêm chữ `series` ngay sau tên lĩnh vực, và giống nhau ở cả hai ngôn ngữ, chỉ khác đầu `/vi/` hay `/en/`. Đổi tên hay chuyển thư mục là đổi đường dẫn.
+- **Bài viết chỉ nằm trong thư mục chủ đề**, và trong chủ đề không có thư mục con. Tên file bài phải bắt đầu bằng số.
+- **Tên lĩnh vực không được trùng trang sẵn có**: tên đường dẫn của các trang menu ở cả hai ngôn ngữ (`ban-do`, `map`, `chu-de`, `topics`, `video-ngan`, `shorts`, `du-an`, `projects`), `en`, `vi`, `img`, `css`, `js`, `fonts`.
+- **Số ở đầu tên file** là thứ tự bài trong chủ đề. Số này không nằm trong đường dẫn: `01-chon-xe-va-do-nghe.md` thành `.../dap-xe-xuyen-viet/chon-xe-va-do-nghe/`. Đổi thứ tự bài thì đổi số, link không đổi.
+- **Thứ tự lĩnh vực, chủ đề** theo trường `order` trong `index.md`.
+- **"Bài n/N"** đếm trong chủ đề. Nút bài trước / bài sau dừng ở đầu, cuối chủ đề.
 - Build báo lỗi chỉ rõ file khi vi phạm các quy tắc trên, khi thư mục thiếu `index.md`, và khi một bài trùng tên với một thư mục cùng cấp.
 
 ### Ba shortcut ở trang chủ
 
-Ba khối featured có tên, mô tả và ảnh riêng, không lấy từ chủ đề. Chữ nằm ở các khoá `home.shortcut.*` trong `src/i18n/ui.ts`; ảnh và chủ đề mà mỗi khối dẫn tới nằm ở `shortcuts` trong `src/pages/index.astro` (hiện là `tam-thuc`, `cong-viec`, `ket-noi`). Đổi tên thư mục của một chủ đề đang được trỏ tới thì build báo lỗi.
+Ba khối featured có tên, mô tả và ảnh riêng, không lấy từ lĩnh vực. Chữ nằm ở các khoá `home.shortcut.*` trong `src/i18n/ui.ts`; ảnh và lĩnh vực mà mỗi khối dẫn tới nằm ở `shortcuts` trong `src/pages/index.astro` (hiện là `tam-thuc`, `cong-viec`, `ket-noi`). Đổi tên thư mục của một lĩnh vực đang được trỏ tới thì build báo lỗi.
 
-### Thêm chủ đề hoặc loạt bài
+### Thêm lĩnh vực hoặc chủ đề
 
-Tạo thư mục kèm file `index.md`: trong `src/content/topics/vi/` là chủ đề, trong thư mục chủ đề là loạt bài. Cả hai dùng chung các trường:
+Tạo thư mục kèm file `index.md`: trong `src/content/topics/vi/` là lĩnh vực, trong thư mục lĩnh vực là chủ đề. Cả hai dùng chung các trường:
 
 ```md
 ---
 title: 'Đạp xe xuyên Việt'
 description: 'Mô tả ngắn, hiện trên thẻ và ở đầu trang.'
-cover: '../../../../../assets/ten-anh-bia.jpg'   # thư mục loạt bài; chủ đề thì bớt một ../
+cover: '../../../../../assets/ten-anh-bia.jpg'   # thư mục chủ đề; lĩnh vực thì bớt một ../
 order: 1          # vị trí so với các thư mục cùng cấp
 ---
 
@@ -77,7 +82,7 @@ order: 1          # vị trí so với các thư mục cùng cấp
 
 ### Thêm một bài
 
-Tạo file `NN-ten-bai.md` (hoặc `.mdx`) trong thư mục loạt bài:
+Tạo file `NN-ten-bai.md` (hoặc `.mdx`) trong thư mục chủ đề:
 
 ```md
 ---
@@ -105,18 +110,28 @@ Thêm một mục vào danh sách trong `src/data/shorts.ts`. Video nhúng từ 
   url: 'https://www.youtube.com/shorts/tZstL2MH8aI',
   title: 'Bác Tư: Con cháu ta phải học lịch sử',
   channel: 'Pháp Thoại Vô Biên',
-  topic: 'tri-tue',               // thư mục chủ đề
-  series: 'tu-duy-ro-rang',       // thư mục loạt bài, tuỳ chọn
+  topic: 'tri-tue',               // thư mục lĩnh vực
+  series: 'tu-duy-ro-rang',       // thư mục chủ đề, tuỳ chọn
 },
 ```
 
-Build báo lỗi khi link không phải video YouTube, video bị lặp, hoặc chủ đề, loạt bài không tồn tại. Video bị xoá hay chặn nhúng trên YouTube thì trình xem tự bỏ qua. Danh sách này chưa nối với các loạt bài "Video ngắn" của từng chủ đề.
+Build báo lỗi khi link không phải video YouTube, video bị lặp, hoặc lĩnh vực, chủ đề không tồn tại. Video bị xoá hay chặn nhúng trên YouTube thì trình xem tự bỏ qua. Danh sách này chưa nối với các chủ đề "Video ngắn" của từng lĩnh vực.
+
+### Trang bài viết
+
+Đầu bài xếp theo kiểu Medium: thẻ lĩnh vực, chủ đề, "Bài n/N" → tiêu đề → `description` làm phụ đề → tác giả, số phút đọc (tự tính từ độ dài bài), ngày đăng → thanh lượt xem, bình luận, lưu, chia sẻ (còn là mẫu) → ảnh bìa `heroImage`. Trang bài không có sidebar: nội dung là một cột ở giữa để chỉ tập trung đọc. Hết bài mới hiện danh sách mọi bài trong chủ đề (bài đang đọc in đậm), rồi tới nút bài trước, bài sau.
+
+Ảnh đứng riêng một dòng trong bài có chú thích nhỏ bên dưới. Chú thích lấy từ phần trong ngoặc kép, không có thì lấy chữ trong ngoặc vuông:
+
+```md
+![Chiếc xe touring](/img/xe.jpg "Chiếc xe đi cùng mình suốt 2.000 km")
+```
 
 ### Bản tiếng Anh
 
-Chỉ cần viết trong `vi/`. Mọi trang đều có sẵn ở `/en/...` với giao diện tiếng Anh; chủ đề, loạt bài hay bài nào chưa có file tiếng Anh thì trang đó hiện nội dung tiếng Việt, kèm một dòng báo cho người đọc.
+Chỉ cần viết trong `vi/`. Mọi trang đều có sẵn ở `/en/...` với giao diện tiếng Anh; lĩnh vực, chủ đề hay bài nào chưa có file tiếng Anh thì trang đó hiện nội dung tiếng Việt, kèm một dòng báo cho người đọc.
 
-Khi muốn dịch, tạo file **cùng tên, cùng thư mục** bên `src/content/topics/en/`. Có thể dịch từng file một: dịch một bài mà chưa dịch `index.md` của loạt bài hay chủ đề cũng được.
+Khi muốn dịch, tạo file **cùng tên, cùng thư mục** bên `src/content/topics/en/`. Có thể dịch từng file một: dịch một bài mà chưa dịch `index.md` của chủ đề hay lĩnh vực cũng được.
 
 ```
 src/content/topics/
@@ -124,27 +139,34 @@ src/content/topics/
   en/ket-noi/ky-nang-giao-tiep/01-lang-nghe-chu-dong.md     trang /en/ dùng file này thay cho bản tiếng Việt
 ```
 
-Bài chưa dịch không xuất hiện trong RSS tiếng Anh (`/en/rss.xml`), và trang `/en/` của nó khai `canonical` về trang tiếng Việt.
+RSS tiếng Việt ở `/vi/rss.xml`. Bài chưa dịch không xuất hiện trong RSS tiếng Anh (`/en/rss.xml`), và trang `/en/` của nó khai `canonical` về trang tiếng Việt.
 
 ## Mã nguồn
 
 ```
 src/
-  content.config.ts    schema của chủ đề, loạt bài và bài viết
+  content.config.ts    schema của lĩnh vực, chủ đề và bài viết
   consts.ts            tên site, tác giả mặc định
   data/shorts.ts       danh sách video ngắn
   i18n/ui.ts           chuỗi giao diện tiếng Việt và tiếng Anh
   lib/posts.ts         dựng cây ba cấp, kiểm tra cấu trúc, đường dẫn, bài trước/sau
-  lib/shorts.ts        kiểm tra danh sách video, nối với chủ đề, loạt bài
+  lib/shorts.ts        kiểm tra danh sách video, nối với lĩnh vực, chủ đề
   lib/feed.ts          RSS
   layouts/             MainLayout (khung chung), PostLayout (trang bài viết)
   components/          thẻ và khối giao diện (PostCard, SeriesCard, TopicIndex, TopicBanner, Sidebar...),
-                       SeriesView (chủ đề, loạt bài) và PostView (bài) là hai dạng trang dưới /<topic>/series/
-  pages/               trang tiếng Việt; pages/en/ bọc lại cho tiếng Anh
+                       SeriesView (lĩnh vực, chủ đề) và PostView (bài) là hai dạng trang dưới /<topic>/series/
+  pages/vi/            trang tiếng Việt
+  pages/en/            bọc lại các trang trong pages/vi/ cho tiếng Anh
+  pages/index.astro    trang gốc /, chỉ chuyển sang /vi/ hoặc /en/
+  pages/404.astro      trang lỗi; link cũ không có /vi/ thì chuyển sang /vi/...
   styles/prose.css     kiểu chữ cho nội dung Markdown
 public/                CSS, JS, ảnh của theme (giữ nguyên bản gốc)
 ```
 
+## Giấy phép
+
+Bài viết dùng giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): ai cũng được chép, sửa, dùng lại, kể cả để kiếm tiền, miễn ghi nguồn. Dòng này ở chân trang (`footer.license` trong `src/i18n/ui.ts`). Giấy phép chỉ áp dụng cho bài viết, không áp dụng cho ảnh và mã của theme.
+
 ## Phần còn là mẫu
 
-Các phần sau chép từ theme và chưa nối dữ liệu thật: trang chủ, sidebar (tìm kiếm, bài mới, chuyên mục, tag), tag và lượt xem ở trang bài viết, khối bình luận và form bình luận, form liên hệ, form newsletter. Các bài và series hiện có cũng là dữ liệu giả.
+Các phần sau chép từ theme và chưa nối dữ liệu thật: trang chủ, sidebar (tìm kiếm, bài mới, chuyên mục, tag), tag và lượt xem ở trang bài viết, khối bình luận và form bình luận, form liên hệ, form newsletter, footer (vị trí, email, mạng xã hội, ba bài mới: dữ liệu mẫu ở `footerInfo` trong `src/layouts/MainLayout.astro`; link menu và RSS là thật), các thẻ ở trang Dự án. Các bài và series hiện có cũng là dữ liệu giả.

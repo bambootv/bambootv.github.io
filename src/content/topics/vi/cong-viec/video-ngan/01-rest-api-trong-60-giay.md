@@ -29,4 +29,4 @@ Một phút để hiểu REST API qua ví dụ gọi món.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [HTTP và REST API](/cong-viec/series/lap-trinh-web-fullstack/http-va-rest-api/).
+Muốn hiểu kỹ hơn thì đọc bài [HTTP và REST API](/vi/cong-viec/series/lap-trinh-web-fullstack/http-va-rest-api/).
