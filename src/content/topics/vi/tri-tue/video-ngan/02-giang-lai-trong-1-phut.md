@@ -29,4 +29,4 @@ Một phút để kiểm tra xem mình đã hiểu thật chưa.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Học bằng cách giảng lại](/tri-tue/series/hoc-cach-hoc/hoc-bang-cach-giang-lai/).
+Muốn hiểu kỹ hơn thì đọc bài [Học bằng cách giảng lại](/vi/tri-tue/series/hoc-cach-hoc/hoc-bang-cach-giang-lai/).

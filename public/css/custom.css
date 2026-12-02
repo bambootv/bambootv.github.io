@@ -1,1 +1,6 @@
-/* your styles go here */
+/* The theme capitalises every word of footer post titles and dates ("Đèo Hải Vân Trong Một..."),
+   which reads wrongly in Vietnamese: keep the text as written. */
+footer.main-footer .latest-posts .title,
+footer.main-footer .latest-posts .date {
+	text-transform: none;
+}

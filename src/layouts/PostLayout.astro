@@ -4,7 +4,6 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import FormattedDate from '../components/FormattedDate.astro';
 import PostComments from '../components/PostComments.astro';
-import Sidebar from '../components/Sidebar.astro';
 import { AUTHOR } from '../consts';
 import { type Lang, getLang, useTranslations } from '../i18n/ui';
 import { type Post, type Series, getRelativeTime } from '../lib/posts';
@@ -19,6 +18,8 @@ interface Props {
 	author?: string;
 	authorAvatar?: string;
 	commentCount?: number;
+	// Minutes to read, shown in the byline
+	readingTime?: number;
 	// Set on posts: the series it belongs to, its position, and its neighbours
 	series?: Series;
 	part?: number;
@@ -38,6 +39,7 @@ const {
 	author = AUTHOR.name,
 	authorAvatar = AUTHOR.avatar,
 	commentCount,
+	readingTime,
 	series,
 	part,
 	prev,
@@ -62,9 +64,75 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 >
 	<div class="container">
 		<div class="row">
-			<main class="post blog-post col-lg-8">
+			{/* Reading view: one centred column, no sidebar */}
+			<main class="post blog-post post-reading col-12">
 				<div class="container">
 					<article class="post-single">
+						{/* Header laid out like Medium: chips, title, subtitle, byline, action bar, then the cover image */}
+						<header class="post-header">
+							{
+								series && (
+									<div class="post-chips">
+										{series.ancestors.map((parent) => (
+											<a href={parent.url}>{parent.title}</a>
+										))}
+										<a href={series.url}>{series.entry.data.title}</a>
+										<a href={series.url}>
+											{t('post.part')} {part}/{series.posts.length}
+										</a>
+									</div>
+								)
+							}
+							<h1 lang={fallbackLang}>{title}</h1>
+							{description && <p class="post-subtitle" lang={fallbackLang}>{description}</p>}
+							{
+								pubDate && (
+									<>
+										<div class="post-byline">
+											<img src={authorAvatar} alt="" class="post-byline-avatar" />
+											<div>
+												<div class="post-byline-author">{author}</div>
+												<div class="post-byline-info">
+													{readingTime && (
+														<span>
+															{readingTime} {t('post.readTime')}
+														</span>
+													)}
+													<time datetime={pubDate.toISOString()}>{getRelativeTime(pubDate, lang)}</time>
+													{updatedDate && (
+														<span>
+															{t('post.updated')} <FormattedDate date={updatedDate} />
+														</span>
+													)}
+												</div>
+											</div>
+										</div>
+										<div class="post-actions">
+											<div>
+												{/* Sample view count from the theme */}
+												<span title={t('post.views')}>
+													<i class="icon-eye" /> 500
+												</span>
+												{hasComments && (
+													<a href="#comments" title={t('post.comments')}>
+														<i class="icon-comment" /> {commentCount}
+													</a>
+												)}
+											</div>
+											<div>
+												{/* Sample buttons, not wired up yet */}
+												<a href="#" title={t('post.save')} aria-label={t('post.save')}>
+													<i class="fa fa-bookmark-o" />
+												</a>
+												<a href="#" title={t('post.share')} aria-label={t('post.share')}>
+													<i class="fa fa-share-square-o" />
+												</a>
+											</div>
+										</div>
+									</>
+								)
+							}
+						</header>
 						{
 							heroImage && (
 								<div class="post-thumbnail">
@@ -73,60 +141,6 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 							)
 						}
 						<div class="post-details">
-							{
-								series && (
-									<div class="post-meta d-flex justify-content-between">
-										<div class="category">
-											{series.ancestors.map((parent) => (
-												<a href={parent.url}>{parent.title}</a>
-											))}
-											<a href={series.url}>{series.entry.data.title}</a>
-											<a href={series.url}>
-												{t('post.part')} {part}/{series.posts.length}
-											</a>
-										</div>
-									</div>
-								)
-							}
-							<h1 lang={fallbackLang}>
-								{title}
-								{pubDate && <a href="#"><i class="fa fa-bookmark-o" /></a>}
-							</h1>
-							{
-								pubDate && (
-									<div class="post-footer d-flex align-items-center flex-column flex-sm-row">
-										<div class="author d-flex align-items-center flex-wrap">
-											<div class="avatar">
-												<img src={authorAvatar} alt="" class="img-fluid" />
-											</div>
-											<div class="title">
-												<span>{author}</span>
-											</div>
-										</div>
-										<div class="d-flex align-items-center flex-wrap">
-											<div class="date">
-												<i class="icon-clock" />
-												<time datetime={pubDate.toISOString()}>{getRelativeTime(pubDate, lang)}</time>
-											</div>
-											{updatedDate && (
-												<div class="date">
-													{t('post.updated')} <FormattedDate date={updatedDate} />
-												</div>
-											)}
-											{/* Sample view count from the theme */}
-											<div class:list={['views', { 'meta-last': !hasComments }]}>
-												<i class="icon-eye" /> 500
-											</div>
-											{hasComments && (
-												<div class="comments meta-last">
-													<i class="icon-comment" />
-													{commentCount}
-												</div>
-											)}
-										</div>
-									</div>
-								)
-							}
 							{fallbackLang && <p class="small text-muted font-italic mt-3 mb-0">{t('post.fallback')}</p>}
 							<div class="post-body" lang={fallbackLang}>
 								<slot />
@@ -136,8 +150,29 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 								pubDate && (
 										<>
 										<div class="post-tags">
-											<a href="#" class="tag">#Business</a><a href="#" class="tag">#Tricks</a><a href="#" class="tag">#Financial</a><a href="#" class="tag">#Economy</a>
+											<a href="#" class="tag">Business</a><a href="#" class="tag">Tricks</a><a href="#" class="tag">Financial</a><a href="#" class="tag">Economy</a>
 										</div>
+										{/* The whole series, after the post so it doesn't distract while reading */}
+										{series && (
+											<nav class="post-series" aria-label={t('series.inThis')}>
+												<div class="post-series-head">
+													<span>{t('series.inThis')}</span>
+													<a href={series.url}>{series.entry.data.title}</a>
+												</div>
+												<ol>
+													{series.posts.map((item) => (
+														<li class:list={{ current: item.part === part }}>
+															<span class="post-series-part">{item.part}</span>
+															{item.part === part ? (
+																<span aria-current="page">{item.entry.data.title}</span>
+															) : (
+																<a href={item.url}>{item.entry.data.title}</a>
+															)}
+														</li>
+													))}
+												</ol>
+											</nav>
+										)}
 										<div class="posts-nav d-flex justify-content-between align-items-stretch flex-column flex-md-row">
 											{prev && (
 												<a href={prev.url} class="prev-post text-left d-flex align-items-center">
@@ -170,8 +205,6 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 					</article>
 				</div>
 			</main>
-
-			<Sidebar series={series} current={part} />
 		</div>
 	</div>
 </MainLayout>

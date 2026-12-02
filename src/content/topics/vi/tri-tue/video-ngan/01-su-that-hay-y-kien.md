@@ -29,4 +29,4 @@ Một phút để không cãi nhau vì hai ý kiến khác nhau.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Phân biệt sự thật và ý kiến](/tri-tue/series/tu-duy-ro-rang/su-that-va-y-kien/).
+Muốn hiểu kỹ hơn thì đọc bài [Phân biệt sự thật và ý kiến](/vi/tri-tue/series/tu-duy-ro-rang/su-that-va-y-kien/).

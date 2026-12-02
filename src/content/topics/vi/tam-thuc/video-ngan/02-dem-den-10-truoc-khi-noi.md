@@ -29,4 +29,4 @@ Mẹo cũ nhưng hiệu quả: dừng lại trước khi trả lời.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Điềm tĩnh khi bị xem thường](/tam-thuc/series/giu-tam-diem-tinh/diem-tinh-khi-bi-xem-thuong/).
+Muốn hiểu kỹ hơn thì đọc bài [Điềm tĩnh khi bị xem thường](/vi/tam-thuc/series/giu-tam-diem-tinh/diem-tinh-khi-bi-xem-thuong/).

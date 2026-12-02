@@ -29,4 +29,4 @@ Mười phút mỗi tuần, và vài câu hỏi để cuộc gọi không chỉ 
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Nói chuyện với bố mẹ](/ket-noi/series/gia-dinh-va-ban-be/noi-chuyen-voi-bo-me/).
+Muốn hiểu kỹ hơn thì đọc bài [Nói chuyện với bố mẹ](/vi/ket-noi/series/gia-dinh-va-ban-be/noi-chuyen-voi-bo-me/).

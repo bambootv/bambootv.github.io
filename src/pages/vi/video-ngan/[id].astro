@@ -1,8 +1,8 @@
 ---
-import ShortPlayer from '../../components/ShortPlayer.astro';
-import { getLang } from '../../i18n/ui';
-import MainLayout from '../../layouts/MainLayout.astro';
-import { getShorts } from '../../lib/shorts';
+import ShortPlayer from '../../../components/ShortPlayer.astro';
+import { getLang } from '../../../i18n/ui';
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getShorts } from '../../../lib/shorts';
 
 export async function getStaticPaths() {
 	return (await getShorts('vi')).map(({ id }) => ({ params: { id }, props: { id } }));
@@ -17,6 +17,6 @@ const shorts = await getShorts(getLang(Astro.currentLocale));
 const current = shorts.find((short) => short.id === id)!;
 ---
 
-<MainLayout title={current.title} activeNav="random" footer={false}>
+<MainLayout title={current.title} activeNav="shorts" footer={false}>
 	<ShortPlayer shorts={shorts} current={current} />
 </MainLayout>

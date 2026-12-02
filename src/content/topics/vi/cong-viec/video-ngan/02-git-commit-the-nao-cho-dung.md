@@ -29,4 +29,4 @@ Ba quy tắc nhỏ giúp lịch sử Git của bạn dễ đọc hơn nhiều.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Git và GitHub cho người mới](/cong-viec/series/lap-trinh-web-fullstack/git-va-github/).
+Muốn hiểu kỹ hơn thì đọc bài [Git và GitHub cho người mới](/vi/cong-viec/series/lap-trinh-web-fullstack/git-va-github/).

@@ -12,12 +12,16 @@ interface Props {
 
 const { post, series, prev, next } = Astro.props;
 const { Content } = await render(post.entry);
+// Minutes to read, Medium style: about 230 words (Vietnamese: syllables) a minute, at least 1
+const words = (post.entry.body ?? '').split(/\s+/).filter(Boolean).length;
+const readingTime = Math.max(1, Math.round(words / 230));
 ---
 
 <PostLayout
 	{...post.entry.data}
 	series={series}
 	part={post.part}
+	readingTime={readingTime}
 	prev={prev}
 	next={next}
 	contentLang={post.lang}

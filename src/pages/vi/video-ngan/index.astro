@@ -1,8 +1,8 @@
 ---
-import ShortCard from '../../components/ShortCard.astro';
-import { getLang, useTranslations } from '../../i18n/ui';
-import MainLayout from '../../layouts/MainLayout.astro';
-import { getShorts } from '../../lib/shorts';
+import ShortCard from '../../../components/ShortCard.astro';
+import { getLang, useTranslations } from '../../../i18n/ui';
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getShorts } from '../../../lib/shorts';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
@@ -10,7 +10,7 @@ const t = useTranslations(lang);
 const shorts = await getShorts(lang);
 ---
 
-<MainLayout title={t('nav.random')} activeNav="random">
+<MainLayout title={t('nav.shorts')} activeNav="shorts">
 	<div class="container">
 		{/* As wide as the listing next to a sidebar on other pages, but centred */}
 		<div class="row justify-content-center">
@@ -26,7 +26,7 @@ const shorts = await getShorts(lang);
 </MainLayout>
 
 <script>
-	import { shuffle } from '../../lib/shuffle';
+	import { shuffle } from '../../../lib/shuffle';
 
 	const list = document.querySelector('#short-list');
 	if (list) list.append(...shuffle([...list.children]));

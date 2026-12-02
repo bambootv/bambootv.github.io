@@ -29,4 +29,4 @@ Ba bước nhỏ để người nói chuyện với bạn thấy được tôn t
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Lắng nghe chủ động](/ket-noi/series/ky-nang-giao-tiep/lang-nghe-chu-dong/).
+Muốn hiểu kỹ hơn thì đọc bài [Lắng nghe chủ động](/vi/ket-noi/series/ky-nang-giao-tiep/lang-nghe-chu-dong/).

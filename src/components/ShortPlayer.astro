@@ -383,7 +383,7 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 		history.replaceState(history.state, '', short.url);
 		document.title = document.title.replace(from.title, () => short.title);
 		document.querySelectorAll<HTMLAnchorElement>('.langs a').forEach((link) => {
-			link.href = link.href.replace(`/random/${from.id}`, `/random/${short.id}`);
+			link.href = link.href.replace(`/${from.id}/`, `/${short.id}/`);
 		});
 
 		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

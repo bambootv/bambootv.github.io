@@ -1,9 +1,9 @@
 ---
-import SeriesCard from '../../components/SeriesCard.astro';
-import Sidebar from '../../components/Sidebar.astro';
-import { getLang, useTranslations } from '../../i18n/ui';
-import MainLayout from '../../layouts/MainLayout.astro';
-import { getAllSeries } from '../../lib/posts';
+import SeriesCard from '../../../components/SeriesCard.astro';
+import Sidebar from '../../../components/Sidebar.astro';
+import { getLang, useTranslations } from '../../../i18n/ui';
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getAllSeries } from '../../../lib/posts';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);

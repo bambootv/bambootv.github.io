@@ -1,6 +1,6 @@
 ---
 import { getShorts } from '../../../lib/shorts';
-import Page from '../../random/[id].astro';
+import Page from '../../vi/video-ngan/[id].astro';
 
 export async function getStaticPaths() {
 	return (await getShorts('en')).map(({ id }) => ({ params: { id }, props: { id } }));

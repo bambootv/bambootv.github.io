@@ -29,4 +29,4 @@ Khi thấy đầu óc quá tải, dừng lại một phút với video này.
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Thiền 5 phút cho người bận rộn](/tam-thuc/series/tu-duong-moi-ngay/thien-5-phut/).
+Muốn hiểu kỹ hơn thì đọc bài [Thiền 5 phút cho người bận rộn](/vi/tam-thuc/series/tu-duong-moi-ngay/thien-5-phut/).

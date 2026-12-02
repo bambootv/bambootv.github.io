@@ -1,13 +1,23 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_TITLE } from '../consts';
-import { type Lang, defaultLang, getLang, languages, locales, stripLocale, useTranslations } from '../i18n/ui';
+import {
+	type Lang,
+	getLang,
+	languages,
+	locales,
+	pagePath,
+	stripLocale,
+	translatePath,
+	useTranslations,
+} from '../i18n/ui';
 
 interface Props {
 	title?: string;
 	description?: string;
-	activeNav?: 'home' | 'topics' | 'series' | 'random';
+	activeNav?: 'home' | 'map' | 'series' | 'shorts' | 'projects';
 	image?: ImageMetadata;
 	// Languages this page exists in. The switcher falls back to the home page for the others.
 	availableLangs?: Lang[];
@@ -32,21 +42,62 @@ const {
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
-const pagePath = stripLocale(Astro.url.pathname);
+const currentPath = stripLocale(Astro.url.pathname);
+// The same page in another language: top-level pages have their own URL segment per language
+const pathIn = (locale: Lang) => translatePath(currentPath, lang, locale);
 // A page showing another language's content points search engines at the original
 const canonicalURL =
-	contentLang === lang ? new URL(Astro.url.pathname, Astro.site) : getAbsoluteLocaleUrl(contentLang, pagePath);
+	contentLang === lang ? new URL(Astro.url.pathname, Astro.site) : getAbsoluteLocaleUrl(contentLang, pathIn(contentLang));
 const ogImage = new URL(image?.src ?? '/img/hero.jpg', Astro.site);
-const rssPath = lang === defaultLang ? '/rss.xml' : `/${lang}/rss.xml`;
+const rssPath = `/${lang}/rss.xml`;
 
-const switchUrl = (locale: Lang) => getRelativeLocaleUrl(locale, availableLangs.includes(locale) ? pagePath : '');
+const switchUrl = (locale: Lang) => getRelativeLocaleUrl(locale, availableLangs.includes(locale) ? pathIn(locale) : '');
 
 const navItems = [
 	{ key: 'home', path: '' },
-	{ key: 'topics', path: 'topics' },
-	{ key: 'series', path: 'series' },
-	{ key: 'random', path: 'random' },
+	{ key: 'map', path: pagePath('map', lang) },
+	{ key: 'series', path: pagePath('series', lang) },
+	{ key: 'shorts', path: pagePath('shorts', lang) },
+	{ key: 'projects', path: pagePath('projects', lang) },
 ] as const;
+
+// Footer: sample details in the theme's footer blocks, to be replaced with real ones later.
+// Menu links and the RSS link are real; everything else points nowhere yet.
+const footerInfo = {
+	place: { vi: 'Viết từ Hà Nội, Việt Nam', en: 'Writing from Hanoi, Vietnam' }[lang],
+	reply: { vi: 'Thường trả lời thư trong 2-3 ngày', en: 'Usually replies within 2-3 days' }[lang],
+	email: 'hello@example.com',
+	social: [
+		{ icon: 'fa-github', label: 'GitHub', href: 'https://github.com/bambootv' },
+		{ icon: 'fa-youtube-play', label: 'YouTube', href: '#' },
+		{ icon: 'fa-facebook', label: 'Facebook', href: '#' },
+		{ icon: 'fa-linkedin', label: 'LinkedIn', href: '#' },
+		{ icon: 'fa-rss', label: 'RSS', href: rssPath },
+	],
+	links: [
+		{ label: { vi: 'Giới thiệu', en: 'About' }[lang], href: '#' },
+		{ label: { vi: 'Liên hệ', en: 'Contact' }[lang], href: '#' },
+		{ label: 'RSS', href: rssPath },
+		{ label: { vi: 'Quyền riêng tư', en: 'Privacy' }[lang], href: '#' },
+	],
+	posts: [
+		{
+			image: '/img/small-thumbnail-1.jpg',
+			title: { vi: 'Đèo Hải Vân trong một buổi sáng', en: 'Hai Van Pass in one morning' }[lang],
+			date: new Date('2026-11-24'),
+		},
+		{
+			image: '/img/small-thumbnail-2.jpg',
+			title: { vi: 'Thiền 5 phút cho người bận rộn', en: 'Five minutes of meditation for busy people' }[lang],
+			date: new Date('2026-11-12'),
+		},
+		{
+			image: '/img/small-thumbnail-3.jpg',
+			title: { vi: 'Họp ít hơn, làm được nhiều hơn', en: 'Fewer meetings, more done' }[lang],
+			date: new Date('2026-10-30'),
+		},
+	],
+};
 ---
 
 <!doctype html>
@@ -60,9 +111,34 @@ const navItems = [
 		<link rel="canonical" href={canonicalURL} />
 		{
 			translations.map((locale) => (
-				<link rel="alternate" hreflang={locale} href={getAbsoluteLocaleUrl(locale, pagePath)} />
+				<link rel="alternate" hreflang={locale} href={getAbsoluteLocaleUrl(locale, pathIn(locale))} />
 			))
 		}
+		<slot name="head" />
+		<!-- First visit: open the page in the browser's language (vi or en) if it has that translation.
+		     The choice is kept in localStorage; the VI/EN switcher overrides it; bots are never moved. -->
+		<script is:inline>
+			(function () {
+				var KEY = 'lang';
+				function get() {
+					try { return localStorage.getItem(KEY); } catch (e) { return null; }
+				}
+				function set(value) {
+					try { localStorage.setItem(KEY, value); } catch (e) {}
+				}
+				document.addEventListener('click', function (e) {
+					var a = e.target.closest && e.target.closest('.langs a[hreflang]');
+					if (a) set(a.getAttribute('hreflang'));
+				});
+				if (get() || /bot|crawl|spider|slurp|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
+				var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+				var want = langs.some(function (l) { return /^vi\b/i.test(l); }) ? 'vi' : 'en';
+				set(want);
+				if (want === document.documentElement.lang) return;
+				var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+				if (alt) location.replace(new URL(alt.href).pathname + location.search + location.hash);
+			})();
+		</script>
 		<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL(rssPath, Astro.site)} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
@@ -178,76 +254,63 @@ const navItems = [
 								<h6 class="text-white">{SITE_TITLE}</h6>
 							</div>
 							<div class="contact-details">
-								<p>53 Broadway, Broklyn, NY 11249</p>
-								<p>Phone: (020) 123 456 789</p>
-								<p>Email: <a href="mailto:info@company.com">Info@Company.com</a></p>
+								<p>{footerInfo.place}</p>
+								<p>{footerInfo.reply}</p>
+								<p>Email: <a href={`mailto:${footerInfo.email}`}>{footerInfo.email}</a></p>
 								<ul class="social-menu">
-									<li class="list-inline-item">
-										<a href="/"><i class="fa fa-facebook"></i></a>
-									</li>
-									<li class="list-inline-item">
-										<a href="/"><i class="fa fa-twitter"></i></a>
-									</li>
-									<li class="list-inline-item">
-										<a href="/"><i class="fa fa-instagram"></i></a>
-									</li>
-									<li class="list-inline-item">
-										<a href="/"><i class="fa fa-behance"></i></a>
-									</li>
-									<li class="list-inline-item">
-										<a href="/"><i class="fa fa-pinterest"></i></a>
-									</li>
+									{
+										footerInfo.social.map(({ icon, label, href }) => (
+											<li class="list-inline-item">
+												<a href={href} title={label} aria-label={label}><i class={`fa ${icon}`}></i></a>
+											</li>
+										))
+									}
 								</ul>
 							</div>
 						</div>
 						<div class="col-md-4">
 							<div class="menus d-flex">
 								<ul class="list-unstyled">
-									<li><a href="/">My Account</a></li>
-									<li><a href="/">Add Listing</a></li>
-									<li><a href="/">Pricing</a></li>
-									<li><a href="/">Privacy &amp; Policy</a></li>
+									{
+										navItems
+											.filter(({ key }) => key !== 'home')
+											.map(({ key, path }) => (
+												<li>
+													<a href={getRelativeLocaleUrl(lang, path)}>{t(`nav.${key}`)}</a>
+												</li>
+											))
+									}
 								</ul>
 								<ul class="list-unstyled">
-									<li><a href="/">Our Partners</a></li>
-									<li><a href="/">FAQ</a></li>
-									<li><a href="/">How It Works</a></li>
-									<li><a href="/">Contact</a></li>
+									{
+										footerInfo.links.map(({ label, href }) => (
+											<li>
+												<a href={href}>{label}</a>
+											</li>
+										))
+									}
 								</ul>
 							</div>
 						</div>
 						<div class="col-md-4">
 							<div class="latest-posts">
-								<a href="/">
-									<div class="post d-flex align-items-center">
-										<div class="image">
-											<img src="/img/small-thumbnail-1.jpg" alt="..." class="img-fluid" />
-										</div>
-										<div class="title">
-											<strong>Hotels for all budgets</strong><span class="date last-meta">October 26, 2016</span>
-										</div>
-									</div>
-								</a>
-								<a href="/">
-									<div class="post d-flex align-items-center">
-										<div class="image">
-											<img src="/img/small-thumbnail-2.jpg" alt="..." class="img-fluid" />
-										</div>
-										<div class="title">
-											<strong>Great street atrs in London</strong><span class="date last-meta">October 26, 2016</span>
-										</div>
-									</div>
-								</a>
-								<a href="/">
-									<div class="post d-flex align-items-center">
-										<div class="image">
-											<img src="/img/small-thumbnail-3.jpg" alt="..." class="img-fluid" />
-										</div>
-										<div class="title">
-											<strong>Best coffee shops in Sydney</strong><span class="date last-meta">October 26, 2016</span>
-										</div>
-									</div>
-								</a>
+								{
+									footerInfo.posts.map(({ image, title, date }) => (
+										<a href="#">
+											<div class="post d-flex align-items-center">
+												<div class="image">
+													<img src={image} alt="" class="img-fluid" />
+												</div>
+												<div class="title">
+													<strong>{title}</strong>
+													<span class="date last-meta">
+														<FormattedDate date={date} />
+													</span>
+												</div>
+											</div>
+										</a>
+									))
+								}
 							</div>
 						</div>
 					</div>
@@ -256,7 +319,10 @@ const navItems = [
 					<div class="container">
 						<div class="row">
 							<div class="col-md-6">
-								<p>© {new Date().getFullYear()} {SITE_TITLE}. {t('footer.rights')}</p>
+								<p>
+									© {new Date().getFullYear()} {SITE_TITLE}. {t('footer.license')}{' '}
+									<a href="https://creativecommons.org/licenses/by/4.0/" rel="license" class="text-white">CC BY 4.0</a>.
+								</p>
 							</div>
 							<div class="col-md-6 text-right">
 								<p>

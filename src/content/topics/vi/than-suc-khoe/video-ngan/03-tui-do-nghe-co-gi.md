@@ -29,4 +29,4 @@ Những món đồ nghề nhỏ gọn đã cứu mình nhiều lần trên đư�
 
 ## Đọc thêm
 
-Muốn hiểu kỹ hơn thì đọc bài [Chọn xe và đồ nghề](/than-suc-khoe/series/dap-xe-xuyen-viet/chon-xe-va-do-nghe/).
+Muốn hiểu kỹ hơn thì đọc bài [Chọn xe và đồ nghề](/vi/than-suc-khoe/series/dap-xe-xuyen-viet/chon-xe-va-do-nghe/).
