@@ -2,13 +2,12 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { type Lang, defaultLang, locales } from '../i18n/ui';
 
-// Content ids mirror the folders in `src/content/topics/`, always four levels deep:
-//   topic    <lang>/<topic>
-//   series   <lang>/<topic>/<series>
-//   chapter  <lang>/<topic>/<series>/<chapter>
-//   post     <lang>/<topic>/<series>/<chapter>/<NN>-<slug>
-// Topics, series and chapters are the same kind of node (a folder with an index.md), told apart
-// by depth. URLs put `series` after the topic: `/<topic>/series/<series>/<chapter>/<post>/`.
+// Content ids mirror the folders in `src/content/topics/`, always three levels deep:
+//   topic   <lang>/<topic>
+//   series  <lang>/<topic>/<series>
+//   post    <lang>/<topic>/<series>/<NN>-<slug>
+// Topics and series are the same kind of node (a folder with an index.md), told apart by depth.
+// URLs put `series` after the topic: `/<topic>/series/<series>/<post>/`.
 // Translations share the same folder and file names. A language that has no file of its own
 // for a series or a post shows the default language's file instead, under its own URL.
 
@@ -25,30 +24,28 @@ export interface Post {
 	translations: Lang[];
 	slug: string;
 	url: string;
-	// 1-based position in its chapter
+	// 1-based position in its series
 	part: number;
 	series: SeriesRef;
 }
 
-export type Level = 'topic' | 'series' | 'chapter';
-const LEVELS: Level[] = ['topic', 'series', 'chapter'];
+export type Level = 'topic' | 'series';
+const LEVELS: Level[] = ['topic', 'series'];
 
-// A topic, a series or a chapter.
+// A topic or a series.
 export interface Series {
 	entry: CollectionEntry<'series'>;
 	level: Level;
-	// 1-based position among its siblings, e.g. the 2 in "Chương 2"
-	position: number;
 	lang: Lang;
 	translations: Lang[];
-	// Folders below the language, e.g. 'topic-1/dap-xe-xuyen-viet/mien-bac'
+	// Folders below the language, e.g. 'than-suc-khoe/dap-xe-xuyen-viet'
 	path: string;
 	url: string;
 	// The levels above it, outermost first; empty for a topic
 	ancestors: SeriesRef[];
-	// Series of a topic or chapters of a series, by their `order`; empty for a chapter
+	// Series of a topic, by their `order`; empty for a series
 	children: Series[];
-	// Posts of a chapter, in reading order; empty above the chapter level
+	// Posts of a series, in reading order; empty for a topic
 	posts: Post[];
 	// Posts at or below this level
 	postCount: number;
@@ -72,7 +69,7 @@ const routeOf = (path: string) => {
 };
 
 // Top-level URL segments that already mean something, so a topic can't use them
-const RESERVED = ['blog', 'about', 'topics', 'series', 'img', 'css', 'js', 'fonts', ...locales];
+const RESERVED = ['blog', 'random', 'topics', 'series', 'img', 'css', 'js', 'fonts', ...locales];
 
 // Own language first, then the default language, then whatever exists.
 function pick<T extends { id: string }>(candidates: T[], lang: Lang) {
@@ -86,7 +83,7 @@ function groupBy<T>(items: T[], key: (item: T) => string) {
 	return groups;
 }
 
-// The topics as seen from one language, each with its series, their chapters and posts.
+// The topics as seen from one language, each with its series and their posts.
 export async function getTopics(lang: Lang): Promise<Series[]> {
 	const [seriesEntries, postEntries] = await Promise.all([getCollection('series'), getCollection('posts')]);
 
@@ -112,11 +109,11 @@ export async function getTopics(lang: Lang): Promise<Series[]> {
 	const depthOf = (path: string) => path.split('/').length;
 	const tooDeep = [...seriesGroups.keys()].find((path) => depthOf(path) > LEVELS.length);
 	if (tooDeep) {
-		throw new Error(`"${tooDeep}" is a folder inside a chapter. A chapter holds only posts.`);
+		throw new Error(`"${tooDeep}" is a folder inside a series. A series holds only posts.`);
 	}
 	const misplaced = postEntries.find((post) => depthOf(parentOf(pathOf(post))) !== LEVELS.length);
 	if (misplaced) {
-		throw new Error(`"${misplaced.id}" must sit in a chapter folder: <topic>/<series>/<chapter>/NN-post.md`);
+		throw new Error(`"${misplaced.id}" must sit in a series folder: <topic>/<series>/NN-post.md`);
 	}
 	const clash = [...postGroups.keys()].find((key) => seriesGroups.has(key));
 	if (clash) {
@@ -146,14 +143,13 @@ export async function getTopics(lang: Lang): Promise<Series[]> {
 				series: ref,
 			}));
 
-		const children = numbered(
+		const children = sorted(
 			[...seriesGroups.keys()].filter((key) => parentOf(key) === path).map((key) => build(key, [...ancestors, ref])),
 		);
 
 		return {
 			entry,
 			level: LEVELS[depthOf(path) - 1],
-			position: 0,
 			lang: langOf(entry),
 			translations: candidates.map(langOf),
 			path,
@@ -165,35 +161,32 @@ export async function getTopics(lang: Lang): Promise<Series[]> {
 		};
 	};
 
-	return numbered([...seriesGroups.keys()].filter((path) => parentOf(path) === '').map((path) => build(path, [])));
+	return sorted([...seriesGroups.keys()].filter((path) => parentOf(path) === '').map((path) => build(path, [])));
 }
 
-// Sorts siblings by their `order` and records their position.
-function numbered(nodes: Series[]) {
-	nodes.sort((a, b) => a.entry.data.order - b.entry.data.order);
-	nodes.forEach((node, index) => (node.position = index + 1));
-	return nodes;
-}
+// Sorts siblings by their `order`.
+const sorted = (nodes: Series[]) => nodes.sort((a, b) => a.entry.data.order - b.entry.data.order);
 
 // Every series of every topic, as listed on `/series/`.
 export async function getAllSeries(lang: Lang): Promise<Series[]> {
 	return (await getTopics(lang)).flatMap((topic) => topic.children);
 }
 
-// A node followed by everything below it.
-const withDescendants = (series: Series): Series[] => [series, ...series.children.flatMap(withDescendants)];
-
-// Every post under a node in reading order: chapter by chapter.
-export const getReadingOrder = (series: Series): Post[] => [
+// Every post under a node in reading order: series by series.
+const getReadingOrder = (series: Series): Post[] => [
 	...series.posts,
 	...series.children.flatMap(getReadingOrder),
 ];
 
+const newestFirst = (posts: Post[]) =>
+	posts.sort((a, b) => b.entry.data.pubDate.valueOf() - a.entry.data.pubDate.valueOf());
+
+// Every post under a node, newest first.
+export const getNewestPosts = (series: Series): Post[] => newestFirst(getReadingOrder(series));
+
 // Every post of a language, newest first.
 export async function getPosts(lang: Lang): Promise<Post[]> {
-	return (await getTopics(lang))
-		.flatMap(getReadingOrder)
-		.sort((a, b) => b.entry.data.pubDate.valueOf() - a.entry.data.pubDate.valueOf());
+	return newestFirst((await getTopics(lang)).flatMap(getReadingOrder));
 }
 
 // "2 months ago" / "2 tháng trước". Computed at build time, so it only refreshes on deploy.
@@ -208,12 +201,12 @@ export function getRelativeTime(date: Date, lang: Lang) {
 // `/<topic>/series/[<path>/]` is a topic, a series or a post. Topics use the series page too.
 export type SeriesRouteProps =
 	| { kind: 'series'; series: Series }
-	// `prev` and `next` run across the chapters of the post's series, and stop at its ends
+	// `prev` and `next` stay within the post's series, and stop at its ends
 	| { kind: 'post'; post: Post; series: Series; prev?: Post; next?: Post };
 
 export async function getSeriesRouteStaticPaths(lang: Lang) {
 	return (await getTopics(lang)).flatMap((topic) => {
-		// 'topic-1/a/b' -> { topic: 'topic-1', path: 'a/b' }; the topic page itself has no path
+		// 'topic/a/b' -> { topic: 'topic', path: 'a/b' }; the topic page itself has no path
 		const params = (path: string) => ({
 			topic: topic.path,
 			path: path.split('/').slice(1).join('/') || undefined,
@@ -223,28 +216,22 @@ export async function getSeriesRouteStaticPaths(lang: Lang) {
 				params: params(topic.path),
 				props: { kind: 'series', series: topic } satisfies SeriesRouteProps,
 			},
-			...topic.children.flatMap((root) => {
-				const reading = getReadingOrder(root);
-				return withDescendants(root).flatMap((series) => [
-					{
-						params: params(series.path),
-						props: { kind: 'series', series } satisfies SeriesRouteProps,
-					},
-					...series.posts.map((post) => {
-						const index = reading.indexOf(post);
-						return {
-							params: params(`${series.path}/${post.slug}`),
-							props: {
-								kind: 'post',
-								post,
-								series,
-								prev: reading[index - 1],
-								next: reading[index + 1],
-							} satisfies SeriesRouteProps,
-						};
-					}),
-				]);
-			}),
+			...topic.children.flatMap((series) => [
+				{
+					params: params(series.path),
+					props: { kind: 'series', series } satisfies SeriesRouteProps,
+				},
+				...series.posts.map((post, index) => ({
+					params: params(`${series.path}/${post.slug}`),
+					props: {
+						kind: 'post',
+						post,
+						series,
+						prev: series.posts[index - 1],
+						next: series.posts[index + 1],
+					} satisfies SeriesRouteProps,
+				})),
+			]),
 		];
 	});
 }

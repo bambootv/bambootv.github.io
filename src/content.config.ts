@@ -5,7 +5,7 @@ import { AUTHOR } from './consts';
 
 // Everything lives in `src/content/topics/<lang>/<topic>/`. Any folder with an index.md is a
 // level of the tree: the top folders are topics, the folders inside them are series, and a
-// series holds posts, child series, or both.
+// series holds posts.
 //   index.md        the topic or series itself
 //   NN-slug.md(x)   a post; NN is its position in the series
 const base = './src/content/topics';
@@ -17,7 +17,7 @@ const series = defineCollection({
 			title: z.string(),
 			description: z.string(),
 			cover: image(),
-			// Position among its siblings (topics, or series of the same parent)
+			// Position among its siblings (topics, or series of the same topic)
 			order: z.number().default(0),
 		}),
 });

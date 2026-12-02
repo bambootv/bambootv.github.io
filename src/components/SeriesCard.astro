@@ -3,10 +3,10 @@ import { Image } from 'astro:assets';
 import { getLang, useCounts, useTranslations } from '../i18n/ui';
 import type { Series } from '../lib/posts';
 
-// A series or a chapter, shown in the same grid as post cards with the theme's post card markup.
+// A series, shown in the same grid as post cards with the theme's post card markup.
 interface Props {
 	series: Series;
-	// Show the series' topic in the category slot instead of the counts, as on `/series/`
+	// Show the series' topic in the category slot instead of the count, as on `/series/`
 	showTopic?: boolean;
 }
 
@@ -17,11 +17,7 @@ const t = useTranslations(lang);
 const count = useCounts(lang);
 const topic = series.ancestors[0];
 
-const levelLabel = series.level === 'chapter' ? `${t('level.chapter')} ${series.position}` : t('level.series');
-const counts =
-	series.level === 'chapter'
-		? count.posts(series.postCount)
-		: `${count.chapters(series.children.length)} · ${count.posts(series.postCount)}`;
+const counts = count.posts(series.postCount);
 ---
 
 <div class="post col-xl-6">
@@ -32,7 +28,7 @@ const counts =
 	</div>
 	<div class="post-details">
 		<div class="post-meta d-flex justify-content-between">
-			<div class="date meta-last">{showTopic ? counts : levelLabel}</div>
+			<div class="date meta-last">{showTopic ? counts : t('level.series')}</div>
 			<div class="category">
 				{showTopic && topic ? <a href={topic.url}>{topic.title}</a> : <a href={series.url}>{counts}</a>}
 			</div>

@@ -1,0 +1,543 @@
+---
+import { getLang, useTranslations } from '../i18n/ui';
+import type { Short } from '../lib/shorts';
+
+// The viewer at /random/<id>/, laid out like YouTube Shorts: one YouTube player that steps through
+// all shorts in random order. Nothing is laid over the player (YouTube's embed rules), so swipes
+// and the mouse wheel only work around it. Without JavaScript the page still shows its own video.
+interface Props {
+	shorts: Short[];
+	current: Short;
+}
+
+const { shorts, current } = Astro.props;
+const t = useTranslations(getLang(Astro.currentLocale));
+const embed = `https://www.youtube-nocookie.com/embed/${current.id}?enablejsapi=1&playsinline=1&rel=0`;
+const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\u003c');
+---
+
+<main class="short-viewer">
+	<div class="short-info">
+		<div class="short-channel">
+			<span id="short-avatar" class="short-avatar" aria-hidden="true">{[...current.channel][0]}</span>
+			<a id="short-source" href={current.source} target="_blank" rel="noopener" title={t('short.source')}>{current.channel}</a>
+		</div>
+		<h1 id="short-title" class="h6" aria-live="polite">{current.title}</h1>
+		<a id="short-place" class="short-place" href={current.place.url}>
+			<i class="fa fa-play"></i> <span>{current.place.title}</span>
+		</a>
+	</div>
+
+	<div class="short-stage">
+		<div class="short-frame">
+			<iframe
+				id="short-iframe"
+				src={embed}
+				title={current.title}
+				allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+				referrerpolicy="strict-origin-when-cross-origin"></iframe>
+		</div>
+	</div>
+
+	<div class="short-actions">
+		<button type="button" id="short-sound" data-mute={t('short.mute')} data-unmute={t('short.unmute')}>
+			<i class="fa fa-volume-up"></i><span>{t('short.mute')}</span>
+		</button>
+		<button type="button" id="short-share" data-share={t('short.share')} data-copied={t('short.copied')}>
+			<i class="fa fa-share"></i><span aria-live="polite">{t('short.share')}</span>
+		</button>
+	</div>
+
+	<div class="short-steps">
+		<button type="button" id="short-prev" aria-label={t('short.prev')} title={t('short.prev')} disabled>
+			<i class="fa fa-arrow-up"></i>
+		</button>
+		<button type="button" id="short-next" aria-label={t('short.next')} title={t('short.next')}>
+			<i class="fa fa-arrow-down"></i>
+		</button>
+	</div>
+</main>
+
+<script type="application/json" id="short-data" set:html={data} />
+
+<style is:global>
+	/* The page is exactly one screen: the theme's header, then the viewer */
+	body:has(.short-viewer) {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		height: 100dvh;
+		overflow: hidden;
+	}
+
+	body:has(.short-viewer) > .header {
+		flex: none;
+	}
+</style>
+
+<style>
+	.short-viewer {
+		display: grid;
+		/* The stage takes the height; the side columns share the rest of the width */
+		grid-template-rows: minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+		flex: 1;
+		column-gap: 14px;
+		min-height: 0;
+		/* Lined up with the header's container; the margins still take swipes and the wheel */
+		padding: 20px max(15px, calc((100% - 1110px) / 2));
+		overflow: hidden;
+		color: #222;
+		/* Swipes here change video instead of scrolling or pulling to refresh */
+		overscroll-behavior: contain;
+		touch-action: pan-x pinch-zoom;
+	}
+
+	.short-viewer a {
+		color: inherit;
+	}
+
+	.short-stage {
+		height: 100%;
+		aspect-ratio: 9 / 16;
+	}
+
+	.short-frame {
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		border-radius: 12px;
+		background: #000;
+	}
+
+	.short-frame iframe {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	.short-info {
+		align-self: end;
+		max-width: 400px;
+		min-width: 0;
+	}
+
+	.short-channel {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 0.9em;
+		font-weight: 600;
+	}
+
+	.short-avatar {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background: #e5e5e5;
+	}
+
+	.short-info h1 {
+		display: -webkit-box;
+		margin: 12px 0;
+		overflow: hidden;
+		line-height: 1.35;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	.short-place {
+		display: inline-block;
+		max-width: 100%;
+		padding: 4px 12px;
+		overflow: hidden;
+		border-radius: 14px;
+		background: #f0f0f0;
+		font-size: 0.78em;
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.short-place i {
+		margin-right: 4px;
+		font-size: 0.85em;
+	}
+
+	.short-actions {
+		display: flex;
+		flex-direction: column;
+		align-self: end;
+		gap: 14px;
+		width: 72px;
+	}
+
+	.short-actions button {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font-size: 0.75rem;
+		line-height: 1.2;
+		text-align: center;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.short-actions i,
+	.short-steps button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		border: 0;
+		border-radius: 50%;
+		background: #f0f0f0;
+		color: inherit;
+		font-size: 1.2rem;
+		cursor: pointer;
+	}
+
+	.short-actions button:hover i,
+	.short-steps button:hover {
+		background: #e2e2e2;
+	}
+
+	/* The browser refused to play with sound: the button asks for a click */
+	#short-sound.waiting i {
+		background: #222;
+		color: #fff;
+	}
+
+	.short-steps {
+		display: flex;
+		flex-direction: column;
+		align-self: center;
+		justify-self: end;
+		gap: 14px;
+	}
+
+	.short-steps button {
+		width: 56px;
+		height: 56px;
+	}
+
+	.short-steps button:disabled {
+		visibility: hidden;
+	}
+
+	/* Phones and narrow windows: the player, then the text, then one row of buttons */
+	@media (max-width: 991px), (max-aspect-ratio: 11/10) {
+		.short-viewer {
+			grid-template-rows: minmax(0, 1fr) auto auto;
+			grid-template-columns: minmax(0, 1fr) auto;
+			row-gap: 10px;
+			padding: 10px 12px;
+		}
+
+		.short-stage {
+			grid-row: 1;
+			grid-column: 1 / -1;
+			justify-self: center;
+			max-width: 100%;
+		}
+
+		.short-info {
+			grid-row: 2;
+			grid-column: 1 / -1;
+			max-width: none;
+		}
+
+		.short-info h1 {
+			margin: 6px 0;
+		}
+
+		.short-avatar {
+			width: 28px;
+			height: 28px;
+		}
+
+		.short-actions {
+			grid-row: 3;
+			flex-direction: row;
+			gap: 2px;
+			width: auto;
+		}
+
+		.short-actions button {
+			width: 58px;
+			gap: 3px;
+			font-size: 0.68rem;
+		}
+
+		.short-steps {
+			grid-row: 3;
+			flex-direction: row;
+			gap: 8px;
+		}
+
+		.short-actions i,
+		.short-steps button {
+			width: 42px;
+			height: 42px;
+		}
+
+		.short-steps button:disabled {
+			visibility: visible;
+			opacity: 0.35;
+		}
+	}
+</style>
+
+<script>
+	import type { Short } from '../lib/shorts';
+	import { shuffle } from '../lib/shuffle';
+
+	// The parts of the YouTube IFrame API used here
+	interface Player {
+		loadVideoById(id: string): void;
+		playVideo(): void;
+		mute(): void;
+		unMute(): void;
+		isMuted(): boolean;
+		getPlayerState(): number;
+		getCurrentTime(): number;
+		getDuration(): number;
+		getIframe(): HTMLIFrameElement;
+	}
+	interface PlayerOptions {
+		events: {
+			onReady?: () => void;
+			onStateChange?: (event: { data: number }) => void;
+			onError?: () => void;
+			onAutoplayBlocked?: () => void;
+		};
+	}
+	type YouTubeWindow = Window & {
+		YT?: { Player: new (id: string, options: PlayerOptions) => Player };
+		onYouTubeIframeAPIReady?: () => void;
+	};
+	const ENDED = 0;
+	const PLAYING = 1;
+	const BUFFERING = 3;
+
+	const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+	const viewer = document.querySelector<HTMLElement>('.short-viewer')!;
+	const stage = viewer.querySelector<HTMLElement>('.short-stage')!;
+	const prevButton = $<HTMLButtonElement>('short-prev');
+	const nextButton = $<HTMLButtonElement>('short-next');
+	const soundButton = $<HTMLButtonElement>('short-sound');
+	const shareButton = $<HTMLButtonElement>('short-share');
+
+	const { shorts, current }: { shorts: Short[]; current: string } = JSON.parse($('short-data').textContent!);
+	const first = shorts.find((short) => short.id === current)!;
+
+	// What has been watched and what comes next; another shuffled round is added when it runs out
+	const queue = [first, ...shuffle(shorts.filter((short) => short !== first))];
+	let index = 0;
+	let player: Player | undefined;
+	let ready = false;
+	// Videos in a row that could not be played
+	let failures = 0;
+	// Playback position at the last tick, see `tick`
+	let lastTime = 0;
+	// Muted by the browser's autoplay rules, not by the visitor
+	let waitingForSound = false;
+
+	function show(direction: 1 | -1) {
+		const target = index + direction;
+		if (!ready || target < 0) return;
+		if (target === queue.length) {
+			const round = shuffle(shorts);
+			// Don't play the same video twice in a row
+			if (round[0] === queue[index]) round.push(round.shift()!);
+			queue.push(...round);
+		}
+		const from = queue[index];
+		const short = queue[target];
+		index = target;
+
+		lastTime = 0;
+		player!.loadVideoById(short.id);
+		player!.getIframe().title = short.title;
+		$('short-avatar').textContent = [...short.channel][0];
+		$('short-title').textContent = short.title;
+		$('short-source').textContent = short.channel;
+		$<HTMLAnchorElement>('short-source').href = short.source;
+		const place = $<HTMLAnchorElement>('short-place');
+		place.querySelector('span')!.textContent = short.place.title;
+		place.href = short.place.url;
+		prevButton.disabled = index === 0;
+
+		// One history entry for the whole session, so Back returns to the grid
+		history.replaceState(history.state, '', short.url);
+		document.title = document.title.replace(from.title, () => short.title);
+		document.querySelectorAll<HTMLAnchorElement>('.langs a').forEach((link) => {
+			link.href = link.href.replace(`/random/${from.id}`, `/random/${short.id}`);
+		});
+
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			stage.animate(
+				[
+					{ transform: `translateY(${direction * 60}px)`, opacity: 0.3 },
+					{ transform: 'none', opacity: 1 },
+				],
+				{ duration: 250, easing: 'ease-out' },
+			);
+		}
+	}
+
+	// ---- sound
+
+	function showSound(muted: boolean) {
+		soundButton.querySelector('span')!.textContent = (muted ? soundButton.dataset.unmute : soundButton.dataset.mute)!;
+		soundButton.querySelector('i')!.className = `fa fa-volume-${muted ? 'off' : 'up'}`;
+		soundButton.classList.toggle('waiting', muted && waitingForSound);
+	}
+
+	function setMuted(muted: boolean) {
+		const wasBlocked = waitingForSound;
+		waitingForSound = false;
+		if (muted) player!.mute();
+		else player!.unMute();
+		// A browser that still refuses sound pauses the video: start it again (or fall back to muted)
+		if (wasBlocked && !muted) player!.playVideo();
+		showSound(muted);
+	}
+
+	// Videos start with sound. Where the browser refuses that before the visitor has touched the
+	// page, play without it and turn the sound on at the first click, tap or key.
+	function playMuted() {
+		waitingForSound = true;
+		player!.mute();
+		player!.playVideo();
+		showSound(true);
+	}
+
+	function onFirstGesture(event: Event) {
+		// The sound button does its own thing
+		if (!waitingForSound || (event.target instanceof Node && soundButton.contains(event.target))) return;
+		setMuted(false);
+	}
+	document.addEventListener('click', onFirstGesture);
+	document.addEventListener('touchend', onFirstGesture);
+	document.addEventListener('keydown', onFirstGesture);
+
+	soundButton.addEventListener('click', () => {
+		if (ready) setMuted(!player!.isMuted());
+	});
+
+	// ---- share
+
+	shareButton.addEventListener('click', async () => {
+		const { title } = queue[index];
+		try {
+			if (navigator.share) return await navigator.share({ title, url: location.href });
+			await navigator.clipboard.writeText(location.href);
+		} catch {
+			// Cancelled, or not allowed
+			return;
+		}
+		const label = shareButton.querySelector('span')!;
+		label.textContent = shareButton.dataset.copied!;
+		setTimeout(() => (label.textContent = shareButton.dataset.share!), 2000);
+	});
+
+	// ---- previous and next
+
+	prevButton.addEventListener('click', () => show(-1));
+	nextButton.addEventListener('click', () => show(1));
+
+	document.addEventListener('keydown', (event) => {
+		if (event.target instanceof Element && event.target.closest('input, textarea, select')) return;
+		if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+		event.preventDefault();
+		show(event.key === 'ArrowDown' ? 1 : -1);
+	});
+
+	// One step per wheel gesture: a trackpad keeps sending events, so wait for a pause in between
+	let lastWheel = 0;
+	viewer.addEventListener(
+		'wheel',
+		(event) => {
+			// Ctrl + wheel is the browser's zoom
+			if (event.ctrlKey || Math.abs(event.deltaY) < 4) return;
+			event.preventDefault();
+			const pause = event.timeStamp - lastWheel;
+			lastWheel = event.timeStamp;
+			if (pause > 200) show(event.deltaY > 0 ? 1 : -1);
+		},
+		{ passive: false },
+	);
+
+	let touch: Touch | undefined;
+	viewer.addEventListener('touchstart', (event) => {
+		touch = event.touches.length === 1 ? event.touches[0] : undefined;
+	}, { passive: true });
+	viewer.addEventListener('touchend', (event) => {
+		if (!touch) return;
+		const end = event.changedTouches[0];
+		const x = end.clientX - touch.clientX;
+		const y = end.clientY - touch.clientY;
+		touch = undefined;
+		if (Math.abs(y) > 50 && Math.abs(y) > Math.abs(x)) show(y < 0 ? 1 : -1);
+	});
+
+	// ---- player
+
+	// YouTube's embed loops Shorts instead of reporting their end, so a jump from the last second
+	// back to the start counts as the end.
+	function tick() {
+		// The sound can also be changed with YouTube's own controls
+		const muted = player!.isMuted();
+		if (!muted) waitingForSound = false;
+		showSound(muted);
+		const time = player!.getCurrentTime() ?? 0;
+		const duration = player!.getDuration() ?? 0;
+		const looped = duration > 3 && lastTime > duration - 1.5 && time < 1.5;
+		lastTime = time;
+		if (looped) show(1);
+	}
+
+	function attach() {
+		player = new (window as YouTubeWindow).YT!.Player('short-iframe', {
+			events: {
+				onReady: () => {
+					ready = true;
+					setInterval(tick, 500);
+					player!.unMute();
+					player!.playVideo();
+					// Not every browser reports a blocked autoplay
+					setTimeout(() => {
+						if (index === 0 && lastTime === 0 && ![PLAYING, BUFFERING].includes(player!.getPlayerState())) playMuted();
+					}, 2500);
+				},
+				onStateChange: ({ data }) => {
+					if (data === PLAYING) failures = 0;
+					if (data === ENDED) show(1);
+				},
+				// Deleted, private, or embedding not allowed
+				onError: () => {
+					failures += 1;
+					if (failures < shorts.length) show(1);
+				},
+				onAutoplayBlocked: playMuted,
+			},
+		});
+	}
+
+	(window as YouTubeWindow).onYouTubeIframeAPIReady = attach;
+	const api = document.createElement('script');
+	api.src = 'https://www.youtube.com/iframe_api';
+	document.head.append(api);
+</script>

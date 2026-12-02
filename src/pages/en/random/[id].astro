@@ -1,0 +1,14 @@
+---
+import { getShorts } from '../../../lib/shorts';
+import Page from '../../random/[id].astro';
+
+export async function getStaticPaths() {
+	return (await getShorts('en')).map(({ id }) => ({ params: { id }, props: { id } }));
+}
+
+interface Props {
+	id: string;
+}
+---
+
+<Page {...Astro.props} />

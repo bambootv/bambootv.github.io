@@ -1,0 +1,56 @@
+---
+import type { Short } from '../lib/shorts';
+
+// A short video in the grid of /random/, with the theme's post card markup and a portrait thumbnail.
+interface Props {
+	short: Short;
+}
+
+const { short } = Astro.props;
+// Some videos have no portrait thumbnail: YouTube then sends a grey 120×90 image (which still
+// counts as loaded), replaced by the landscape thumbnail cropped to its middle
+const thumbnail = `https://i.ytimg.com/vi/${short.id}/oardefault.jpg`;
+const fallback = `https://i.ytimg.com/vi/${short.id}/hqdefault.jpg`;
+---
+
+<div class="post short-card col-6 col-md-4">
+	<div class="post-thumbnail">
+		<a href={short.url}>
+			<img src={thumbnail} alt="" loading="lazy" onload={`if(this.naturalWidth===120)this.src='${fallback}'`} />
+			<span class="short-card-play"><i class="fa fa-play"></i></span>
+		</a>
+	</div>
+	<div class="post-details">
+		<div class="post-meta">
+			<div class="category"><a href={short.place.url}>{short.place.title}</a></div>
+		</div>
+		<a href={short.url}>
+			<h3 class="h6">{short.title}</h3>
+		</a>
+	</div>
+</div>
+
+<style>
+	.post-thumbnail a {
+		position: relative;
+		display: block;
+		aspect-ratio: 9 / 16;
+		overflow: hidden;
+		border-radius: 12px;
+		background: #eee;
+	}
+
+	.post-thumbnail img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.short-card-play {
+		position: absolute;
+		left: 12px;
+		bottom: 10px;
+		color: #fff;
+		text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+	}
+</style>

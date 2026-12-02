@@ -16,7 +16,6 @@ const { series } = Astro.props;
 const { title, description, cover } = series.entry.data;
 const t = useTranslations(getLang(Astro.currentLocale));
 const { Content } = await render(series.entry);
-const heading = series.level === 'chapter' ? `${t('level.chapter')} ${series.position}: ${title}` : title;
 // A topic page opens with a banner that carries its title and description
 const isTopic = series.level === 'topic';
 ---
@@ -47,7 +46,7 @@ const isTopic = series.level === 'topic';
 						{
 							!isTopic && (
 								<>
-									<h1>{heading}</h1>
+									<h1>{title}</h1>
 									<p class="text-big">{description}</p>
 								</>
 							)

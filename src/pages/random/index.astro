@@ -1,0 +1,33 @@
+---
+import ShortCard from '../../components/ShortCard.astro';
+import { getLang, useTranslations } from '../../i18n/ui';
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getShorts } from '../../lib/shorts';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+// Built in list order; the script below shuffles the cards on every visit.
+const shorts = await getShorts(lang);
+---
+
+<MainLayout title={t('nav.random')} activeNav="random">
+	<div class="container">
+		{/* As wide as the listing next to a sidebar on other pages, but centred */}
+		<div class="row justify-content-center">
+			<main class="posts-listing col-lg-8">
+				<div class="container">
+					<div id="short-list" class="row">
+						{shorts.map((short) => <ShortCard short={short} />)}
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+</MainLayout>
+
+<script>
+	import { shuffle } from '../../lib/shuffle';
+
+	const list = document.querySelector('#short-list');
+	if (list) list.append(...shuffle([...list.children]));
+</script>

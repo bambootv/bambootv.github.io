@@ -14,6 +14,11 @@ export default defineConfig({
 			prefixDefaultLocale: false,
 		},
 	},
+	// The posts page became /random/
+	redirects: {
+		'/blog': '/random/',
+		'/en/blog': '/en/random/',
+	},
 	integrations: [
 		mdx(),
 		sitemap({
