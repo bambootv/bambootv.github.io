@@ -38,12 +38,14 @@ const hasComments = commentCount !== undefined;
 		</a>
 		<p class="text-muted">{description}</p>
 		<footer class="post-footer d-flex align-items-center">
+			{/* Single author: name and avatar hidden.
 			<div class="author d-flex align-items-center flex-wrap">
 				<div class="avatar">
 					<img src={authorAvatar} alt="" class="img-fluid" />
 				</div>
 				<div class="title"><span>{author}</span></div>
 			</div>
+			*/}
 			<div class:list={['date', { 'meta-last': !hasComments }]}>
 				<i class="icon-clock"></i>
 				<time datetime={pubDate.toISOString()}>{getRelativeTime(pubDate, lang)}</time>

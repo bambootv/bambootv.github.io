@@ -6,12 +6,16 @@ const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
 <MainLayout title={t('404.title')} activeNav="home" availableLangs={[]}>
-	<!-- Vietnamese pages used to live at the root ('/cong-viec/...'): send old links to '/vi/cong-viec/...' -->
+	<!-- Old links, sent to where the page lives now:
+	     Vietnamese pages used to live at the root ('/cong-viec/...' -> '/vi/cong-viec/...'),
+	     and Vietnamese URLs used 'series' after the topic ('/vi/x/series/...' -> '/vi/x/chu-de/...'). -->
 	<script is:inline slot="head">
 		(function () {
 			var path = location.pathname;
 			var first = path.split('/')[1];
-			if (first && first !== 'vi' && first !== 'en') location.replace('/vi' + path + location.search + location.hash);
+			if (first && first !== 'vi' && first !== 'en') path = '/vi' + path;
+			path = path.replace(/^\/vi\/([^/]+)\/series(\/|$)/, '/vi/$1/chu-de$2');
+			if (path !== location.pathname) location.replace(path + location.search + location.hash);
 		})();
 	</script>
 	<style>

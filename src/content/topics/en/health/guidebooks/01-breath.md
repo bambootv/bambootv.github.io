@@ -1,0 +1,47 @@
+---
+title: 'Book summary: Breath'
+description: 'The science of how we breathe, and why many people breathe wrong.'
+pubDate: '2026-03-26'
+heroImage: '../../../../../assets/blog-post-1.jpeg'
+commentCount: 9
+---
+
+I read this book after training for long-distance cycling and noticing that I often breathe through my mouth.
+
+## About the book
+
+- **Author:** James Nestor
+- **Published:** 2020
+- **Vietnamese edition:** (to fill in)
+- **When I read it:** (to fill in)
+
+## Summary in 3 sentences
+
+1. How we breathe affects our health more than we think.
+2. Breathing through the nose is better than through the mouth.
+3. Breathing slower and less helps the body relax.
+
+## Key ideas
+
+### Breathing through the nose
+
+The nose filters, warms and moistens the air before it reaches the lungs.
+
+### Slowing down
+
+About six breaths a minute helps the body settle.
+
+## Worth remembering
+
+> How you breathe matters as much as what you eat.
+>
+> — James Nestor (paraphrased, check against the book)
+
+## How I apply it
+
+- Practise nose breathing on easy rides
+- Five minutes of slow breathing before sleep
+
+## Should you read it?
+
+Yes, if you play sports or are often stressed.

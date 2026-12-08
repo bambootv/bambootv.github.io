@@ -27,6 +27,7 @@ const isTopic = series.level === 'topic';
 	activeNav={series.level === 'topic' ? 'map' : 'series'}
 	contentLang={series.lang}
 	translations={series.translations}
+	alternates={series.paths}
 >
 	{isTopic && <TopicBanner topic={series} />}
 	<div class="container">

@@ -39,7 +39,7 @@ export async function getShorts(lang: Lang): Promise<Short[]> {
 		seen.add(id);
 		return {
 			id,
-			title: short.title,
+			title: lang === 'en' ? short.titleEn : short.title,
 			channel: short.channel,
 			url: getRelativeLocaleUrl(lang, pagePath('shorts', lang, id)),
 			source: `https://www.youtube.com/shorts/${id}`,

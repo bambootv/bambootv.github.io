@@ -28,6 +28,7 @@ interface Props {
 	// Language of the file being shown and the languages that have their own file
 	contentLang?: Lang;
 	translations?: Lang[];
+	alternates?: Record<Lang, string>;
 }
 
 const {
@@ -46,6 +47,7 @@ const {
 	next,
 	contentLang,
 	translations,
+	alternates,
 } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
@@ -61,6 +63,7 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 	activeNav="series"
 	contentLang={contentLang}
 	translations={translations}
+	alternates={alternates}
 >
 	<div class="container">
 		<div class="row">
@@ -89,9 +92,11 @@ const fallbackLang = contentLang !== lang ? contentLang : undefined;
 								pubDate && (
 									<>
 										<div class="post-byline">
+											{/* Single author: name and avatar hidden.
 											<img src={authorAvatar} alt="" class="post-byline-avatar" />
+											*/}
 											<div>
-												<div class="post-byline-author">{author}</div>
+												{/* <div class="post-byline-author">{author}</div> */}
 												<div class="post-byline-info">
 													{readingTime && (
 														<span>
