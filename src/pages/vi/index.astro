@@ -40,8 +40,6 @@ const featured = await Promise.all(
 
 // "Latest from the blog": the newest posts of all topics.
 const latest = (await getPosts(lang)).slice(0, 3);
-
-const dividerUrl = topics.find((topic) => topic.path === 'tam-thuc')?.url ?? mapUrl;
 ---
 
 <MainLayout activeNav="home">
@@ -52,7 +50,6 @@ const dividerUrl = topics.find((topic) => topic.path === 'tam-thuc')?.url ?? map
 				<div class="row">
 					<div class="col-lg-7">
 						<h1>{t('home.hero.title')}</h1>
-						<a href={mapUrl} class="hero-link">{t('home.hero.cta')}</a>
 					</div>
 				</div>
 				<a href=".intro" class="continue link-scroll"><i class="fa fa-long-arrow-down"></i> {t('home.hero.scroll')}</a>
@@ -99,12 +96,14 @@ const dividerUrl = topics.find((topic) => topic.path === 'tam-thuc')?.url ?? map
 											</header>
 											<p>{description}</p>
 											<footer class="post-footer d-flex align-items-center">
+												{/* Single author: name and avatar hidden.
 												<div class="author d-flex align-items-center flex-wrap">
 													<div class="avatar">
 														<img src={AUTHOR.avatar} alt="" class="img-fluid" />
 													</div>
 													<div class="title"><span>{AUTHOR.name}</span></div>
 												</div>
+												*/}
 												<div class="date">
 													<i class="fa fa-folder-open-o"></i> {count.series(topic.children.length)}
 												</div>
@@ -129,7 +128,7 @@ const dividerUrl = topics.find((topic) => topic.path === 'tam-thuc')?.url ?? map
 				<div class="row">
 					<div class="col-md-7">
 						<h2>{t('home.divider.text')}</h2>
-						<a href={dividerUrl} class="hero-link">{t('home.divider.cta')}</a>
+						<a href={mapUrl} class="hero-link">{t('home.divider.cta')}</a>
 					</div>
 				</div>
 			</div>

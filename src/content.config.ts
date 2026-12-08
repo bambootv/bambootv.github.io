@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { AUTHOR } from './consts';
 
-// Everything lives in `src/content/topics/<lang>/<topic>/`. Any folder with an index.md is a
+// Everything lives in `src/content/topics/<lang>/<topic>/`; each language names its own folders. Any folder with an index.md is a
 // level of the tree: the top folders are topics, the folders inside them are series, and a
 // series holds posts.
 //   index.md        the topic or series itself
@@ -19,6 +19,9 @@ const series = defineCollection({
 			cover: image(),
 			// Position among its siblings (topics, or series of the same topic)
 			order: z.number().default(0),
+			// In a translation: the Vietnamese folder this one translates, e.g. 'suc-khoe' in en/health/.
+			// Leave it out when the folder has the same name in both languages.
+			vi: z.string().optional(),
 		}),
 });
 

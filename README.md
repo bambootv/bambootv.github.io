@@ -23,37 +23,40 @@ Cố định ba cấp: lĩnh vực và chủ đề là thư mục có `index.md`
 ```
 src/content/topics/
   vi/
-    than-suc-khoe/                   lĩnh vực (topic)
+    suc-khoe/                   lĩnh vực (topic)
       index.md
       dap-xe-xuyen-viet/             chủ đề (series)
         index.md
         01-chon-xe-va-do-nghe.md     Bài 1 của chủ đề
         02-luyen-the-luc-truoc-chuyen-di.md     Bài 2
     tam-thuc/
-  en/                                bản dịch, chỉ tạo khi có (xem "Bản tiếng Anh")
+  en/                                bản tiếng Anh, tên thư mục và file tiếng Anh (xem "Bản tiếng Anh")
+    health/                          = vi/suc-khoe
+      cycling-across-vietnam/        = vi/suc-khoe/dap-xe-xuyen-viet
+        01-choosing-a-bike-and-gear.md = Bài 1
 ```
 
-Sáu lĩnh vực, nở dần từ trong ra ngoài theo `order`: Trí tuệ (`tri-tue`), Tâm thức (`tam-thuc`), Thân - Sức khoẻ (`than-suc-khoe`), Công việc (`cong-viec`), Kết nối (`ket-noi`), Tài chính (`tai-chinh`).
+Sáu lĩnh vực, nở dần từ trong ra ngoài theo `order`: Trí tuệ (`tri-tue`), Tâm thức (`tam-thuc`), Sức khoẻ (`suc-khoe`), Công việc (`cong-viec`), Kết nối (`ket-noi`), Tài chính (`tai-chinh`).
 
 | Đường dẫn | Trang |
 |---|---|
 | `/vi/` | Trang chủ; ba khối featured là ba shortcut cố định (xem "Ba shortcut ở trang chủ") |
 | `/vi/ban-do/` | Bản đồ: mọi lĩnh vực (menu "Bản đồ"), mỗi lĩnh vực một cụm: hàng link chủ đề và năm bài mới nhất theo `pubDate` |
 | `/vi/chu-de/` | Mọi chủ đề của mọi lĩnh vực (menu "Chủ đề") |
-| `/vi/than-suc-khoe/series/` | Một lĩnh vực và các chủ đề của nó |
-| `/vi/than-suc-khoe/series/dap-xe-xuyen-viet/` | Một chủ đề và các bài |
-| `/vi/than-suc-khoe/series/dap-xe-xuyen-viet/chon-xe-va-do-nghe/` | Một bài viết |
+| `/vi/suc-khoe/chu-de/` | Một lĩnh vực và các chủ đề của nó |
+| `/vi/suc-khoe/chu-de/dap-xe-xuyen-viet/` | Một chủ đề và các bài |
+| `/vi/suc-khoe/chu-de/dap-xe-xuyen-viet/chon-xe-va-do-nghe/` | Một bài viết |
 | `/vi/video-ngan/` | Lưới video ngắn (menu "Video ngắn"), xáo lại mỗi lần mở |
 | `/vi/video-ngan/<mã video>/` | Trình xem dọc kiểu YouTube Shorts |
 | `/vi/du-an/` | Dự án (menu "Dự án"), hiện là các thẻ mẫu viết tay trong `src/pages/vi/du-an/index.astro` |
 
-Bản tiếng Anh của các trang menu có đường dẫn tiếng Anh: `/en/map/`, `/en/topics/`, `/en/shorts/`, `/en/projects/`. Bảng tên đường dẫn theo ngôn ngữ là `pages` trong `src/i18n/ui.ts`; nút VI/EN tự chuyển sang đúng trang.
+Bản tiếng Anh dùng đường dẫn tiếng Anh: trang menu là `/en/map/`, `/en/topics/`, `/en/shorts/`, `/en/projects/`; lĩnh vực, chủ đề, bài lấy tên thư mục và file bên `en/`, với `topics` thay cho `chu-de`, ví dụ `/en/health/topics/cycling-across-vietnam/choosing-a-bike-and-gear/`. Bảng tên đường dẫn theo ngôn ngữ là `pages` trong `src/i18n/ui.ts`; nút VI/EN tự chuyển sang đúng trang.
 
-Link tới bài khác viết trong Markdown phải có đầu `/vi/` (hoặc `/en/`), ví dụ `[Hít thở đúng cách](/vi/than-suc-khoe/series/an-ngu-tho/hit-tho-dung-cach/)`. Link cũ không có `/vi/` vẫn mở được vì trang 404 tự chuyển sang `/vi/...`.
+Link tới bài khác viết trong Markdown phải có đầu `/vi/` (hoặc `/en/`), ví dụ `[Hít thở đúng cách](/vi/suc-khoe/chu-de/an-ngu-tho/hit-tho-dung-cach/)`; bài tiếng Anh link tới đường dẫn tiếng Anh (`/en/health/topics/eat-sleep-breathe/breathing-right/`). Link cũ không có `/vi/`, hoặc còn `series` trong đường dẫn tiếng Việt, vẫn mở được vì trang 404 tự chuyển sang đường dẫn mới.
 
 Quy tắc:
 
-- **Đường dẫn đi theo thư mục**, có thêm chữ `series` ngay sau tên lĩnh vực, và giống nhau ở cả hai ngôn ngữ, chỉ khác đầu `/vi/` hay `/en/`. Đổi tên hay chuyển thư mục là đổi đường dẫn.
+- **Đường dẫn đi theo thư mục** của từng ngôn ngữ, có thêm `chu-de` (tiếng Anh: `topics`) ngay sau tên lĩnh vực. Đổi tên hay chuyển thư mục là đổi đường dẫn.
 - **Bài viết chỉ nằm trong thư mục chủ đề**, và trong chủ đề không có thư mục con. Tên file bài phải bắt đầu bằng số.
 - **Tên lĩnh vực không được trùng trang sẵn có**: tên đường dẫn của các trang menu ở cả hai ngôn ngữ (`ban-do`, `map`, `chu-de`, `topics`, `video-ngan`, `shorts`, `du-an`, `projects`), `en`, `vi`, `img`, `css`, `js`, `fonts`.
 - **Số ở đầu tên file** là thứ tự bài trong chủ đề. Số này không nằm trong đường dẫn: `01-chon-xe-va-do-nghe.md` thành `.../dap-xe-xuyen-viet/chon-xe-va-do-nghe/`. Đổi thứ tự bài thì đổi số, link không đổi.
@@ -109,13 +112,14 @@ Thêm một mục vào danh sách trong `src/data/shorts.ts`. Video nhúng từ 
 {
   url: 'https://www.youtube.com/shorts/tZstL2MH8aI',
   title: 'Bác Tư: Con cháu ta phải học lịch sử',
+  titleEn: 'Uncle Tư: our children must learn history',   // tên hiện ở /en/shorts/
   channel: 'Pháp Thoại Vô Biên',
-  topic: 'tri-tue',               // thư mục lĩnh vực
-  series: 'tu-duy-ro-rang',       // thư mục chủ đề, tuỳ chọn
+  topic: 'tri-tue',               // thư mục lĩnh vực, tên tiếng Việt
+  series: 'tu-duy-ro-rang',       // thư mục chủ đề, tên tiếng Việt, tuỳ chọn
 },
 ```
 
-Build báo lỗi khi link không phải video YouTube, video bị lặp, hoặc lĩnh vực, chủ đề không tồn tại. Video bị xoá hay chặn nhúng trên YouTube thì trình xem tự bỏ qua. Danh sách này chưa nối với các chủ đề "Video ngắn" của từng lĩnh vực.
+Build báo lỗi khi link không phải video YouTube, video bị lặp, hoặc lĩnh vực, chủ đề không tồn tại. Video bị xoá hay chặn nhúng trên YouTube thì trình xem tự bỏ qua. Video ngắn chỉ xem được từ trang "Video ngắn"; các lĩnh vực, chủ đề không liệt kê chúng, `topic`/`series` chỉ để gắn video vào đúng chỗ.
 
 ### Trang bài viết
 
@@ -129,15 +133,21 @@ Build báo lỗi khi link không phải video YouTube, video bị lặp, hoặc 
 
 ### Bản tiếng Anh
 
-Chỉ cần viết trong `vi/`. Mọi trang đều có sẵn ở `/en/...` với giao diện tiếng Anh; lĩnh vực, chủ đề hay bài nào chưa có file tiếng Anh thì trang đó hiện nội dung tiếng Việt, kèm một dòng báo cho người đọc.
+Mọi file trong `vi/` đều có bản dịch bên `src/content/topics/en/`, dịch sát bản tiếng Việt, kể cả tên thư mục và tên file (thành đường dẫn tiếng Anh). Viết bài mới thì viết bản tiếng Việt rồi thêm bản tiếng Anh:
 
-Khi muốn dịch, tạo file **cùng tên, cùng thư mục** bên `src/content/topics/en/`. Có thể dịch từng file một: dịch một bài mà chưa dịch `index.md` của chủ đề hay lĩnh vực cũng được.
+- **Thư mục** (lĩnh vực, chủ đề) đặt tên tiếng Anh, và `index.md` của nó ghi `vi:` là tên thư mục tiếng Việt mà nó dịch. Thư mục cha phải là bản dịch của thư mục cha bên `vi/`.
+- **Bài** đặt tên file tiếng Anh nhưng **giữ nguyên số đầu**: bài tiếng Anh ghép với bài tiếng Việt cùng số trong cùng chủ đề.
 
 ```
 src/content/topics/
   vi/ket-noi/ky-nang-giao-tiep/01-lang-nghe-chu-dong.md
-  en/ket-noi/ky-nang-giao-tiep/01-lang-nghe-chu-dong.md     trang /en/ dùng file này thay cho bản tiếng Việt
+  en/connection/communication-skills/index.md                ghi  vi: ky-nang-giao-tiep
+  en/connection/communication-skills/01-active-listening.md  bản dịch của bài 01 ở trên
 ```
+
+Chưa kịp dịch thì trang `/en/` vẫn có, dùng nội dung và tên thư mục tiếng Việt, kèm một dòng báo cho người đọc. Build báo lỗi khi `vi:` trỏ tới thư mục không có, khi hai bài trong một chủ đề trùng số, hay khi hai trang trùng đường dẫn.
+
+Video ngắn có thêm `titleEn` trong `src/data/shorts.ts` để hiện tên tiếng Anh ở `/en/shorts/`.
 
 RSS tiếng Việt ở `/vi/rss.xml`. Bài chưa dịch không xuất hiện trong RSS tiếng Anh (`/en/rss.xml`), và trang `/en/` của nó khai `canonical` về trang tiếng Việt.
 
@@ -154,7 +164,7 @@ src/
   lib/feed.ts          RSS
   layouts/             MainLayout (khung chung), PostLayout (trang bài viết)
   components/          thẻ và khối giao diện (PostCard, SeriesCard, TopicIndex, TopicBanner, Sidebar...),
-                       SeriesView (lĩnh vực, chủ đề) và PostView (bài) là hai dạng trang dưới /<topic>/series/
+                       SeriesView (lĩnh vực, chủ đề) và PostView (bài) là hai dạng trang dưới /<topic>/chu-de/
   pages/vi/            trang tiếng Việt
   pages/en/            bọc lại các trang trong pages/vi/ cho tiếng Anh
   pages/index.astro    trang gốc /, chỉ chuyển sang /vi/ hoặc /en/

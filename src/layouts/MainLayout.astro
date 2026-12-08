@@ -24,6 +24,8 @@ interface Props {
 	// Content pages: the language of the file being shown, and the languages that have their own file.
 	contentLang?: Lang;
 	translations?: Lang[];
+	// Content pages: their path in each language, without the locale (they differ per language)
+	alternates?: Record<Lang, string>;
 	// The short video viewer fills the screen and has no footer
 	footer?: boolean;
 }
@@ -38,13 +40,14 @@ const {
 	availableLangs = locales,
 	contentLang = lang,
 	translations = availableLangs,
+	alternates,
 	footer = true,
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 const currentPath = stripLocale(Astro.url.pathname);
 // The same page in another language: top-level pages have their own URL segment per language
-const pathIn = (locale: Lang) => translatePath(currentPath, lang, locale);
+const pathIn = (locale: Lang) => alternates?.[locale] ?? translatePath(currentPath, lang, locale);
 // A page showing another language's content points search engines at the original
 const canonicalURL =
 	contentLang === lang ? new URL(Astro.url.pathname, Astro.site) : getAbsoluteLocaleUrl(contentLang, pathIn(contentLang));

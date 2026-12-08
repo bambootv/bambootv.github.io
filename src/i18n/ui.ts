@@ -15,21 +15,21 @@ const vi = {
     "Blog của Bamboo về làm việc, tu dưỡng tâm thức và kết nối với mọi người: lập trình web, đạp xe xuyên Việt, sách hay và những thói quen nhỏ.",
   "home.hero.title":
     "Hôm nay là ngày bạn trẻ nhất trong suốt phần đời còn lại!",
-  "home.hero.cta": "Cùng trải nghiệm",
   "home.hero.scroll": "Cuộn xuống",
   "home.intro.title": "Xin chào, bạn có thể gọi mình là Tre.",
   "home.intro.text":
     "Mình làm công việc của một lập trình viên, từng tham gia Đạp Xe Xuyên Việt và đang tập sống chậm lại. Hi vọng góc nhỏ trên internet này có thể làm điểm chạm giữa chúng ta lớn hơn.",
   "home.shortcut.mind.title": "Tất cả chỉ là ý nghĩ",
-  "home.shortcut.mind.text": "Tâm mình đặt ở đâu, cuộc đời mình sẽ ở đó.",
-  "home.shortcut.do.title": "Làm cái gì đó đi",
+  "home.shortcut.mind.text":
+    "Ánh mắt đưa tâm mình đặt ở đâu, cuộc đời mình sẽ ở đó.",
+  "home.shortcut.do.title": "Tạo ra cái gì đó đi",
   "home.shortcut.do.text":
-    "Mỗi ngày, bạn thường đóng vai người sản xuất hay người tiêu thụ.",
-  "home.shortcut.people.title": "Con người là loài sống theo bầy đàn",
+    "Mỗi ngày trôi qua, bạn thường trong vai người sản xuất hay vai người tiêu thụ.",
+  "home.shortcut.people.title": "Loài người là loài sống theo bầy đàn",
   "home.shortcut.people.text":
-    "Nếu chỉ sống một mình trên Trái Đất này, ta sẽ sống như thế nào?",
+    "Nếu chỉ còn một mình trên Trái Đất này, ta sẽ sống như thế nào?",
   "home.divider.text":
-    "Nếu có ngày bạn cảm thấy cuộc sống này không còn ý nghĩa, đó là ngày bạn không còn tạo ra giá trị.",
+    "Nếu có ngày bạn cảm thấy cuộc sống này không còn ý nghĩa, đó là ngày bạn chưa đủ hiểu mình.",
   "home.divider.cta": "Đọc thêm",
   "home.latest.title": "Mới trên blog",
   "home.latest.lead": "Những bài viết gần đây nhất.",
@@ -79,28 +79,26 @@ const en: Record<keyof typeof vi, string> = {
     "Bamboo's blog about working, cultivating the mind and connecting with people: web development, cycling across Vietnam, good books and small habits.",
   "home.hero.title":
     "Today is the youngest you will ever be for the rest of your life!",
-  "home.hero.cta": "Let's explore together",
   "home.hero.scroll": "Scroll down",
-  "home.intro.title": "Hi, you can call me Bamboo.",
+  "home.intro.title": "Hello, you can call me Bamboo.",
   "home.intro.text":
-    "I work as a programmer, once rode in Cycling Across Vietnam, and I'm learning to slow down. I hope this little corner of the internet can become a bigger point of contact between us.",
+    "I work as a programmer, once took part in Cycling Across Vietnam, and I'm learning to live more slowly. I hope this little corner of the internet can make the place where we meet a little bigger.",
   "home.shortcut.mind.title": "It's all just thoughts",
   "home.shortcut.mind.text":
-    "Where you place your mind is where your life will be.",
+    "Wherever your eyes lead your mind, that is where your life will be.",
   "home.shortcut.do.title": "Go and do something",
   "home.shortcut.do.text":
-    "Each day, do you usually play the producer or the consumer?",
-  "home.shortcut.people.title": "Humans are herd animals",
+    "As each day goes by, are you usually the producer or the consumer?",
+  "home.shortcut.people.title": "Humans are a species that lives in herds",
   "home.shortcut.people.text":
-    "If you lived all alone on this Earth, how would you live?",
+    "If you were the only one left on this Earth, how would you live?",
   "home.divider.text":
-    "If one day you feel this life no longer has meaning, that is the day you stopped creating value.",
+    "If one day you feel this life no longer has meaning, that is the day you don't yet understand yourself well enough.",
   "home.divider.cta": "Read more",
   "home.latest.title": "New on the blog",
   "home.latest.lead": "The most recent posts.",
   "home.newsletter.title": "Get new posts by email",
-  "home.newsletter.lead":
-    "Whenever there's a new post, you'll get an email.",
+  "home.newsletter.lead": "Whenever there's a new post, you'll get an email.",
   "home.newsletter.placeholder": "Enter your email address",
   "home.newsletter.submit": "Subscribe",
   "nav.home": "Home",
@@ -158,7 +156,8 @@ export function useTranslations(lang: Lang) {
 export function useCounts(lang: Lang) {
   const t = useTranslations(lang);
   return {
-    series: (n: number) => `${n} ${t(n === 1 ? "count.oneSeries" : "count.series")}`,
+    series: (n: number) =>
+      `${n} ${t(n === 1 ? "count.oneSeries" : "count.series")}`,
     posts: (n: number) => `${n} ${t(n === 1 ? "count.post" : "count.posts")}`,
   };
 }
@@ -180,13 +179,18 @@ export const pages = {
 
 export type PageKey = keyof typeof pages;
 
+// The URL segment between a topic and its series, per language ('Chủ đề' / 'Topics'):
+// '/vi/suc-khoe/chu-de/an-ngu-tho/' and '/en/health/topics/eat-sleep-breathe/' are one page.
+// The route folder in src/pages/<lang>/[topic]/ must carry the same name.
+export const seriesSegment = { vi: "chu-de", en: "topics" } as const satisfies Record<Lang, string>;
+
 // pagePath('shorts', 'en', 'abc') -> 'shorts/abc', for getRelativeLocaleUrl
 export function pagePath(key: PageKey, lang: Lang, rest = ""): string {
   return [pages[key][lang], rest].filter(Boolean).join("/");
 }
 
 // A path without its locale, moved to another language: 'video-ngan/abc/' -> 'shorts/abc/'.
-// Paths that don't start with a page segment (topics, series, posts) stay as they are.
+// Topics, series and posts have their own path per language (`paths` in lib/posts.ts) instead.
 export function translatePath(path: string, from: Lang, to: Lang): string {
   const [first, ...rest] = path.split("/");
   const page = Object.values(pages).find((slugs) => slugs[from] === first);
