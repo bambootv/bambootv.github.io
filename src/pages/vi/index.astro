@@ -1,11 +1,12 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import DoCover from '../../assets/featured-pic-1.jpeg';
 import MindCover from '../../assets/featured-pic-2.jpeg';
 import PeopleCover from '../../assets/featured-pic-3.jpeg';
 import FormattedDate from '../../components/FormattedDate.astro';
-import { AUTHOR } from '../../consts';
+import JsonLd from '../../components/JsonLd.astro';
+import { AUTHOR, SITE_TITLE } from '../../consts';
 import { getLang, pagePath, useCounts, useTranslations } from '../../i18n/ui';
 import MainLayout from '../../layouts/MainLayout.astro';
 import { getPosts, getTopics } from '../../lib/posts';
@@ -40,9 +41,32 @@ const featured = await Promise.all(
 
 // "Latest from the blog": the newest posts of all topics.
 const latest = (await getPosts(lang)).slice(0, 3);
+
+// Structured data for search engines: the site and its author
+const homeUrl = getAbsoluteLocaleUrl(lang, '');
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		name: SITE_TITLE,
+		url: homeUrl,
+		description: t('site.description'),
+		inLanguage: lang,
+		author: { '@type': 'Person', name: AUTHOR.name, url: homeUrl },
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: AUTHOR.name,
+		url: homeUrl,
+		image: new URL(AUTHOR.avatar, Astro.site).href,
+		sameAs: AUTHOR.sameAs,
+	},
+];
 ---
 
 <MainLayout activeNav="home">
+	<JsonLd slot="head" data={jsonLd} />
 
 		<!-- Hero Section-->
 		<section style="background: url(/img/hero.jpg); background-size: cover; background-position: center center;" class="hero">

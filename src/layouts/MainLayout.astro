@@ -18,7 +18,14 @@ interface Props {
 	title?: string;
 	description?: string;
 	activeNav?: 'home' | 'map' | 'series' | 'shorts' | 'projects';
-	image?: ImageMetadata;
+	// Sharing image: a local image, or an absolute URL (e.g. a YouTube thumbnail)
+	image?: ImageMetadata | string;
+	// Posts are articles: Open Graph type and dates
+	ogType?: 'website' | 'article';
+	publishedTime?: Date;
+	modifiedTime?: Date;
+	// Keep the page out of search results (links on it are still followed); it then has no canonical
+	noindex?: boolean;
 	// Languages this page exists in. The switcher falls back to the home page for the others.
 	availableLangs?: Lang[];
 	// Content pages: the language of the file being shown, and the languages that have their own file.
@@ -37,6 +44,10 @@ const {
 	description = t('site.description'),
 	activeNav = 'home',
 	image,
+	ogType = 'website',
+	publishedTime,
+	modifiedTime,
+	noindex = false,
 	availableLangs = locales,
 	contentLang = lang,
 	translations = availableLangs,
@@ -51,7 +62,11 @@ const pathIn = (locale: Lang) => alternates?.[locale] ?? translatePath(currentPa
 // A page showing another language's content points search engines at the original
 const canonicalURL =
 	contentLang === lang ? new URL(Astro.url.pathname, Astro.site) : getAbsoluteLocaleUrl(contentLang, pathIn(contentLang));
-const ogImage = new URL(image?.src ?? '/img/hero.jpg', Astro.site);
+const ogImage = new URL(typeof image === 'string' ? image : (image?.src ?? '/img/hero.jpg'), Astro.site);
+const ogImageSize = image && typeof image !== 'string' ? image : undefined;
+const ogLocale = { vi: 'vi_VN', en: 'en_US' } as const satisfies Record<Lang, string>;
+// Readers whose language isn't one of ours land on English (the first-visit redirect below does the same)
+const xDefaultLang: Lang = 'en';
 const rssPath = `/${lang}/rss.xml`;
 
 const switchUrl = (locale: Lang) => getRelativeLocaleUrl(locale, availableLangs.includes(locale) ? pathIn(locale) : '');
@@ -111,11 +126,17 @@ const footerInfo = {
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalURL} />
+		{!noindex && <link rel="canonical" href={canonicalURL} />}
+		{/* Kept on noindex pages too: the first-visit redirect below reads them */}
 		{
 			translations.map((locale) => (
 				<link rel="alternate" hreflang={locale} href={getAbsoluteLocaleUrl(locale, pathIn(locale))} />
 			))
+		}
+		{
+			translations.includes(xDefaultLang) && (
+				<link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(xDefaultLang, pathIn(xDefaultLang))} />
+			)
 		}
 		<slot name="head" />
 		<!-- First visit: open the page in the browser's language (vi or en) if it has that translation.
@@ -133,7 +154,7 @@ const footerInfo = {
 					var a = e.target.closest && e.target.closest('.langs a[hreflang]');
 					if (a) set(a.getAttribute('hreflang'));
 				});
-				if (get() || /bot|crawl|spider|slurp|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
+				if (get() || /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
 				var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
 				var want = langs.some(function (l) { return /^vi\b/i.test(l); }) ? 'vi' : 'en';
 				set(want);
@@ -146,18 +167,36 @@ const footerInfo = {
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
 		<!-- Open Graph / Twitter -->
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content={SITE_TITLE} />
+		<meta property="og:locale" content={ogLocale[contentLang]} />
+		{
+			translations
+				.filter((locale) => locale !== contentLang)
+				.map((locale) => <meta property="og:locale:alternate" content={ogLocale[locale]} />)
+		}
 		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:title" content={pageTitle} />
+		<meta property="og:title" content={title ?? SITE_TITLE} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImage} />
+		{
+			ogImageSize && (
+				<>
+					<meta property="og:image:width" content={String(ogImageSize.width)} />
+					<meta property="og:image:height" content={String(ogImageSize.height)} />
+				</>
+			)
+		}
+		{ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+		{ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:title" content={title ?? SITE_TITLE} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="robots" content="all,follow" />
+		<meta name="robots" content={noindex ? 'noindex, follow' : 'all,follow'} />
+		<!-- Open Sans is served from Google Fonts (custom_v2.css) -->
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<!-- Bootstrap CSS-->
 		<link rel="stylesheet" href="/css/bootstrap.min.css" />
 		<!-- Font Awesome CSS-->

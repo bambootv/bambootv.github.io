@@ -7,4 +7,6 @@ export const SITE_TITLE = 'Bamboo Blog';
 export const AUTHOR = {
 	name: 'Bamboo',
 	avatar: '/img/avatar-1.jpg',
+	// For structured data (JSON-LD): the author's profiles elsewhere
+	sameAs: ['https://github.com/bambootv'],
 };

@@ -1,6 +1,6 @@
 ---
 import ShortPlayer from '../../../components/ShortPlayer.astro';
-import { getLang } from '../../../i18n/ui';
+import { getLang, useTranslations } from '../../../i18n/ui';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import { getShorts } from '../../../lib/shorts';
 
@@ -15,8 +15,19 @@ interface Props {
 const { id } = Astro.props;
 const shorts = await getShorts(getLang(Astro.currentLocale));
 const current = shorts.find((short) => short.id === id)!;
+const t = useTranslations(getLang(Astro.currentLocale));
+const description = t('meta.short').replace('{channel}', current.channel).replace('{title}', current.title);
 ---
 
-<MainLayout title={current.title} activeNav="shorts" footer={false}>
+{/* Someone else's video with a one-line title: kept out of search results (the grid page is indexed),
+    but it still gets its own description and thumbnail for sharing */}
+<MainLayout
+	title={current.title}
+	description={description}
+	image={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+	noindex
+	activeNav="shorts"
+	footer={false}
+>
 	<ShortPlayer shorts={shorts} current={current} />
 </MainLayout>

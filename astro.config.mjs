@@ -22,8 +22,9 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		sitemap({
-			// The root only redirects to /vi/ or /en/
-			filter: (page) => page !== 'https://bambootv.github.io/',
+			// The root only redirects to /vi/ or /en/; short-video viewer pages are noindex (the grid pages stay)
+			filter: (page) =>
+				page !== 'https://bambootv.github.io/' && !/\/(vi\/video-ngan|en\/shorts)\/[^/]+\/$/.test(page),
 			i18n: {
 				defaultLocale: 'vi',
 				locales: { vi: 'vi-VN', en: 'en-US' },

@@ -1,0 +1,12 @@
+---
+// Structured data (schema.org) for search engines, placed in MainLayout's <head> through slot="head".
+interface Props {
+	data: object | object[];
+}
+
+const { data } = Astro.props;
+// '<' escaped so text in the data can never close the script tag
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />
