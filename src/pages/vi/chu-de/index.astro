@@ -10,7 +10,7 @@ const t = useTranslations(lang);
 const seriesList = await getAllSeries(lang);
 ---
 
-<MainLayout title={t('nav.series')} activeNav="series">
+<MainLayout title={t('nav.series')} description={t('meta.series')} activeNav="series">
 	<div class="container">
 		<div class="row">
 			<main class="posts-listing col-lg-8">

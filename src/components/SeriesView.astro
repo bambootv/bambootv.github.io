@@ -7,6 +7,7 @@ import PostCard from './PostCard.astro';
 import SeriesCard from './SeriesCard.astro';
 import TopicBanner from './TopicBanner.astro';
 import Sidebar from './Sidebar.astro';
+import JsonLd from './JsonLd.astro';
 
 interface Props {
 	series: Series;
@@ -18,6 +19,18 @@ const t = useTranslations(getLang(Astro.currentLocale));
 const { Content } = await render(series.entry);
 // A topic page opens with a banner that carries its title and description
 const isTopic = series.level === 'topic';
+// Structured data for search engines: the page's place in the tree
+const crumbs = [...series.ancestors, { title, url: series.url }];
+const breadcrumbs = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: crumbs.map((crumb, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name: crumb.title,
+		item: new URL(crumb.url, Astro.site).href,
+	})),
+};
 ---
 
 <MainLayout
@@ -29,6 +42,7 @@ const isTopic = series.level === 'topic';
 	translations={series.translations}
 	alternates={series.paths}
 >
+	<JsonLd slot="head" data={breadcrumbs} />
 	{isTopic && <TopicBanner topic={series} />}
 	<div class="container">
 		<div class="row">

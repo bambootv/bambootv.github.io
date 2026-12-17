@@ -10,7 +10,7 @@ const t = useTranslations(lang);
 const shorts = await getShorts(lang);
 ---
 
-<MainLayout title={t('nav.shorts')} activeNav="shorts">
+<MainLayout title={t('nav.shorts')} description={t('meta.shorts')} activeNav="shorts">
 	<div class="container">
 		{/* As wide as the listing next to a sidebar on other pages, but centred */}
 		<div class="row justify-content-center">
