@@ -1,6 +1,6 @@
 ---
-title: 'Sách hướng dẫn'
-description: 'Hai cuốn sách thay đổi cách mình nghĩ về tiền.'
+title: 'Tầm sư học đạo'
+description: 'Những bài học từ người đi trước đã thay đổi cách mình nghĩ về tiền.'
 cover: '../../../../../assets/blog-post-1.jpeg'
 order: 3
 ---
