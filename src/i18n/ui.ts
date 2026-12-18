@@ -20,16 +20,14 @@ const vi = {
   "home.intro.text":
     "Mình làm công việc của một lập trình viên, từng tham gia Đạp Xe Xuyên Việt và đang tập sống chậm lại. Hi vọng góc nhỏ trên internet này có thể làm điểm chạm giữa chúng ta lớn hơn.",
   "home.shortcut.mind.title": "Tất cả chỉ là ý nghĩ",
-  "home.shortcut.mind.text":
-    "Ánh mắt đưa tâm mình đặt ở đâu, cuộc đời mình sẽ ở đó.",
-  "home.shortcut.do.title": "Tạo ra cái gì đó đi",
-  "home.shortcut.do.text":
-    "Mỗi ngày trôi qua, bạn thường trong vai người sản xuất hay vai người tiêu thụ.",
-  "home.shortcut.people.title": "Loài người là loài sống theo bầy đàn",
+  "home.shortcut.mind.text": "Yên ổn trước đã, làm gì tính sau.",
+  "home.shortcut.do.title": "Trí tuệ là điều quý giá nhất",
+  "home.shortcut.do.text": "Tâm bạn đặt ở đâu, cuộc đời bạn sẽ ở đó.",
+  "home.shortcut.people.title": "Loài người sống theo bầy đàn",
   "home.shortcut.people.text":
-    "Nếu chỉ còn một mình trên Trái Đất này, ta sẽ sống như thế nào?",
+    "Ý chí của ta sẽ không bao giờ chiến thắng được môi trường.",
   "home.divider.text":
-    "Nếu có ngày bạn cảm thấy cuộc sống này không còn ý nghĩa, đó là ngày bạn chưa đủ hiểu mình.",
+    "Nếu có ngày bạn chưa tìm thấy được ý nghĩa của cuộc sống, đó là ngày bạn chưa đủ hiểu mình.",
   "home.divider.cta": "Đọc thêm",
   "home.latest.title": "Mới trên blog",
   "home.latest.lead": "Những bài viết gần đây nhất.",
@@ -43,10 +41,14 @@ const vi = {
   "nav.shorts": "Video ngắn",
   "nav.projects": "Dự án",
   // Search-engine descriptions of the top-level pages; meta.short takes {channel} and {title}
-  "meta.map": "Bản đồ toàn bộ blog: sáu lĩnh vực từ trí tuệ, tâm thức, sức khoẻ đến công việc, kết nối và tài chính, cùng mọi chủ đề và bài viết.",
-  "meta.series": "Tất cả các chủ đề trên blog của Bamboo, mỗi chủ đề là một chuỗi bài đọc theo thứ tự.",
-  "meta.shorts": "Những video ngắn chọn lọc về trí tuệ, tâm thức, sức khoẻ, công việc, kết nối và tài chính.",
-  "meta.projects": "Những dự án Bamboo đã và đang làm: web, di động, đạp xe, tài chính, cộng đồng.",
+  "meta.map":
+    "Bản đồ toàn bộ blog: sáu lĩnh vực từ trí tuệ, tâm thức, sức khoẻ đến công việc, kết nối và tài chính, cùng mọi chủ đề và bài viết.",
+  "meta.series":
+    "Tất cả các chủ đề trên blog của Bamboo, mỗi chủ đề là một chuỗi bài đọc theo thứ tự.",
+  "meta.shorts":
+    "Những video ngắn chọn lọc về trí tuệ, tâm thức, sức khoẻ, công việc, kết nối và tài chính.",
+  "meta.projects":
+    "Những dự án Bamboo đã và đang làm: web, di động, đạp xe, tài chính, cộng đồng.",
   "meta.short": "Video ngắn từ kênh {channel}: {title}.",
   "short.prev": "Video trước",
   "short.next": "Video kế tiếp",
@@ -90,16 +92,15 @@ const en: Record<keyof typeof vi, string> = {
   "home.intro.text":
     "I work as a programmer, once took part in Cycling Across Vietnam, and I'm learning to live more slowly. I hope this little corner of the internet can make the place where we meet a little bigger.",
   "home.shortcut.mind.title": "It's all just thoughts",
-  "home.shortcut.mind.text":
-    "Wherever your eyes lead your mind, that is where your life will be.",
-  "home.shortcut.do.title": "Go and do something",
+  "home.shortcut.mind.text": "Be at peace first, work out what to do later.",
+  "home.shortcut.do.title": "Wisdom is the most precious thing",
   "home.shortcut.do.text":
-    "As each day goes by, are you usually the producer or the consumer?",
-  "home.shortcut.people.title": "Humans are a species that lives in herds",
+    "Wherever you set your mind, that is where your life will be.",
+  "home.shortcut.people.title": "Humans live in herds",
   "home.shortcut.people.text":
-    "If you were the only one left on this Earth, how would you live?",
+    "Our willpower will never win against our surroundings.",
   "home.divider.text":
-    "If one day you feel this life no longer has meaning, that is the day you don't yet understand yourself well enough.",
+    "If one day you haven't yet found the meaning of life, that is the day you don't yet understand yourself well enough.",
   "home.divider.cta": "Read more",
   "home.latest.title": "New on the blog",
   "home.latest.lead": "The most recent posts.",
@@ -112,10 +113,14 @@ const en: Record<keyof typeof vi, string> = {
   "nav.series": "Topics",
   "nav.shorts": "Shorts",
   "nav.projects": "Projects",
-  "meta.map": "A map of the whole blog: six areas (wisdom, mind, health, work, connection and finance) and every topic and post in them.",
-  "meta.series": "Every topic on Bamboo's blog, each one a series of posts to read in order.",
-  "meta.shorts": "Hand-picked short videos on wisdom, the mind, health, work, connection and finance.",
-  "meta.projects": "Projects Bamboo has done and is working on: web, mobile, cycling, finance, community.",
+  "meta.map":
+    "A map of the whole blog: six areas (wisdom, mind, health, work, connection and finance) and every topic and post in them.",
+  "meta.series":
+    "Every topic on Bamboo's blog, each one a series of posts to read in order.",
+  "meta.shorts":
+    "Hand-picked short videos on wisdom, the mind, health, work, connection and finance.",
+  "meta.projects":
+    "Projects Bamboo has done and is working on: web, mobile, cycling, finance, community.",
   "meta.short": "A short video from {channel}: {title}.",
   "short.prev": "Previous video",
   "short.next": "Next video",
@@ -193,7 +198,10 @@ export type PageKey = keyof typeof pages;
 // The URL segment between a topic and its series, per language ('Chủ đề' / 'Topics'):
 // '/vi/suc-khoe/chu-de/an-ngu-tho/' and '/en/health/topics/eat-sleep-breathe/' are one page.
 // The route folder in src/pages/<lang>/[topic]/ must carry the same name.
-export const seriesSegment = { vi: "chu-de", en: "topics" } as const satisfies Record<Lang, string>;
+export const seriesSegment = {
+  vi: "chu-de",
+  en: "topics",
+} as const satisfies Record<Lang, string>;
 
 // pagePath('shorts', 'en', 'abc') -> 'shorts/abc', for getRelativeLocaleUrl
 export function pagePath(key: PageKey, lang: Lang, rest = ""): string {
