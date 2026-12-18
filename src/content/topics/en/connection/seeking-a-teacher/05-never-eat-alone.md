@@ -43,4 +43,4 @@ Get back in touch after every meeting.
 
 ## Should you read it?
 
-Yes, if you are working and want to widen your circle naturally.
+Worth reading if you are working and want to widen your circle naturally.

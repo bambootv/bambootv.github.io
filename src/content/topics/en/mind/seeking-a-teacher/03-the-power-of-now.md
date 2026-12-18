@@ -43,4 +43,4 @@ Accept what is happening first, then act.
 
 ## Should you read it?
 
-Yes, once you have been meditating for a while.
+Worth reading once you have been meditating for a while.

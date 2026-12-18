@@ -42,4 +42,4 @@ The feeling of losing an amount is usually stronger than the feeling of gaining 
 
 ## Should you read it?
 
-Yes, but read it one part at a time.
+Worth reading, but read it one part at a time.

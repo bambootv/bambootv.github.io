@@ -47,4 +47,4 @@ Practise at a level slightly beyond your ability, with clear feedback.
 
 ## Should you read it?
 
-Yes, if you are torn about changing careers or don't yet know what you like.
+Worth reading if you are torn about changing careers or don't yet know what you like.

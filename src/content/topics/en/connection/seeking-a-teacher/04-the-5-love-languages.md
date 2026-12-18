@@ -43,4 +43,4 @@ Notice what they often complain about and what they often do for others.
 
 ## Should you read it?
 
-Yes, it is gentle and easy to apply.
+Worth reading: it is gentle and easy to apply.

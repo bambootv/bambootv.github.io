@@ -48,4 +48,4 @@ Every time you touch the code, leave it a little cleaner than you found it.
 
 ## Should you read it?
 
-Yes, once you have been writing code for a few months. Some examples are dated and heavy on Java, so read it for the ideas.
+Worth reading once you have been writing code for a few months. Some examples are dated and heavy on Java, so read it for the ideas.

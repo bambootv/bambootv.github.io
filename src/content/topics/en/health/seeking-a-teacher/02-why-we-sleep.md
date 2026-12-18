@@ -42,4 +42,4 @@ Afternoon coffee, alcohol, and screen light in the evening.
 
 ## Should you read it?
 
-Yes, and check other sources too, because some figures in the book are disputed.
+Worth reading, and check other sources too, because some figures in the book are disputed.

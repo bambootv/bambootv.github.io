@@ -42,4 +42,4 @@ A number only means something when compared with another number.
 
 ## Should you read it?
 
-Yes, it is easy to read and full of examples.
+Worth reading: it is easy to read and full of examples.

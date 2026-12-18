@@ -48,4 +48,4 @@ Learn a new language every year, read technical books regularly, and diversify a
 
 ## Should you read it?
 
-Yes, at any stage. Every time I reread it, I find a new idea.
+Worth reading at any stage. Every time I reread it, I find a new idea.

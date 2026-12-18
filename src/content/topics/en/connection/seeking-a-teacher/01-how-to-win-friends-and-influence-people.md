@@ -48,4 +48,4 @@ Encourage others to talk about themselves.
 
 ## Should you read it?
 
-Yes, at least once in your life.
+Worth reading at least once in your life.

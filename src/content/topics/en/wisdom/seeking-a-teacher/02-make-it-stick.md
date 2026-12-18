@@ -42,4 +42,4 @@ Mixing several kinds of problems is harder while studying, but helps you tell th
 
 ## Should you read it?
 
-Yes, if you are learning a new trade.
+Worth reading if you are learning a new trade.

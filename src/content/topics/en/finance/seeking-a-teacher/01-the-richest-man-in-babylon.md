@@ -47,4 +47,4 @@ Invest in your own skills.
 
 ## Should you read it?
 
-Very much so, for beginners. You can finish it in one evening.
+Well worth reading for beginners. You can finish it in one evening.

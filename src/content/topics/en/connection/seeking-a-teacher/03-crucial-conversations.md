@@ -43,4 +43,4 @@ When the other person goes silent or turns harsh, that is when they don't feel s
 
 ## Should you read it?
 
-Yes, if you work in a team or manage other people.
+Worth reading if you work in a team or manage other people.

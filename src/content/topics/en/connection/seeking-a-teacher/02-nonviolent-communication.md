@@ -47,4 +47,4 @@ Say clearly what you hope the other person will do, as a concrete action.
 
 ## Should you read it?
 
-Very much so, especially if things often get tense in your family.
+Well worth reading, especially if things often get tense in your family.

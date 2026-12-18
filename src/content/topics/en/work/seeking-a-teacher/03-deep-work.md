@@ -48,4 +48,4 @@ Keep only the tools that really help with your big goals.
 
 ## Should you read it?
 
-Very much so, if you do knowledge work.
+Well worth reading if you do knowledge work.

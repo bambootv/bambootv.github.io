@@ -44,4 +44,4 @@ About six breaths a minute helps the body settle.
 
 ## Should you read it?
 
-Yes, if you play sports or are often stressed.
+Worth reading if you play sports or are often stressed.

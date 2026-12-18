@@ -21,4 +21,4 @@ The first thing I used to do on waking up was pick up my phone. Now I keep the f
 
 ## After a month
 
-- My mornings feel less rushed
+- I rush less in the mornings

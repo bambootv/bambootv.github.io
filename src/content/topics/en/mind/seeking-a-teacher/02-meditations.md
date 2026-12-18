@@ -43,4 +43,4 @@ If you know difficulties are coming, they won't sweep you away when they arrive.
 
 ## Should you read it?
 
-Yes, slowly, a few pages a day.
+Worth reading slowly, a few pages a day.

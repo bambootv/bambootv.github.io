@@ -44,4 +44,4 @@ Know that you are breathing in, know that you are breathing out.
 
 ## Should you read it?
 
-Very much so. Short, gentle, and easy to put into practice right away.
+Well worth reading. Short, gentle, and easy to put into practice right away.

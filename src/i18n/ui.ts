@@ -92,16 +92,15 @@ const en: Record<keyof typeof vi, string> = {
   "home.intro.text":
     "I work as a programmer, once took part in Cycling Across Vietnam, and I'm learning to live more slowly. I hope this little corner of the internet can make the place where we meet a little bigger.",
   "home.shortcut.mind.title": "It's all just thoughts",
-  "home.shortcut.mind.text":
-    "Wherever your eyes lead your mind, that is where your life will be.",
-  "home.shortcut.do.title": "Go and do something",
+  "home.shortcut.mind.text": "Be at peace first, work out what to do later.",
+  "home.shortcut.do.title": "Wisdom is the most precious thing",
   "home.shortcut.do.text":
-    "As each day goes by, are you usually the producer or the consumer?",
-  "home.shortcut.people.title": "Humans are a species that lives in herds",
+    "Wherever you set your mind, that is where your life will be.",
+  "home.shortcut.people.title": "Humans live in herds",
   "home.shortcut.people.text":
-    "If you were the only one left on this Earth, how would you live?",
+    "Our willpower will never win against our surroundings.",
   "home.divider.text":
-    "If one day you feel this life no longer has meaning, that is the day you don't yet understand yourself well enough.",
+    "If one day you haven't yet found the meaning of life, that is the day you don't yet understand yourself well enough.",
   "home.divider.cta": "Read more",
   "home.latest.title": "New on the blog",
   "home.latest.lead": "The most recent posts.",
