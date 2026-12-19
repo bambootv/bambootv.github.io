@@ -8,12 +8,12 @@ commentCount: 11
 
 The book I read before a difficult conversation with my boss.
 
-## About the book
+## Book information
 
 - **Authors:** Kerry Patterson, Joseph Grenny, Ron McMillan, Al Switzler
-- **Published:** 2002
-- **Vietnamese edition:** (to fill in)
-- **When I read it:** (to fill in)
+- **Year published:** 2002
+- **Vietnamese edition:** (to fill in later)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,7 +31,7 @@ Ask what you want for yourself, for the other person, and for the relationship.
 
 When the other person goes silent or turns harsh, that is when they don't feel safe.
 
-## Worth remembering
+## A line worth remembering
 
 > Start with heart: ask yourself what you really want.
 >

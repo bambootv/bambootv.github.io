@@ -22,4 +22,4 @@ Every website revolves around one loop: send a request, get a response. Understa
 
 ## Try it now
 
-- Call an API with Postman or `curl`
+- Try calling an API with Postman or `curl`

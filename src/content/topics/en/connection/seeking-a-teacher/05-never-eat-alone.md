@@ -8,12 +8,12 @@ commentCount: 12
 
 I used to think "networking" was something fake. This book changed that view.
 
-## About the book
+## Book information
 
 - **Author:** Keith Ferrazzi
-- **Published:** 2005
+- **Year published:** 2005
 - **Vietnamese edition:** Đừng bao giờ đi ăn một mình
-- **When I read it:** (to fill in)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,7 +31,7 @@ Helping others succeed is the best way to build lasting relationships.
 
 Get back in touch after every meeting.
 
-## Worth remembering
+## A line worth remembering
 
 > Don't keep a ledger of who owes whom.
 >

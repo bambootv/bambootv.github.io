@@ -6,14 +6,14 @@ heroImage: '../../../../../assets/featured-pic-3.jpeg'
 commentCount: 11
 ---
 
-This book made me reread my own old code and cringe.
+This book made me reread my own old code and feel embarrassed.
 
-## About the book
+## Book information
 
 - **Author:** Robert C. Martin
-- **Published:** 2008
-- **Vietnamese edition:** (to fill in)
-- **When I read it:** (to fill in)
+- **Year published:** 2008
+- **Vietnamese edition:** (to fill in later)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -35,7 +35,7 @@ A long function is a sign it is doing too much. Splitting it makes it easier to 
 
 Every time you touch the code, leave it a little cleaner than you found it.
 
-## Worth remembering
+## A line worth remembering
 
 > Leave the campground cleaner than you found it.
 >

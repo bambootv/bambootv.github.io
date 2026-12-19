@@ -18,6 +18,6 @@ I once lost sleep over an email that hadn't been answered. The only thing I coul
 - Pick one thing from the left column and do it now
 - Fold the right column away
 
-## Letting go is not not caring
+## Letting go is not the same as not caring
 
 - Still care, but don't let it hold you back

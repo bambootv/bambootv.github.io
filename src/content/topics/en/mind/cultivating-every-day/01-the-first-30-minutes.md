@@ -14,7 +14,7 @@ The first thing I used to do on waking up was pick up my phone. Now I keep the f
 - Five minutes of breathing and sitting still
 - Write down the three most important things of the day
 
-## The hard parts
+## Difficulties
 
 - Days when I wake up late
 - The habit of reaching for the phone

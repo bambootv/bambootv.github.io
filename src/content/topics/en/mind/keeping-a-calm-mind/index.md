@@ -6,4 +6,4 @@ order: 1
 vi: giu-tam-diem-tinh
 ---
 
-Not having no emotions, but not letting emotions drive you.
+It is not about having no emotions, but about not letting emotions drive you.

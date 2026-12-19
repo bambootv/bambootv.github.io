@@ -20,10 +20,12 @@ const vi = {
   "home.intro.text":
     "Mình làm công việc của một lập trình viên, từng tham gia Đạp Xe Xuyên Việt và đang tập sống chậm lại. Hi vọng góc nhỏ trên internet này có thể làm điểm chạm giữa chúng ta lớn hơn.",
   "home.shortcut.mind.title": "Tất cả chỉ là ý nghĩ",
-  "home.shortcut.mind.text": "Yên ổn trước đã, làm gì tính sau.",
+  "home.shortcut.mind.text":
+    "Tâm có tĩnh thì tuệ mới sinh, tâm bạn đặt ở đâu thì cuộc đời bạn sẽ ở đó.",
   "home.shortcut.do.title": "Trí tuệ là điều quý giá nhất",
-  "home.shortcut.do.text": "Tâm bạn đặt ở đâu, cuộc đời bạn sẽ ở đó.",
-  "home.shortcut.people.title": "Loài người sống theo bầy đàn",
+  "home.shortcut.do.text":
+    "Có một kiểu người luôn yên ổn trước đã, làm gì tính sau.",
+  "home.shortcut.people.title": "Con người là loài sống theo bầy đàn",
   "home.shortcut.people.text":
     "Ý chí của ta sẽ không bao giờ chiến thắng được môi trường.",
   "home.divider.text":
@@ -86,21 +88,22 @@ const en: Record<keyof typeof vi, string> = {
   "site.description":
     "Bamboo's blog about working, cultivating the mind and connecting with people: web development, cycling across Vietnam, good books and small habits.",
   "home.hero.title":
-    "Today is the youngest you will ever be for the rest of your life!",
+    "Today is the youngest you will be in all the rest of your life!",
   "home.hero.scroll": "Scroll down",
   "home.intro.title": "Hello, you can call me Bamboo.",
   "home.intro.text":
-    "I work as a programmer, once took part in Cycling Across Vietnam, and I'm learning to live more slowly. I hope this little corner of the internet can make the place where we meet a little bigger.",
+    "I work as a programmer, once took part in Cycling Across Vietnam, and I'm learning to live more slowly. I hope this little corner of the internet can make the point where we meet bigger.",
   "home.shortcut.mind.title": "It's all just thoughts",
-  "home.shortcut.mind.text": "Be at peace first, work out what to do later.",
+  "home.shortcut.mind.text":
+    "Only a still mind gives rise to wisdom; wherever you set your mind, that is where your life will be.",
   "home.shortcut.do.title": "Wisdom is the most precious thing",
   "home.shortcut.do.text":
-    "Wherever you set your mind, that is where your life will be.",
-  "home.shortcut.people.title": "Humans live in herds",
+    "There is a kind of person who is always at peace first, and works out what to do later.",
+  "home.shortcut.people.title": "Humans are a species that lives in herds",
   "home.shortcut.people.text":
-    "Our willpower will never win against our surroundings.",
+    "Our willpower will never win against our environment.",
   "home.divider.text":
-    "If one day you haven't yet found the meaning of life, that is the day you don't yet understand yourself well enough.",
+    "If there is a day when you haven't found the meaning of life, that is the day you don't yet understand yourself enough.",
   "home.divider.cta": "Read more",
   "home.latest.title": "New on the blog",
   "home.latest.lead": "The most recent posts.",
@@ -114,14 +117,14 @@ const en: Record<keyof typeof vi, string> = {
   "nav.shorts": "Shorts",
   "nav.projects": "Projects",
   "meta.map":
-    "A map of the whole blog: six areas (wisdom, mind, health, work, connection and finance) and every topic and post in them.",
+    "A map of the whole blog: six areas, from wisdom, mind and health to work, connection and finance, with every topic and post.",
   "meta.series":
-    "Every topic on Bamboo's blog, each one a series of posts to read in order.",
+    "All the topics on Bamboo's blog, each topic a series of posts to read in order.",
   "meta.shorts":
-    "Hand-picked short videos on wisdom, the mind, health, work, connection and finance.",
+    "Selected short videos on wisdom, the mind, health, work, connection and finance.",
   "meta.projects":
     "Projects Bamboo has done and is working on: web, mobile, cycling, finance, community.",
-  "meta.short": "A short video from {channel}: {title}.",
+  "meta.short": "A short video from the channel {channel}: {title}.",
   "short.prev": "Previous video",
   "short.next": "Next video",
   "short.mute": "Mute",
@@ -150,7 +153,7 @@ const en: Record<keyof typeof vi, string> = {
   "footer.license": "Posts licensed under",
   "404.title": "Page not found",
   "404.lead": "The page you are looking for does not exist.",
-  "404.hint": "It may have been moved or deleted.",
+  "404.hint": "The page may have been moved or deleted.",
   "404.home": "Back to home",
 };
 

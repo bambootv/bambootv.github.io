@@ -17,7 +17,7 @@ Every application eventually needs to remember something. This post records what
 
 - `SELECT`, `INSERT`, `UPDATE`, `DELETE`
 - `JOIN` to combine data from several tables
-- `GROUP BY` for aggregates
+- `GROUP BY` for statistics
 
 ## Making it faster
 

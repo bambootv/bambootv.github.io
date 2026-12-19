@@ -17,14 +17,14 @@ export const shorts: ShortSource[] = [
 	{
 		url: 'https://www.youtube.com/shorts/tZstL2MH8aI',
 		title: 'Bác Tư: Con cháu ta phải học lịch sử',
-		titleEn: 'Uncle Tư: our children must learn history',
+		titleEn: 'Uncle Tư: Our children and grandchildren must learn history',
 		channel: 'Pháp Thoại Vô Biên',
 		topic: 'tri-tue',
 	},
 	{
 		url: 'https://www.youtube.com/shorts/hvfcqM1ICT4',
 		title: '5 bước thiết lập tư duy phản biện để không bị dắt mũi trên không gian mạng',
-		titleEn: '5 steps to critical thinking so you aren\'t led by the nose online',
+		titleEn: '5 steps to build critical thinking so you aren\'t led by the nose online',
 		channel: '1 Phút Thông Thái',
 		topic: 'tri-tue',
 		series: 'tu-duy-ro-rang',
@@ -32,7 +32,7 @@ export const shorts: ShortSource[] = [
 	{
 		url: 'https://www.youtube.com/shorts/ggr6zlonOrg',
 		title: 'Cách học nhớ lâu hơn mà ít ai dùng',
-		titleEn: 'A way to learn and remember longer that few people use',
+		titleEn: 'A way of learning to remember longer that few people use',
 		channel: 'Mind Lens',
 		topic: 'tri-tue',
 		series: 'hoc-cach-hoc',
@@ -42,7 +42,7 @@ export const shorts: ShortSource[] = [
 	{
 		url: 'https://www.youtube.com/shorts/URPvgEbesM8',
 		title: 'Thiền ngay trong việc nhà | Chánh niệm mỗi ngày',
-		titleEn: 'Meditating in your housework | Everyday mindfulness',
+		titleEn: 'Meditating right in your housework | Mindfulness every day',
 		channel: 'Chùa Thuỷ Long',
 		topic: 'tam-thuc',
 		series: 'tu-duong-moi-ngay',
@@ -66,7 +66,7 @@ export const shorts: ShortSource[] = [
 	{
 		url: 'https://www.youtube.com/shorts/VvAjrZqEBkI',
 		title: 'Bài tập thở 4-7-8 | Giúp tâm trí thư giãn, giảm lo âu và dễ ngủ hơn',
-		titleEn: '4-7-8 breathing | Relax the mind, ease anxiety and fall asleep more easily',
+		titleEn: '4-7-8 breathing exercise | Helps you relax the mind, ease anxiety and fall asleep more easily',
 		channel: 'Hoàng Uyên Yoga',
 		topic: 'suc-khoe',
 		series: 'an-ngu-tho',
@@ -83,7 +83,7 @@ export const shorts: ShortSource[] = [
 	{
 		url: 'https://www.youtube.com/shorts/Zil5cq-D8x8',
 		title: 'Lập trình web có hết thời không',
-		titleEn: 'Are web developers\' days over?',
+		titleEn: 'Has web development had its day?',
 		channel: 'Dũng Lại Lập Trình',
 		topic: 'cong-viec',
 		series: 'lap-trinh-web-fullstack',
@@ -101,7 +101,7 @@ export const shorts: ShortSource[] = [
 	{
 		url: 'https://www.youtube.com/shorts/KhSF2AZ4KR4',
 		title: 'Chiến lược cải thiện kỹ năng lắng nghe trong giao tiếp',
-		titleEn: 'Strategies for better listening in conversation',
+		titleEn: 'Strategies for improving listening skills in communication',
 		channel: 'Phạm Tiến Dũng',
 		topic: 'ket-noi',
 		series: 'ky-nang-giao-tiep',
@@ -116,7 +116,7 @@ export const shorts: ShortSource[] = [
 	{
 		url: 'https://www.youtube.com/shorts/lns_BbtkaFE',
 		title: '5 điều cha mẹ vô tình khiến con cái đau lòng nhất',
-		titleEn: '5 things parents unknowingly do that hurt their children most',
+		titleEn: '5 things parents unintentionally do that hurt their children most',
 		channel: "I'm not tired",
 		topic: 'ket-noi',
 		series: 'gia-dinh-va-ban-be',
@@ -134,7 +134,7 @@ export const shorts: ShortSource[] = [
 	{
 		url: 'https://www.youtube.com/shorts/s9tFnL3Q29w',
 		title: 'Lãi kép là gì? Một triệu đồng gửi 20 năm thành bao nhiêu',
-		titleEn: 'What is compound interest? What one million đồng becomes after 20 years',
+		titleEn: 'What is compound interest? How much one million đồng becomes when deposited for 20 years',
 		channel: 'Tiền Vận Hành Thế Nào',
 		topic: 'tai-chinh',
 		series: 'tiet-kiem-va-dau-tu',

@@ -6,7 +6,7 @@ heroImage: '../../../../../assets/blog-post-3.jpeg'
 commentCount: 7
 ---
 
-Twenty tabs open, three chat windows to answer, and at the end of the day nothing finished.
+Opening twenty tabs, answering three chat windows, and at the end of the day not one thing finished.
 
 ## Why it doesn't work
 

@@ -6,7 +6,7 @@ heroImage: '../../../../../assets/blog-post-1.jpeg'
 commentCount: 5
 ---
 
-I used to eat fast in front of a screen and only then notice I was far too full.
+I often eat fast in front of a screen and only then notice I am far too full.
 
 ## Old habits
 

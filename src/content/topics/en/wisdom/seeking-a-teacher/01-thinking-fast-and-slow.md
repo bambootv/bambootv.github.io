@@ -6,14 +6,14 @@ heroImage: '../../../../../assets/blog-post-1.jpeg'
 commentCount: 9
 ---
 
-The book is thick and slow to read, but afterwards I trusted my intuition a little less.
+The book is thick and takes a while to read, but afterwards I doubted my intuition a little more.
 
-## About the book
+## Book information
 
 - **Author:** Daniel Kahneman
-- **Published:** 2011
-- **Vietnamese edition:** (to fill in)
-- **When I read it:** (to fill in)
+- **Year published:** 2011
+- **Vietnamese edition:** (to fill in later)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,9 +31,9 @@ System 1 answers right away; system 2 checks the answer, if it bothers to do the
 
 The feeling of losing an amount is usually stronger than the feeling of gaining the same amount.
 
-## Worth remembering
+## A line worth remembering
 
-> (to fill in, copied from the book)
+> (to fill in later, copied from the book)
 
 ## How I apply it
 

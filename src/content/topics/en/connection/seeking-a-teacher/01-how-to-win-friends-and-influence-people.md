@@ -8,12 +8,12 @@ commentCount: 10
 
 The book is almost a century old, but its principles still hold today.
 
-## About the book
+## Book information
 
 - **Author:** Dale Carnegie
-- **Published:** 1936
+- **Year published:** 1936
 - **Vietnamese edition:** Đắc nhân tâm
-- **When I read it:** (to fill in)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -25,7 +25,7 @@ The book is almost a century old, but its principles still hold today.
 
 ### Don't criticise
 
-Criticism makes people defensive, not different.
+Criticism makes people defend themselves, not change.
 
 ### Remember people's names
 
@@ -35,7 +35,7 @@ A person's name is the sweetest sound to them.
 
 Encourage others to talk about themselves.
 
-## Worth remembering
+## A line worth remembering
 
 > Don't criticise, condemn or complain.
 >

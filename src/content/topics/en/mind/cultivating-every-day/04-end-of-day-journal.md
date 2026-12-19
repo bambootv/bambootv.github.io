@@ -17,4 +17,4 @@ The little notebook by my bed has helped me understand myself better than any bo
 ## Keeping the habit
 
 - Write briefly, it doesn't need to be good
-- Keep the notebook where you can see it
+- Keep the notebook where it is easy to see

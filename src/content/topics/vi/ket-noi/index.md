@@ -1,7 +1,7 @@
 ---
-title: 'Kết nối'
-description: 'Lắng nghe, nói chuyện và giữ gìn những mối quan hệ.'
-cover: '../../../../assets/featured-pic-3.jpeg'
+title: "Kết nối"
+description: "Ý chí của ta sẽ không bao giờ chiến thắng được môi trường. Bạn sẽ là trung bình cộng của năm người bạn hay thường xuyên tiếp xúc nhất."
+cover: "../../../../assets/featured-pic-3.jpeg"
 order: 5
 ---
 

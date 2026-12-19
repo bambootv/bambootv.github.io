@@ -1,8 +1,8 @@
 ---
 title: 'Wisdom'
-description: 'Think clearly, learn deeply, see through.'
+description: 'There is a kind of person who is always at peace first, and works out what to do later. And when they do act, they are always relaxed, yet their performance is always outstanding. That is the Wisdom type of person in WECAP.'
 cover: '../../../../assets/blog-post-1.jpeg'
-order: 1
+order: 2
 vi: tri-tue
 ---
 

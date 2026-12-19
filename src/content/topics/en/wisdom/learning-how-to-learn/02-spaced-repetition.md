@@ -1,6 +1,6 @@
 ---
 title: 'Spaced repetition'
-description: 'Reviewing right before you forget sticks longer than reviewing nonstop.'
+description: 'Reviewing just as you are about to forget makes you remember longer than reviewing nonstop.'
 pubDate: '2026-05-22'
 heroImage: '../../../../../assets/featured-pic-2.jpeg'
 commentCount: 7

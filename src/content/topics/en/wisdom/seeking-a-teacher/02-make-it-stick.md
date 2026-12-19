@@ -1,6 +1,6 @@
 ---
 title: 'Book summary: Make It Stick'
-description: 'The science of learning so that it lasts.'
+description: 'The science of how to learn so you remember for a long time.'
 pubDate: '2026-06-12'
 heroImage: '../../../../../assets/blog-post-4.jpeg'
 commentCount: 1
@@ -8,12 +8,12 @@ commentCount: 1
 
 The book shows that many ways of studying that feel comfortable to me are not very effective.
 
-## About the book
+## Book information
 
 - **Authors:** Peter C. Brown, Henry L. Roediger III, Mark A. McDaniel
-- **Published:** 2014
-- **Vietnamese edition:** (to fill in)
-- **When I read it:** (to fill in)
+- **Year published:** 2014
+- **Vietnamese edition:** (to fill in later)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,9 +31,9 @@ Trying to recall knowledge makes it stick better than rereading it.
 
 Mixing several kinds of problems is harder while studying, but helps you tell them apart and apply them better.
 
-## Worth remembering
+## A line worth remembering
 
-> (to fill in, copied from the book)
+> (to fill in later, copied from the book)
 
 ## How I apply it
 

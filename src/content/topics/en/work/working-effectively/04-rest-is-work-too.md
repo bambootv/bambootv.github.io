@@ -15,7 +15,7 @@ I sat with a bug for four hours, went for a fifteen-minute walk, and figured it 
 
 ## Longer rests
 
-- No email at weekends
+- Don't open email at weekends
 - Have a hobby that has nothing to do with your job
 
 > Plough without rest and even the soil wears out.

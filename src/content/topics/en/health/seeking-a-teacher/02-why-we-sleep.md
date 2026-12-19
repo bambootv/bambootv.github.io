@@ -8,12 +8,12 @@ commentCount: 2
 
 After reading this book I stopped boasting about how little I sleep.
 
-## About the book
+## Book information
 
 - **Author:** Matthew Walker
-- **Published:** 2017
-- **Vietnamese edition:** (to fill in)
-- **When I read it:** (to fill in)
+- **Year published:** 2017
+- **Vietnamese edition:** (to fill in later)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,9 +31,9 @@ Sleep helps the brain sort out what it learned during the day.
 
 Afternoon coffee, alcohol, and screen light in the evening.
 
-## Worth remembering
+## A line worth remembering
 
-> (to fill in, copied from the book)
+> (to fill in later, copied from the book)
 
 ## How I apply it
 

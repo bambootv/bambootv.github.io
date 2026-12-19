@@ -6,7 +6,7 @@ heroImage: '../../../../../assets/featured-pic-3.jpeg'
 commentCount: 11
 ---
 
-The simplest example: 100 million đồng at an assumed 7% a year, left alone for ten years, becomes about 197 million.
+The easiest example: 100 million đồng at an assumed 7% a year, left alone for ten years, becomes about 197 million.
 
 ## What compound interest is
 

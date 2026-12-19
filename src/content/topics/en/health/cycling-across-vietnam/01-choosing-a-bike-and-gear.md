@@ -6,7 +6,7 @@ heroImage: '../../../../../assets/blog-post-2.jpg'
 commentCount: 5
 ---
 
-It took me almost a month to choose a bike and gather my gear. This is the final list, after dropping what I didn't need.
+It took me almost a month to choose a bike and gather my gear. This is the final list, after dropping the unnecessary things.
 
 ## Choosing a bike
 
@@ -21,5 +21,5 @@ It took me almost a month to choose a bike and gather my gear. This is the final
 ## Personal gear
 
 - Quick-dry clothes, a raincoat
-- Sunscreen, a first-aid bag
+- Sunscreen, a medicine bag
 - A power bank, front and rear lights

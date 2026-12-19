@@ -6,7 +6,7 @@ heroImage: '../../../../../assets/featured-pic-1.jpeg'
 commentCount: 4
 ---
 
-For a while I slept five hours a night and thought that meant I was hard-working. My body reminded me otherwise.
+For a while I slept five hours a night and thought that meant I was hard-working. My body reminded me in another way.
 
 ## Sleep
 

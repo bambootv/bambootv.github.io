@@ -1,5 +1,5 @@
 ---
-title: 'Tracking every expense for 30 days'
+title: 'Tracking spending for 30 days'
 description: 'A month of writing down every expense, and the surprises.'
 pubDate: '2026-01-13'
 heroImage: '../../../../../assets/blog-post-3.jpeg'

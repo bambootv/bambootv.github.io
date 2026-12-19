@@ -36,7 +36,7 @@ src/content/topics/
         01-choosing-a-bike-and-gear.md = Bài 1
 ```
 
-Sáu lĩnh vực, nở dần từ trong ra ngoài theo `order`: Trí tuệ (`tri-tue`), Tâm thức (`tam-thuc`), Sức khoẻ (`suc-khoe`), Công việc (`cong-viec`), Kết nối (`ket-noi`), Tài chính (`tai-chinh`).
+Sáu lĩnh vực, nở dần từ trong ra ngoài theo `order`: Tâm thức (`tam-thuc`), Trí tuệ (`tri-tue`), Sức khoẻ (`suc-khoe`), Công việc (`cong-viec`), Kết nối (`ket-noi`), Tài chính (`tai-chinh`).
 
 | Đường dẫn | Trang |
 |---|---|

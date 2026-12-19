@@ -6,7 +6,7 @@ heroImage: '../../../../../assets/featured-pic-2.jpeg'
 commentCount: 7
 ---
 
-On this stage I passed many war memorials. Sometimes I stopped just to stand still for a while.
+On this stage I passed many historic war sites. Sometimes I stopped just to stand still for a while.
 
 ## Distance
 

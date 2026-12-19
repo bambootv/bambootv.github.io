@@ -1,6 +1,6 @@
 ---
 title: 'Fewer meetings, more writing'
-description: 'Many meetings can be replaced by a single page.'
+description: 'Many meetings can be replaced by a sheet of paper.'
 pubDate: '2026-07-27'
 heroImage: '../../../../../assets/blog-post-2.jpg'
 commentCount: 4

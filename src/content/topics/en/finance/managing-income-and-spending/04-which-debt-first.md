@@ -1,5 +1,5 @@
 ---
-title: 'Several debts: which to pay off first?'
+title: 'Several debts: where to start paying?'
 description: 'Two common ways of paying off debt, and how I chose.'
 pubDate: '2026-10-12'
 heroImage: '../../../../../assets/blog-post-4.jpeg'

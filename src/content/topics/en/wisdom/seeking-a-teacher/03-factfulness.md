@@ -8,12 +8,12 @@ commentCount: 6
 
 I took the quiz at the start of the book and got almost all of it wrong.
 
-## About the book
+## Book information
 
 - **Authors:** Hans Rosling, Ola Rosling, Anna Rosling Rönnlund
-- **Published:** 2018
-- **Vietnamese edition:** (to fill in)
-- **When I read it:** (to fill in)
+- **Year published:** 2018
+- **Vietnamese edition:** (to fill in later)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,9 +31,9 @@ Bad news gets noticed more easily than good changes that happen slowly.
 
 A number only means something when compared with another number.
 
-## Worth remembering
+## A line worth remembering
 
-> (to fill in, copied from the book)
+> (to fill in later, copied from the book)
 
 ## How I apply it
 

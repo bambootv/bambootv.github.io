@@ -8,24 +8,24 @@ commentCount: 5
 
 If Clean Code is about each line of code, this book is about how to practise the craft.
 
-## About the book
+## Book information
 
 - **Authors:** Andrew Hunt, David Thomas
-- **Published:** 1999 (20th anniversary edition: 2019)
-- **Vietnamese edition:** (to fill in)
-- **When I read it:** (to fill in)
+- **Year published:** 1999 (20th anniversary edition: 2019)
+- **Vietnamese edition:** (to fill in later)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
 1. Good programmers take responsibility for their work and their career.
 2. Don't repeat yourself (DRY), and don't leave "broken windows" in the code.
-3. Keep learning, as if managing a portfolio of knowledge.
+3. Keep learning, as if managing an investment portfolio of knowledge.
 
 ## Key ideas
 
 ### DRY: don't repeat yourself
 
-Every piece of knowledge should have a single place in the system.
+Every piece of knowledge should be represented in only one place in the system.
 
 ### Broken windows
 
@@ -35,7 +35,7 @@ One bad piece of code that nobody fixes invites many more.
 
 Learn a new language every year, read technical books regularly, and diversify as you would with investments.
 
-## Worth remembering
+## A line worth remembering
 
 > Care about your craft.
 >

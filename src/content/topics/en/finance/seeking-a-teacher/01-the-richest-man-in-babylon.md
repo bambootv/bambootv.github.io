@@ -8,12 +8,12 @@ commentCount: 12
 
 A thin book told like a set of parables, but I remember it longer than many thick finance books.
 
-## About the book
+## Book information
 
 - **Author:** George S. Clason
-- **Published:** 1926
+- **Year published:** 1926
 - **Vietnamese edition:** Người giàu có nhất thành Babylon
-- **When I read it:** (to fill in)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -35,7 +35,7 @@ Saved money should go somewhere it earns safely.
 
 Invest in your own skills.
 
-## Worth remembering
+## A line worth remembering
 
 > A part of all you earn is yours to keep.
 >

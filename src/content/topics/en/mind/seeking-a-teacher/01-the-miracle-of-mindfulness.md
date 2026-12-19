@@ -1,6 +1,6 @@
 ---
 title: 'Book summary: The Miracle of Mindfulness'
-description: 'Mindfulness in every small thing, every day.'
+description: 'Mindfulness in each small everyday thing.'
 pubDate: '2026-02-02'
 heroImage: '../../../../../assets/featured-pic-3.jpeg'
 commentCount: 2
@@ -8,12 +8,12 @@ commentCount: 2
 
 A thin book, but the one I have reread the most.
 
-## About the book
+## Book information
 
 - **Author:** Thích Nhất Hạnh
-- **Published:** 1975
+- **Year published:** 1975
 - **Vietnamese edition:** Phép lạ của sự tỉnh thức
-- **When I read it:** (to fill in)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,7 +31,7 @@ Whatever you do, know that you are doing it, without rushing to get it over with
 
 Know that you are breathing in, know that you are breathing out.
 
-## Worth remembering
+## A line worth remembering
 
 > Wash the dishes to wash the dishes, not to get the dishes done.
 >

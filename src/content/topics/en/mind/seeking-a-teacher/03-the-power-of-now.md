@@ -1,6 +1,6 @@
 ---
 title: 'Book summary: The Power of Now'
-description: 'Stepping out of the loop of thoughts to live this moment.'
+description: 'Escaping the loop of thoughts to live with this moment.'
 pubDate: '2026-07-08'
 heroImage: '../../../../../assets/blog-post-3.jpeg'
 commentCount: 10
@@ -8,12 +8,12 @@ commentCount: 10
 
 This book is a little hard to get into at first, but some passages made me stop for a long time.
 
-## About the book
+## Book information
 
 - **Author:** Eckhart Tolle
-- **Published:** 1997
+- **Year published:** 1997
 - **Vietnamese edition:** Sức mạnh của hiện tại
-- **When I read it:** (to fill in)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,7 +31,7 @@ Stand outside and watch your thoughts like a spectator.
 
 Accept what is happening first, then act.
 
-## Worth remembering
+## A line worth remembering
 
 > Realise deeply that the present moment is all you have.
 >

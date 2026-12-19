@@ -1,6 +1,6 @@
 ---
 title: 'When you disagree'
-description: 'Argue about the problem, not against the person.'
+description: "Argue about the problem, don't attack the person."
 pubDate: '2026-08-13'
 heroImage: '../../../../../assets/blog-post-4.jpeg'
 commentCount: 1

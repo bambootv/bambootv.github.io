@@ -16,11 +16,11 @@ Git is the thing I wish I had learned sooner. With it, I dare to try and dare to
 
 ## Working with branches
 
-- A branch for each feature
+- Create a branch for each feature
 - Pull requests and code review
 - Resolving conflicts when merging
 
 ## Good habits
 
 - Small commits, one idea per commit
-- Messages that say clearly what was done and why
+- Write messages that say clearly what was done and why

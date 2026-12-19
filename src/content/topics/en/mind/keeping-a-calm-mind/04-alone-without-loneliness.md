@@ -20,4 +20,4 @@ Whenever my hands are free, I pick up my phone. One day I tried sitting still fo
 
 ## What I came to see
 
-- If you can be at ease with yourself, being with others gets lighter too
+- If you can be still with yourself, being with others gets lighter too

@@ -8,12 +8,12 @@ commentCount: 4
 
 This book helped me say fewer things like "You always…".
 
-## About the book
+## Book information
 
 - **Author:** Marshall B. Rosenberg
-- **Published:** 1999
+- **Year published:** 1999
 - **Vietnamese edition:** Giao tiếp phi bạo lực
-- **When I read it:** (to fill in)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -35,7 +35,7 @@ A feeling is the signal of a need that hasn't been met.
 
 Say clearly what you hope the other person will do, as a concrete action.
 
-## Worth remembering
+## A line worth remembering
 
 > Behind every criticism is a need that hasn't been met.
 >
@@ -43,7 +43,7 @@ Say clearly what you hope the other person will do, as a concrete action.
 
 ## How I apply it
 
-- Replace "Why are you always home late" with "You got home at ten tonight, and I was worried"
+- Replace "Why are you always home late" with "Tonight you got home at ten, and I feel worried"
 
 ## Should you read it?
 

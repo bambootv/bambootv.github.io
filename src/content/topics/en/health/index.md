@@ -6,4 +6,4 @@ order: 3
 vi: suc-khoe
 ---
 
-A healthy body makes a calm mind easier. This area records how I look after my body, from breathing and sleep to cycling the length of Vietnam.
+A healthy body makes a calm mind easier. This area records how I look after my body, from breathing and sleep to the trip cycling across Vietnam.

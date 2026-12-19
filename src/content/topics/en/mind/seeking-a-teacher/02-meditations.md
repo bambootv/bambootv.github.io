@@ -8,12 +8,12 @@ commentCount: 3
 
 These are notes the author wrote for himself, not for publication. Perhaps that is why they feel so real.
 
-## About the book
+## Book information
 
 - **Author:** Marcus Aurelius
-- **Published:** Around 170–180 AD
+- **Year published:** Around 170–180 AD
 - **Vietnamese edition:** Suy tưởng
-- **When I read it:** (to fill in)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,7 +31,7 @@ My own thoughts and actions are the only things I truly control.
 
 If you know difficulties are coming, they won't sweep you away when they arrive.
 
-## Worth remembering
+## A line worth remembering
 
 > You have power over your mind, not over outside events.
 >

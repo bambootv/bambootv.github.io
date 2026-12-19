@@ -8,18 +8,18 @@ commentCount: 7
 
 I used to think I had to find my passion before starting. This book says the opposite.
 
-## About the book
+## Book information
 
 - **Author:** Cal Newport
-- **Published:** 2012
-- **Vietnamese edition:** (to fill in)
-- **When I read it:** (to fill in)
+- **Year published:** 2012
+- **Vietnamese edition:** (to fill in later)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
 1. The advice to "follow your passion" usually doesn't work.
 2. The craftsman mindset: focus on the value you create.
-3. Rare skills give you the power to choose work you love.
+3. Rare skills give you the power to choose work you like.
 
 ## Key ideas
 
@@ -35,7 +35,7 @@ Rare and valuable skills are what you trade for good work.
 
 Practise at a level slightly beyond your ability, with clear feedback.
 
-## Worth remembering
+## A line worth remembering
 
 > Be so good they can't ignore you.
 >

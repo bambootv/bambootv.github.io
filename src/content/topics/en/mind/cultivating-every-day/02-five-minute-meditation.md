@@ -17,6 +17,6 @@ I used to think meditating meant sitting for an hour in a temple. It turns out f
 ## Misunderstandings
 
 - Meditation is not thinking about nothing
-- There is no such thing as a "failed" session
+- No meditation session is a "failure"
 
 > Five minutes a day is better than an hour a month.

@@ -19,4 +19,4 @@ I thought I understood a concept, until a new colleague asked about it and I stu
 - A colleague, a friend, or a blank sheet of paper
 - Writing a blog is also a way of teaching it back
 
-> If you can explain it simply, then you understand it.
+> Only when you can explain it simply do you understand it.

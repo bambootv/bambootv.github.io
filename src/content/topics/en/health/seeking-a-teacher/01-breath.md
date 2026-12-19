@@ -8,12 +8,12 @@ commentCount: 9
 
 I read this book after training for long-distance cycling and noticing that I often breathe through my mouth.
 
-## About the book
+## Book information
 
 - **Author:** James Nestor
-- **Published:** 2020
-- **Vietnamese edition:** (to fill in)
-- **When I read it:** (to fill in)
+- **Year published:** 2020
+- **Vietnamese edition:** (to fill in later)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -27,11 +27,11 @@ I read this book after training for long-distance cycling and noticing that I of
 
 The nose filters, warms and moistens the air before it reaches the lungs.
 
-### Slowing down
+### Breathing slower
 
-About six breaths a minute helps the body settle.
+About six breaths a minute helps the body feel at ease.
 
-## Worth remembering
+## A line worth remembering
 
 > How you breathe matters as much as what you eat.
 >

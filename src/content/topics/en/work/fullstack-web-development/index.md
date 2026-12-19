@@ -6,4 +6,4 @@ order: 1
 vi: lap-trinh-web-fullstack
 ---
 
-This series is my notebook for learning web development. Each post is one step: what to learn, where I stumbled, and which exercise made it click. Beginners can read it in order from the first post.
+This series is my notebook for learning web development. Each post is one step: what to learn, where I stumbled, and which exercise helped me understand. Beginners can read it in order from the first post.

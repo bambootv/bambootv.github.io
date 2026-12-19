@@ -8,12 +8,12 @@ commentCount: 6
 
 The book is controversial, but it made me think seriously about assets and liabilities for the first time.
 
-## About the book
+## Book information
 
 - **Author:** Robert T. Kiyosaki
-- **Published:** 1997
+- **Year published:** 1997
 - **Vietnamese edition:** Cha giàu cha nghèo
-- **When I read it:** (to fill in)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,7 +31,7 @@ Assets put money in your pocket; liabilities take money out of it.
 
 School teaches little about money, so you have to teach yourself.
 
-## Worth remembering
+## A line worth remembering
 
 > The rich don't work for money.
 >

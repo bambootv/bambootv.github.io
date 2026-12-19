@@ -8,12 +8,12 @@ commentCount: 5
 
 The book is written for couples, but I find it holds true for family and friends as well.
 
-## About the book
+## Book information
 
 - **Author:** Gary Chapman
-- **Published:** 1992
+- **Year published:** 1992
 - **Vietnamese edition:** 5 ngôn ngữ tình yêu
-- **When I read it:** (to fill in)
+- **When I read it:** (to fill in later)
 
 ## Summary in 3 sentences
 
@@ -31,7 +31,7 @@ Words of affirmation, quality time, gifts, acts of service, physical touch.
 
 Notice what they often complain about and what they often do for others.
 
-## Worth remembering
+## A line worth remembering
 
 > Love in the language the other person understands.
 >

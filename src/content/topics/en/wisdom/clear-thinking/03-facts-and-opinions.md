@@ -6,7 +6,7 @@ heroImage: '../../../../../assets/blog-post-4.jpeg'
 commentCount: 5
 ---
 
-Once I argued for a whole afternoon, and only on the way home did I realise the two of us had never talked about the same fact.
+Once I argued for a whole afternoon, and only on the way home did I realise the two sides had never been talking about the same fact.
 
 ## Where they differ
 
