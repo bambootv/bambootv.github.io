@@ -9,7 +9,7 @@ import { type Lang, defaultLang, locales, pages, seriesSegment } from '../i18n/u
 // Topics and series are the same kind of node (a folder with an index.md), told apart by depth.
 //
 // Each language names its own folders and files, and they become that language's URL:
-// '/vi/suc-khoe/chu-de/an-ngu-tho/' and '/en/health/topics/eat-sleep-breathe/' (the segment after
+// '/vi/suc-khoe/chu-de/y-hoc-dong-tay/' and '/en/health/topics/eastern-and-western-medicine/' (the segment after
 // the topic is `seriesSegment`). A translated folder says which default-language folder it
 // translates with `vi:` in its index.md (no `vi:` means the same folder name); a translated post
 // pairs with the default-language post that has the same NN in that series.
@@ -28,7 +28,7 @@ export interface Post {
 	// Languages that have their own file
 	translations: Lang[];
 	url: string;
-	// The same post in every language, without the locale: 'suc-khoe/chu-de/an-ngu-tho/hit-tho'
+	// The same post in every language, without the locale: 'suc-khoe/chu-de/y-hoc-dong-tay/khac-biet-va-bo-tro'
 	paths: Record<Lang, string>;
 	// 1-based position in its series
 	part: number;
@@ -44,11 +44,11 @@ export interface Series {
 	level: Level;
 	lang: Lang;
 	translations: Lang[];
-	// Its default-language folders, the same in every language, e.g. 'suc-khoe/dap-xe-xuyen-viet'.
+	// Its default-language folders, the same in every language, e.g. 'cong-viec/dap-xe-xuyen-viet'.
 	// src/data/shorts.ts and the home page refer to nodes by this path.
 	path: string;
 	url: string;
-	// The same node in every language, without the locale: 'health/topics/cycling-across-vietnam'
+	// The same node in every language, without the locale: 'work/topics/cycling-across-vietnam'
 	paths: Record<Lang, string>;
 	// The levels above it, outermost first; empty for a topic
 	ancestors: SeriesRef[];
@@ -110,7 +110,7 @@ export async function getTopics(lang: Lang): Promise<Series[]> {
 	}
 
 	// Every folder's default-language path, which ties its translations together:
-	// 'en/health/eat-sleep-breathe' -> 'suc-khoe/an-ngu-tho'.
+	// 'en/health/eastern-and-western-medicine' -> 'suc-khoe/y-hoc-dong-tay'.
 	const byId = new Map(seriesEntries.map((entry) => [entry.id, entry]));
 	const keys = new Map<string, string>();
 	const keyOfFolder = (id: string): string => {

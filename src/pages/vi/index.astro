@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import DoCover from '../../assets/featured-pic-1.jpeg';
 import MindCover from '../../assets/featured-pic-2.jpeg';
-import PeopleCover from '../../assets/featured-pic-3.jpeg';
+import BodyCover from '../../assets/featured-pic-3.jpeg';
 import FormattedDate from '../../components/FormattedDate.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import { AUTHOR, SITE_TITLE } from '../../consts';
@@ -24,7 +24,7 @@ const topics = await getTopics(lang);
 const shortcuts = [
 	{ key: 'mind', path: 'tam-thuc', image: MindCover },
 	{ key: 'do', path: 'tri-tue', image: DoCover },
-	{ key: 'people', path: 'ket-noi', image: PeopleCover },
+	{ key: 'body', path: 'suc-khoe', image: BodyCover },
 ] as const;
 const featured = await Promise.all(
 	shortcuts.map(async ({ key, path, image }) => {
