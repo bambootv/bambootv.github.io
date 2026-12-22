@@ -23,7 +23,7 @@ Cố định ba cấp: lĩnh vực và chủ đề là thư mục có `index.md`
 ```
 src/content/topics/
   vi/
-    suc-khoe/                   lĩnh vực (topic)
+    cong-viec/                  lĩnh vực (topic)
       index.md
       dap-xe-xuyen-viet/             chủ đề (series)
         index.md
@@ -31,8 +31,8 @@ src/content/topics/
         02-luyen-the-luc-truoc-chuyen-di.md     Bài 2
     tam-thuc/
   en/                                bản tiếng Anh, tên thư mục và file tiếng Anh (xem "Bản tiếng Anh")
-    health/                          = vi/suc-khoe
-      cycling-across-vietnam/        = vi/suc-khoe/dap-xe-xuyen-viet
+    work/                            = vi/cong-viec
+      cycling-across-vietnam/        = vi/cong-viec/dap-xe-xuyen-viet
         01-choosing-a-bike-and-gear.md = Bài 1
 ```
 
@@ -44,15 +44,15 @@ Sáu lĩnh vực, nở dần từ trong ra ngoài theo `order`: Tâm thức (`ta
 | `/vi/ban-do/` | Bản đồ: mọi lĩnh vực (menu "Bản đồ"), mỗi lĩnh vực một cụm: hàng link chủ đề và năm bài mới nhất theo `pubDate` |
 | `/vi/chu-de/` | Mọi chủ đề của mọi lĩnh vực (menu "Chủ đề") |
 | `/vi/suc-khoe/chu-de/` | Một lĩnh vực và các chủ đề của nó |
-| `/vi/suc-khoe/chu-de/dap-xe-xuyen-viet/` | Một chủ đề và các bài |
-| `/vi/suc-khoe/chu-de/dap-xe-xuyen-viet/chon-xe-va-do-nghe/` | Một bài viết |
+| `/vi/cong-viec/chu-de/dap-xe-xuyen-viet/` | Một chủ đề và các bài |
+| `/vi/cong-viec/chu-de/dap-xe-xuyen-viet/chon-xe-va-do-nghe/` | Một bài viết |
 | `/vi/video-ngan/` | Lưới video ngắn (menu "Video ngắn"), xáo lại mỗi lần mở |
 | `/vi/video-ngan/<mã video>/` | Trình xem dọc kiểu YouTube Shorts |
 | `/vi/du-an/` | Dự án (menu "Dự án"), hiện là các thẻ mẫu viết tay trong `src/pages/vi/du-an/index.astro` |
 
-Bản tiếng Anh dùng đường dẫn tiếng Anh: trang menu là `/en/map/`, `/en/topics/`, `/en/shorts/`, `/en/projects/`; lĩnh vực, chủ đề, bài lấy tên thư mục và file bên `en/`, với `topics` thay cho `chu-de`, ví dụ `/en/health/topics/cycling-across-vietnam/choosing-a-bike-and-gear/`. Bảng tên đường dẫn theo ngôn ngữ là `pages` trong `src/i18n/ui.ts`; nút VI/EN tự chuyển sang đúng trang.
+Bản tiếng Anh dùng đường dẫn tiếng Anh: trang menu là `/en/map/`, `/en/topics/`, `/en/shorts/`, `/en/projects/`; lĩnh vực, chủ đề, bài lấy tên thư mục và file bên `en/`, với `topics` thay cho `chu-de`, ví dụ `/en/work/topics/cycling-across-vietnam/choosing-a-bike-and-gear/`. Bảng tên đường dẫn theo ngôn ngữ là `pages` trong `src/i18n/ui.ts`; nút VI/EN tự chuyển sang đúng trang.
 
-Link tới bài khác viết trong Markdown phải có đầu `/vi/` (hoặc `/en/`), ví dụ `[Hít thở đúng cách](/vi/suc-khoe/chu-de/an-ngu-tho/hit-tho-dung-cach/)`; bài tiếng Anh link tới đường dẫn tiếng Anh (`/en/health/topics/eat-sleep-breathe/breathing-right/`). Link cũ không có `/vi/`, hoặc còn `series` trong đường dẫn tiếng Việt, vẫn mở được vì trang 404 tự chuyển sang đường dẫn mới.
+Link tới bài khác viết trong Markdown phải có đầu `/vi/` (hoặc `/en/`), ví dụ `[Đông y và Tây y: khác biệt và bổ trợ](/vi/suc-khoe/chu-de/y-hoc-dong-tay/khac-biet-va-bo-tro/)`; bài tiếng Anh link tới đường dẫn tiếng Anh (`/en/health/topics/eastern-and-western-medicine/differences-and-complements/`). Link cũ không có `/vi/`, hoặc còn `series` trong đường dẫn tiếng Việt, vẫn mở được vì trang 404 tự chuyển sang đường dẫn mới.
 
 Quy tắc:
 
@@ -66,7 +66,7 @@ Quy tắc:
 
 ### Ba shortcut ở trang chủ
 
-Ba khối featured có tên, mô tả và ảnh riêng, không lấy từ lĩnh vực. Chữ nằm ở các khoá `home.shortcut.*` trong `src/i18n/ui.ts`; ảnh và lĩnh vực mà mỗi khối dẫn tới nằm ở `shortcuts` trong `src/pages/index.astro` (hiện là `tam-thuc`, `cong-viec`, `ket-noi`). Đổi tên thư mục của một lĩnh vực đang được trỏ tới thì build báo lỗi.
+Ba khối featured có tên, mô tả và ảnh riêng, không lấy từ lĩnh vực. Chữ nằm ở các khoá `home.shortcut.*` trong `src/i18n/ui.ts`; ảnh và lĩnh vực mà mỗi khối dẫn tới nằm ở `shortcuts` trong `src/pages/vi/index.astro` (hiện là `tam-thuc`, `tri-tue`, `suc-khoe`). Đổi tên thư mục của một lĩnh vực đang được trỏ tới thì build báo lỗi.
 
 ### Thêm lĩnh vực hoặc chủ đề
 
@@ -115,7 +115,7 @@ Thêm một mục vào danh sách trong `src/data/shorts.ts`. Video nhúng từ 
   titleEn: 'Uncle Tư: our children must learn history',   // tên hiện ở /en/shorts/
   channel: 'Pháp Thoại Vô Biên',
   topic: 'tri-tue',               // thư mục lĩnh vực, tên tiếng Việt
-  series: 'tu-duy-ro-rang',       // thư mục chủ đề, tên tiếng Việt, tuỳ chọn
+  series: 'hoc-cach-hoc',         // thư mục chủ đề, tên tiếng Việt, tuỳ chọn
 },
 ```
 

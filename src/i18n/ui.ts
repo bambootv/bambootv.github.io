@@ -18,16 +18,15 @@ const vi = {
   "home.hero.scroll": "Cuộn xuống",
   "home.intro.title": "Xin chào, bạn có thể gọi mình là Tre.",
   "home.intro.text":
-    "Mình làm công việc của một lập trình viên, từng tham gia Đạp Xe Xuyên Việt và đang tập sống chậm lại. Hi vọng góc nhỏ trên internet này có thể làm điểm chạm giữa chúng ta lớn hơn.",
-  "home.shortcut.mind.title": "Tất cả chỉ là ý nghĩ",
-  "home.shortcut.mind.text":
-    "Tâm có tĩnh thì tuệ mới sinh, tâm bạn đặt ở đâu thì cuộc đời bạn sẽ ở đó.",
-  "home.shortcut.do.title": "Trí tuệ là điều quý giá nhất",
+    "Mình làm công việc của một lập trình viên - dân kỹ thuật và đang trên hành trình tập sống chậm lại. Hi vọng góc nhỏ trên internet này có thể làm điểm chạm giữa chúng ta lớn hơn.",
+  "home.shortcut.mind.title": "Rốt cuộc thì bạn muốn gì?",
+  "home.shortcut.mind.text": "Tâm bạn đặt ở đâu thì cuộc đời bạn sẽ ở đó.",
+  "home.shortcut.do.title": "Tất cả chỉ là ý nghĩ",
   "home.shortcut.do.text":
-    "Có một kiểu người luôn yên ổn trước đã, làm gì tính sau.",
-  "home.shortcut.people.title": "Con người là loài sống theo bầy đàn",
-  "home.shortcut.people.text":
-    "Ý chí của ta sẽ không bao giờ chiến thắng được môi trường.",
+    "Làm sao để dừng được những luồng suy nghĩ không hồi kết.",
+  "home.shortcut.body.title": "Cơ thể người",
+  "home.shortcut.body.text":
+    "Một tiểu vũ trụ - hoàn chỉnh và tinh vi đến kinh ngạc.",
   "home.divider.text":
     "Nếu có ngày bạn chưa tìm thấy được ý nghĩa của cuộc sống, đó là ngày bạn chưa đủ hiểu mình.",
   "home.divider.cta": "Đọc thêm",
@@ -90,18 +89,17 @@ const en: Record<keyof typeof vi, string> = {
   "home.hero.title":
     "Today is the youngest you will be in all the rest of your life!",
   "home.hero.scroll": "Scroll down",
-  "home.intro.title": "Hello, you can call me Bamboo.",
+  "home.intro.title": "Hello, you can call me Tre (\"bamboo\" in Vietnamese).",
   "home.intro.text":
-    "I work as a programmer, once took part in Cycling Across Vietnam, and I'm learning to live more slowly. I hope this little corner of the internet can make the point where we meet bigger.",
-  "home.shortcut.mind.title": "It's all just thoughts",
+    "I work as a programmer, a technical person, and I'm on a journey of learning to live more slowly. I hope this little corner of the internet can make the point where we touch a little bigger.",
+  "home.shortcut.mind.title": "What do you want, after all?",
   "home.shortcut.mind.text":
-    "Only a still mind gives rise to wisdom; wherever you set your mind, that is where your life will be.",
-  "home.shortcut.do.title": "Wisdom is the most precious thing",
-  "home.shortcut.do.text":
-    "There is a kind of person who is always at peace first, and works out what to do later.",
-  "home.shortcut.people.title": "Humans are a species that lives in herds",
-  "home.shortcut.people.text":
-    "Our willpower will never win against our environment.",
+    "Wherever you set your mind, that is where your life will be.",
+  "home.shortcut.do.title": "It's all just thoughts",
+  "home.shortcut.do.text": "How do you stop the endless streams of thought?",
+  "home.shortcut.body.title": "The human body",
+  "home.shortcut.body.text":
+    "A small universe - complete and astonishingly intricate.",
   "home.divider.text":
     "If there is a day when you haven't found the meaning of life, that is the day you don't yet understand yourself enough.",
   "home.divider.cta": "Read more",
@@ -199,7 +197,7 @@ export const pages = {
 export type PageKey = keyof typeof pages;
 
 // The URL segment between a topic and its series, per language ('Chủ đề' / 'Topics'):
-// '/vi/suc-khoe/chu-de/an-ngu-tho/' and '/en/health/topics/eat-sleep-breathe/' are one page.
+// '/vi/suc-khoe/chu-de/y-hoc-dong-tay/' and '/en/health/topics/eastern-and-western-medicine/' are one page.
 // The route folder in src/pages/<lang>/[topic]/ must carry the same name.
 export const seriesSegment = {
   vi: "chu-de",

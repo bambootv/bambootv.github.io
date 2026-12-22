@@ -27,7 +27,6 @@ export const shorts: ShortSource[] = [
 		titleEn: '5 steps to build critical thinking so you aren\'t led by the nose online',
 		channel: '1 Phút Thông Thái',
 		topic: 'tri-tue',
-		series: 'tu-duy-ro-rang',
 	},
 	{
 		url: 'https://www.youtube.com/shorts/ggr6zlonOrg',
@@ -45,7 +44,6 @@ export const shorts: ShortSource[] = [
 		titleEn: 'Meditating right in your housework | Mindfulness every day',
 		channel: 'Chùa Thuỷ Long',
 		topic: 'tam-thuc',
-		series: 'tu-duong-moi-ngay',
 	},
 	{
 		url: 'https://www.youtube.com/shorts/VgvwUwBm4fk',
@@ -69,7 +67,7 @@ export const shorts: ShortSource[] = [
 		titleEn: '4-7-8 breathing exercise | Helps you relax the mind, ease anxiety and fall asleep more easily',
 		channel: 'Hoàng Uyên Yoga',
 		topic: 'suc-khoe',
-		series: 'an-ngu-tho',
+		series: 'y-hoc-dong-tay',
 	},
 	{
 		url: 'https://www.youtube.com/shorts/M55x6PzSSsk',
@@ -94,7 +92,6 @@ export const shorts: ShortSource[] = [
 		titleEn: 'Time management: pick 3 main tasks each day',
 		channel: 'A Little Daily',
 		topic: 'cong-viec',
-		series: 'lam-viec-hieu-qua',
 	},
 
 	// Kết nối
@@ -104,7 +101,6 @@ export const shorts: ShortSource[] = [
 		titleEn: 'Strategies for improving listening skills in communication',
 		channel: 'Phạm Tiến Dũng',
 		topic: 'ket-noi',
-		series: 'ky-nang-giao-tiep',
 	},
 	{
 		url: 'https://www.youtube.com/shorts/_q6BR6liW0k',
@@ -119,7 +115,6 @@ export const shorts: ShortSource[] = [
 		titleEn: '5 things parents unintentionally do that hurt their children most',
 		channel: "I'm not tired",
 		topic: 'ket-noi',
-		series: 'gia-dinh-va-ban-be',
 	},
 
 	// Tài chính

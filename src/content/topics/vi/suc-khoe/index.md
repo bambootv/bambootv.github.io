@@ -1,8 +1,8 @@
 ---
-title: 'Sức khoẻ'
-description: 'Ăn, ngủ, thở, vận động: chăm ngôi nhà mình ở suốt đời.'
-cover: '../../../../assets/featured-pic-1.jpeg'
+title: "Sức khoẻ"
+description: "Tạo hoá ban cho ta một cỗ máy - nơi mọi bộ phận đều vận hành đồng bộ và tương ứng kỳ lạ với quy luật của tự nhiên."
+cover: "../../../../assets/featured-pic-1.jpeg"
 order: 3
 ---
 
-Thân khoẻ thì tâm dễ yên. Chủ đề này ghi lại cách mình chăm cơ thể, từ hơi thở, giấc ngủ cho tới chuyến đạp xe xuyên Việt.
+Hãy chăm sóc cơ thể mình, đó là nơi duy nhất bạn phải sống suốt cuộc đời.
