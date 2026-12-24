@@ -84,7 +84,7 @@ export const shorts: ShortSource[] = [
 		titleEn: 'Has web development had its day?',
 		channel: 'Dũng Lại Lập Trình',
 		topic: 'cong-viec',
-		series: 'lap-trinh-web-fullstack',
+		series: 'lap-trinh-web',
 	},
 	{
 		url: 'https://www.youtube.com/shorts/QkAaYxWEo3c',

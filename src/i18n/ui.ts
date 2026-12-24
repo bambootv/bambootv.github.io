@@ -16,19 +16,19 @@ const vi = {
   "home.hero.title":
     "Hôm nay là ngày bạn trẻ nhất trong suốt phần đời còn lại!",
   "home.hero.scroll": "Cuộn xuống",
-  "home.intro.title": "Xin chào, bạn có thể gọi mình là Tre.",
+  "home.intro.title": "Xin chào, bạn có thể gọi mình với tên Tre.",
   "home.intro.text":
     "Mình làm công việc của một lập trình viên - dân kỹ thuật và đang trên hành trình tập sống chậm lại. Hi vọng góc nhỏ trên internet này có thể làm điểm chạm giữa chúng ta lớn hơn.",
-  "home.shortcut.mind.title": "Rốt cuộc thì bạn muốn gì?",
+  "home.shortcut.mind.title": "Tâm là tất cả",
   "home.shortcut.mind.text": "Tâm bạn đặt ở đâu thì cuộc đời bạn sẽ ở đó.",
   "home.shortcut.do.title": "Tất cả chỉ là ý nghĩ",
   "home.shortcut.do.text":
     "Làm sao để dừng được những luồng suy nghĩ không hồi kết.",
-  "home.shortcut.body.title": "Cơ thể người",
+  "home.shortcut.body.title": "Cơ thể mình",
   "home.shortcut.body.text":
-    "Một tiểu vũ trụ - hoàn chỉnh và tinh vi đến kinh ngạc.",
+    "Hãy chăm sóc nó, vì đó là nơi duy nhất bạn phải sống suốt cuộc đời.",
   "home.divider.text":
-    "Nếu có ngày bạn chưa tìm thấy được ý nghĩa của cuộc sống, đó là ngày bạn chưa đủ hiểu mình.",
+    "Nếu có ngày bạn cảm thấy mất phương hướng, đó là do bạn chưa đủ hiểu mình.",
   "home.divider.cta": "Đọc thêm",
   "home.latest.title": "Mới trên blog",
   "home.latest.lead": "Những bài viết gần đây nhất.",
@@ -89,19 +89,19 @@ const en: Record<keyof typeof vi, string> = {
   "home.hero.title":
     "Today is the youngest you will be in all the rest of your life!",
   "home.hero.scroll": "Scroll down",
-  "home.intro.title": "Hello, you can call me Tre (\"bamboo\" in Vietnamese).",
+  "home.intro.title": "Hello, you can call me Bamboo.",
   "home.intro.text":
-    "I work as a programmer, a technical person, and I'm on a journey of learning to live more slowly. I hope this little corner of the internet can make the point where we touch a little bigger.",
-  "home.shortcut.mind.title": "What do you want, after all?",
+    "I work as a programmer, a technical person, and I'm on a journey of learning to live more slowly. I hope this little corner of the internet can make the point where we meet a bit bigger.",
+  "home.shortcut.mind.title": "The mind is everything",
   "home.shortcut.mind.text":
     "Wherever you set your mind, that is where your life will be.",
   "home.shortcut.do.title": "It's all just thoughts",
-  "home.shortcut.do.text": "How do you stop the endless streams of thought?",
-  "home.shortcut.body.title": "The human body",
+  "home.shortcut.do.text": "How to stop the endless streams of thought.",
+  "home.shortcut.body.title": "Your own body",
   "home.shortcut.body.text":
-    "A small universe - complete and astonishingly intricate.",
+    "Take care of it, because it is the only place you have to live in all your life.",
   "home.divider.text":
-    "If there is a day when you haven't found the meaning of life, that is the day you don't yet understand yourself enough.",
+    "If there is a day you feel you have lost your way, it is because you don't yet understand yourself well enough.",
   "home.divider.cta": "Read more",
   "home.latest.title": "New on the blog",
   "home.latest.lead": "The most recent posts.",
