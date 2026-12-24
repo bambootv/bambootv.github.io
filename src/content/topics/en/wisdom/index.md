@@ -1,6 +1,6 @@
 ---
 title: 'Wisdom'
-description: 'With less noise in your head, you see yourself, see others and learn new things more clearly.'
+description: 'With less noise in your head, everything becomes clearer too.'
 cover: '../../../../assets/blog-post-1.jpeg'
 order: 2
 vi: tri-tue

@@ -2,7 +2,7 @@
 title: 'Cycling across Vietnam'
 description: 'A journal of cycling from Hà Nội to Sài Gòn, one post per stage.'
 cover: '../../../../../assets/featured-pic-1.jpeg'
-order: 2
+order: 3
 vi: dap-xe-xuyen-viet
 ---
 

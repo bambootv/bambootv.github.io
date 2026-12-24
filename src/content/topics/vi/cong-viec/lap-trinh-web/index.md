@@ -1,5 +1,5 @@
 ---
-title: 'Lập trình web fullstack'
+title: 'Lập trình web'
 description: 'Từ trang HTML đầu tiên đến một ứng dụng chạy thật trên mạng, ghi theo đúng thứ tự mình học.'
 cover: '../../../../../assets/blog-post-1.jpeg'
 order: 1
