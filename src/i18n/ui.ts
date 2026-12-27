@@ -13,8 +13,7 @@ export const locales = Object.keys(languages) as Lang[];
 const vi = {
   "site.description":
     "Blog của Bamboo về làm việc, tu dưỡng tâm thức và kết nối với mọi người: lập trình web, đạp xe xuyên Việt, sách hay và những thói quen nhỏ.",
-  "home.hero.title":
-    "Hôm nay là ngày bạn trẻ nhất trong suốt phần đời còn lại!",
+  "home.hero.title": "Đôi mắt - cửa sổ của tâm hồn!",
   "home.hero.scroll": "Cuộn xuống",
   "home.intro.title": "Xin chào, bạn có thể gọi mình với tên Tre.",
   "home.intro.text":
@@ -28,7 +27,7 @@ const vi = {
   "home.shortcut.body.text":
     "Hãy chăm sóc nó, vì đó là nơi duy nhất bạn phải sống suốt cuộc đời.",
   "home.divider.text":
-    "Nếu có ngày bạn cảm thấy mất phương hướng, đó là do bạn chưa đủ hiểu mình.",
+    "Nếu có ngày bạn cảm thấy mất phương hướng, có thể do bạn chưa đủ hiểu mình.",
   "home.divider.cta": "Đọc thêm",
   "home.latest.title": "Mới trên blog",
   "home.latest.lead": "Những bài viết gần đây nhất.",
@@ -86,8 +85,7 @@ const vi = {
 const en: Record<keyof typeof vi, string> = {
   "site.description":
     "Bamboo's blog about working, cultivating the mind and connecting with people: web development, cycling across Vietnam, good books and small habits.",
-  "home.hero.title":
-    "Today is the youngest you will be in all the rest of your life!",
+  "home.hero.title": "The eyes—windows to the soul!",
   "home.hero.scroll": "Scroll down",
   "home.intro.title": "Hello, you can call me Bamboo.",
   "home.intro.text":

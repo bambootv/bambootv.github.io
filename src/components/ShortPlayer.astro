@@ -2,9 +2,11 @@
 import { getLang, useTranslations } from '../i18n/ui';
 import type { Short } from '../lib/shorts';
 
-// The viewer at /random/<id>/, laid out like YouTube Shorts: one YouTube player that steps through
-// all shorts in random order. Nothing is laid over the player (YouTube's embed rules), so swipes
-// and the mouse wheel only work around it. Without JavaScript the page still shows its own video.
+// The viewer at /vi/video-ngan/<id>/, laid out like YouTube Shorts: one YouTube player that steps
+// through all shorts in random order. The column slides like YouTube's: during a swipe the next (or
+// previous) short, shown by its thumbnail, comes in under the finger. Nothing is laid over the
+// player (YouTube's embed rules), so swipes and the mouse wheel only work around it. Without
+// JavaScript the page still shows its own video.
 interface Props {
 	shorts: Short[];
 	current: Short;
@@ -17,37 +19,6 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 ---
 
 <main class="short-viewer">
-	<div class="short-info">
-		<div class="short-channel">
-			<span id="short-avatar" class="short-avatar" aria-hidden="true">{[...current.channel][0]}</span>
-			<a id="short-source" href={current.source} target="_blank" rel="noopener" title={t('short.source')}>{current.channel}</a>
-		</div>
-		<h1 id="short-title" class="h6" aria-live="polite">{current.title}</h1>
-		<a id="short-place" class="short-place" href={current.place.url}>
-			<i class="fa fa-play"></i> <span>{current.place.title}</span>
-		</a>
-	</div>
-
-	<div class="short-stage">
-		<div class="short-frame">
-			<iframe
-				id="short-iframe"
-				src={embed}
-				title={current.title}
-				allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-				referrerpolicy="strict-origin-when-cross-origin"></iframe>
-		</div>
-	</div>
-
-	<div class="short-actions">
-		<button type="button" id="short-sound" data-mute={t('short.mute')} data-unmute={t('short.unmute')}>
-			<i class="fa fa-volume-up"></i><span>{t('short.mute')}</span>
-		</button>
-		<button type="button" id="short-share" data-share={t('short.share')} data-copied={t('short.copied')}>
-			<i class="fa fa-share"></i><span aria-live="polite">{t('short.share')}</span>
-		</button>
-	</div>
-
 	<div class="short-steps">
 		<button type="button" id="short-prev" aria-label={t('short.prev')} title={t('short.prev')} disabled>
 			<i class="fa fa-arrow-up"></i>
@@ -55,6 +26,42 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 		<button type="button" id="short-next" aria-label={t('short.next')} title={t('short.next')}>
 			<i class="fa fa-arrow-down"></i>
 		</button>
+	</div>
+
+	<div class="short-track">
+		<section class="short-slide">
+			<div class="short-info">
+				<div class="short-channel">
+					<span id="short-avatar" class="short-avatar" aria-hidden="true">{[...current.channel][0]}</span>
+					<a id="short-source" href={current.source} target="_blank" rel="noopener" title={t('short.source')}>{current.channel}</a>
+				</div>
+				<h1 id="short-title" class="h6" aria-live="polite">{current.title}</h1>
+				<a id="short-place" class="short-place" href={current.place.url}>
+					<i class="fa fa-play"></i> <span>{current.place.title}</span>
+				</a>
+			</div>
+
+			<div class="short-stage">
+				<div class="short-frame">
+					<img class="short-poster" src={`https://i.ytimg.com/vi/${current.id}/oardefault.jpg`} alt="" />
+					<iframe
+						id="short-iframe"
+						src={embed}
+						title={current.title}
+						allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+						referrerpolicy="strict-origin-when-cross-origin"></iframe>
+				</div>
+			</div>
+
+			<div class="short-actions">
+				<button type="button" id="short-sound" data-mute={t('short.mute')} data-unmute={t('short.unmute')}>
+					<i class="fa fa-volume-up"></i><span>{t('short.mute')}</span>
+				</button>
+				<button type="button" id="short-share" data-share={t('short.share')} data-copied={t('short.copied')}>
+					<i class="fa fa-share"></i><span aria-live="polite">{t('short.share')}</span>
+				</button>
+			</div>
+		</section>
 	</div>
 </main>
 
@@ -77,15 +84,9 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 
 <style>
 	.short-viewer {
-		display: grid;
-		/* The stage takes the height; the side columns share the rest of the width */
-		grid-template-rows: minmax(0, 1fr);
-		grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+		position: relative;
 		flex: 1;
-		column-gap: 14px;
 		min-height: 0;
-		/* Lined up with the header's container; the margins still take swipes and the wheel */
-		padding: 20px max(15px, calc((100% - 1110px) / 2));
 		overflow: hidden;
 		color: #222;
 		/* Swipes here change video instead of scrolling or pulling to refresh */
@@ -97,12 +98,39 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 		color: inherit;
 	}
 
+	/* The slides move together; the track itself lets clicks through to the buttons beneath it */
+	.short-track {
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		pointer-events: none;
+		will-change: transform;
+	}
+
+	/* One short. The script adds the previous and the next one above and below it. */
+	.short-slide {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		/* The stage takes the height; the side columns share the rest of the width */
+		grid-template-rows: minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+		column-gap: 14px;
+		/* Lined up with the header's container; the margins still take swipes and the wheel */
+		padding: 20px max(15px, calc((100% - 1110px) / 2));
+	}
+
+	.short-slide > * {
+		pointer-events: auto;
+	}
+
 	.short-stage {
 		height: 100%;
 		aspect-ratio: 9 / 16;
 	}
 
 	.short-frame {
+		position: relative;
 		width: 100%;
 		height: 100%;
 		overflow: hidden;
@@ -110,11 +138,28 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 		background: #000;
 	}
 
+	/* The thumbnail under the player: what the neighbouring slides show, and what the player's
+	   slide shows while the next video loads */
+	.short-poster {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
 	.short-frame iframe {
+		position: relative;
 		display: block;
 		width: 100%;
 		height: 100%;
 		border: 0;
+		transition: opacity 0.2s;
+	}
+
+	.short-frame iframe.loading {
+		visibility: hidden;
+		opacity: 0;
 	}
 
 	.short-info {
@@ -219,12 +264,15 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 		color: #fff;
 	}
 
+	/* Fixed at the right, beneath the sliding track */
 	.short-steps {
+		position: absolute;
+		top: 50%;
+		right: max(15px, calc((100% - 1110px) / 2));
 		display: flex;
 		flex-direction: column;
-		align-self: center;
-		justify-self: end;
 		gap: 14px;
+		transform: translateY(-50%);
 	}
 
 	.short-steps button {
@@ -238,9 +286,10 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 
 	/* Phones and narrow windows: the player, then the text, then one row of buttons */
 	@media (max-width: 991px), (max-aspect-ratio: 11/10) {
-		.short-viewer {
+		.short-slide {
 			grid-template-rows: minmax(0, 1fr) auto auto;
-			grid-template-columns: minmax(0, 1fr) auto;
+			/* The second column keeps room for the previous/next buttons */
+			grid-template-columns: minmax(0, 1fr) 92px;
 			row-gap: 10px;
 			padding: 10px 12px;
 		}
@@ -269,6 +318,7 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 
 		.short-actions {
 			grid-row: 3;
+			grid-column: 1;
 			flex-direction: row;
 			gap: 2px;
 			width: auto;
@@ -280,10 +330,14 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 			font-size: 0.68rem;
 		}
 
+		/* Level with the row of buttons */
 		.short-steps {
-			grid-row: 3;
+			top: auto;
+			right: 12px;
+			bottom: 18px;
 			flex-direction: row;
 			gap: 8px;
+			transform: none;
 		}
 
 		.short-actions i,
@@ -313,7 +367,6 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 		getPlayerState(): number;
 		getCurrentTime(): number;
 		getDuration(): number;
-		getIframe(): HTMLIFrameElement;
 	}
 	interface PlayerOptions {
 		events: {
@@ -333,11 +386,12 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 
 	const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 	const viewer = document.querySelector<HTMLElement>('.short-viewer')!;
-	const stage = viewer.querySelector<HTMLElement>('.short-stage')!;
+	const track = viewer.querySelector<HTMLElement>('.short-track')!;
 	const prevButton = $<HTMLButtonElement>('short-prev');
 	const nextButton = $<HTMLButtonElement>('short-next');
 	const soundButton = $<HTMLButtonElement>('short-sound');
 	const shareButton = $<HTMLButtonElement>('short-share');
+	const iframe = $<HTMLIFrameElement>('short-iframe');
 
 	const { shorts, current }: { shorts: Short[]; current: string } = JSON.parse($('short-data').textContent!);
 	const first = shorts.find((short) => short.id === current)!;
@@ -354,30 +408,141 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 	// Muted by the browser's autoplay rules, not by the visitor
 	let waitingForSound = false;
 
-	function show(direction: 1 | -1) {
-		const target = index + direction;
-		if (!ready || target < 0) return;
-		if (target === queue.length) {
-			const round = shuffle(shorts);
-			// Don't play the same video twice in a row
-			if (round[0] === queue[index]) round.push(round.shift()!);
-			queue.push(...round);
-		}
-		const from = queue[index];
-		const short = queue[target];
-		index = target;
+	function growQueue() {
+		if (index + 1 < queue.length) return;
+		const round = shuffle(shorts);
+		// Don't play the same video twice in a row
+		if (round[0] === queue[index]) round.push(round.shift()!);
+		queue.push(...round);
+	}
 
-		lastTime = 0;
-		player!.loadVideoById(short.id);
-		player!.getIframe().title = short.title;
-		$('short-avatar').textContent = [...short.channel][0];
-		$('short-title').textContent = short.title;
-		$('short-source').textContent = short.channel;
-		$<HTMLAnchorElement>('short-source').href = short.source;
-		const place = $<HTMLAnchorElement>('short-place');
+	// ---- slides
+
+	// The slide with the player stays in the middle and never moves in the page, which would reload
+	// the player. After each step the slides are refilled instead: the middle one with the new short.
+	const middle = track.querySelector<HTMLElement>('.short-slide')!;
+
+	function neighbour(position: -1 | 1) {
+		const slide = middle.cloneNode(true) as HTMLElement;
+		slide.querySelector('iframe')!.remove();
+		slide.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+		slide.querySelectorAll('[aria-live]').forEach((element) => element.removeAttribute('aria-live'));
+		slide.inert = true;
+		slide.setAttribute('aria-hidden', 'true');
+		slide.style.transform = `translateY(${position * 100}%)`;
+		track.append(slide);
+		return slide;
+	}
+	const before = neighbour(-1);
+	const after = neighbour(1);
+
+	// Some videos have no portrait thumbnail: YouTube then sends a grey 120×90 image, replaced by the
+	// landscape one, whose middle is the video
+	function checkPoster(poster: HTMLImageElement) {
+		if (poster.complete && poster.naturalWidth === 120 && poster.src.endsWith('/oardefault.jpg')) {
+			poster.src = poster.src.replace('/oardefault.jpg', '/hqdefault.jpg');
+		}
+	}
+	track.querySelectorAll<HTMLImageElement>('.short-poster').forEach((poster) => {
+		poster.addEventListener('load', () => checkPoster(poster));
+		checkPoster(poster);
+	});
+
+	function fill(slide: HTMLElement, short: Short | undefined) {
+		slide.style.visibility = short ? '' : 'hidden';
+		if (!short) return;
+		const q = (selector: string) => slide.querySelector<HTMLElement>(selector)!;
+		q('.short-avatar').textContent = [...short.channel][0];
+		q('h1').textContent = short.title;
+		const source = q('.short-channel a') as HTMLAnchorElement;
+		source.textContent = short.channel;
+		source.href = short.source;
+		const place = q('.short-place') as HTMLAnchorElement;
 		place.querySelector('span')!.textContent = short.place.title;
 		place.href = short.place.url;
+		const poster = q('.short-poster') as HTMLImageElement;
+		const src = `https://i.ytimg.com/vi/${short.id}/oardefault.jpg`;
+		if (!poster.src.startsWith(src.replace('oardefault.jpg', ''))) poster.src = src;
+	}
+
+	function fillAll() {
+		growQueue();
+		fill(before, queue[index - 1]);
+		fill(middle, queue[index]);
+		fill(after, queue[index + 1]);
 		prevButton.disabled = index === 0;
+	}
+	fillAll();
+
+	// ---- motion
+
+	// How far the track is moved, in pixels: negative towards the next short
+	let offset = 0;
+	// A step is being animated: other input waits
+	let busy = false;
+	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+	function move(to: number, animate = false) {
+		offset = to;
+		track.style.transition = animate ? 'transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94)' : 'none';
+		track.style.transform = to ? `translateY(${to}px)` : '';
+	}
+
+	function glide(to: number) {
+		return new Promise<void>((resolve) => {
+			if (to === offset || reducedMotion.matches) {
+				move(to);
+				return resolve();
+			}
+			const done = () => {
+				clearTimeout(timer);
+				track.removeEventListener('transitionend', onEnd);
+				resolve();
+			};
+			const onEnd = (event: TransitionEvent) => {
+				if (event.target === track) done();
+			};
+			const timer = setTimeout(done, 700);
+			track.addEventListener('transitionend', onEnd);
+			move(to, true);
+		});
+	}
+
+	// Pulling past the first short only stretches a little
+	const resist = (distance: number) => (index === 0 && distance > 0 ? distance * 0.3 : distance);
+
+	async function step(direction: 1 | -1) {
+		if (!ready || busy) return;
+		if (index + direction < 0) return void spring();
+		busy = true;
+		await glide(-direction * viewer.clientHeight);
+		show(direction);
+		// Same frame as the refill, so the jump back can't be seen
+		move(0);
+		busy = false;
+	}
+
+	async function spring() {
+		if (busy || !offset) return;
+		busy = true;
+		await glide(0);
+		busy = false;
+	}
+
+	// Moves to the short `direction` steps away; the track is already showing it
+	function show(direction: 1 | -1) {
+		const from = queue[index];
+		index += direction;
+		const short = queue[index];
+		fillAll();
+
+		lastTime = 0;
+		// Until the new video plays, its thumbnail shows through the hidden player
+		iframe.classList.add('loading');
+		loadingSince = Date.now();
+		sawLoading = false;
+		player!.loadVideoById(short.id);
+		iframe.title = short.title;
 
 		// One history entry for the whole session, so Back returns to the grid
 		history.replaceState(history.state, '', short.url);
@@ -385,16 +550,14 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 		document.querySelectorAll<HTMLAnchorElement>('.langs a').forEach((link) => {
 			link.href = link.href.replace(`/${from.id}/`, `/${short.id}/`);
 		});
+	}
 
-		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			stage.animate(
-				[
-					{ transform: `translateY(${direction * 60}px)`, opacity: 0.3 },
-					{ transform: 'none', opacity: 1 },
-				],
-				{ duration: 250, easing: 'ease-out' },
-			);
-		}
+	// The player is shown again once the new video plays, or after a while whatever happens (a
+	// browser that blocks autoplay needs YouTube's play button)
+	let loadingSince = 0;
+	let sawLoading = false;
+	function reveal() {
+		iframe.classList.remove('loading');
 	}
 
 	// ---- sound
@@ -455,43 +618,96 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 
 	// ---- previous and next
 
-	prevButton.addEventListener('click', () => show(-1));
-	nextButton.addEventListener('click', () => show(1));
+	prevButton.addEventListener('click', () => step(-1));
+	nextButton.addEventListener('click', () => step(1));
 
 	document.addEventListener('keydown', (event) => {
 		if (event.target instanceof Element && event.target.closest('input, textarea, select')) return;
 		if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
 		event.preventDefault();
-		show(event.key === 'ArrowDown' ? 1 : -1);
+		step(event.key === 'ArrowDown' ? 1 : -1);
 	});
 
-	// One step per wheel gesture: a trackpad keeps sending events, so wait for a pause in between
-	let lastWheel = 0;
+	// A trackpad drags the track along; a mouse wheel notch steps at once. After a step the rest of
+	// the gesture (a trackpad keeps sending events) is ignored until a pause.
+	let wheelDistance = 0;
+	let wheelLocked = false;
+	let wheelPause: ReturnType<typeof setTimeout> | undefined;
 	viewer.addEventListener(
 		'wheel',
 		(event) => {
 			// Ctrl + wheel is the browser's zoom
-			if (event.ctrlKey || Math.abs(event.deltaY) < 4) return;
+			if (event.ctrlKey) return;
 			event.preventDefault();
-			const pause = event.timeStamp - lastWheel;
-			lastWheel = event.timeStamp;
-			if (pause > 200) show(event.deltaY > 0 ? 1 : -1);
+			clearTimeout(wheelPause);
+			wheelPause = setTimeout(() => {
+				wheelLocked = false;
+				wheelDistance = 0;
+				spring();
+			}, 200);
+			if (busy || !ready) wheelLocked = true;
+			if (wheelLocked) return;
+
+			const height = viewer.clientHeight;
+			const delta = event.deltaY * (event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? height : 1);
+			if (Math.abs(delta) >= 50 && !wheelDistance) {
+				wheelLocked = true;
+				return void step(delta > 0 ? 1 : -1);
+			}
+			wheelDistance -= delta;
+			move(resist(wheelDistance));
+			if (Math.abs(offset) > Math.min(height * 0.25, 200)) {
+				wheelLocked = true;
+				wheelDistance = 0;
+				step(offset < 0 ? 1 : -1);
+			}
 		},
 		{ passive: false },
 	);
 
-	let touch: Touch | undefined;
-	viewer.addEventListener('touchstart', (event) => {
-		touch = event.touches.length === 1 ? event.touches[0] : undefined;
-	}, { passive: true });
-	viewer.addEventListener('touchend', (event) => {
-		if (!touch) return;
-		const end = event.changedTouches[0];
-		const x = end.clientX - touch.clientX;
-		const y = end.clientY - touch.clientY;
-		touch = undefined;
-		if (Math.abs(y) > 50 && Math.abs(y) > Math.abs(x)) show(y < 0 ? 1 : -1);
-	});
+	// A finger drags the track; a long enough drag or a flick steps, anything else springs back
+	let drag: { x: number; y: number; vertical?: boolean; lastY: number; lastTime: number; speed: number } | undefined;
+	viewer.addEventListener(
+		'touchstart',
+		(event) => {
+			const touch = event.touches[0];
+			drag = event.touches.length === 1 && !busy && ready
+				? { x: touch.clientX, y: touch.clientY, lastY: touch.clientY, lastTime: event.timeStamp, speed: 0 }
+				: undefined;
+		},
+		{ passive: true },
+	);
+	viewer.addEventListener(
+		'touchmove',
+		(event) => {
+			if (!drag || busy) return;
+			const touch = event.touches[0];
+			const x = touch.clientX - drag.x;
+			const y = touch.clientY - drag.y;
+			if (drag.vertical === undefined) {
+				if (Math.abs(x) + Math.abs(y) < 8) return;
+				drag.vertical = Math.abs(y) > Math.abs(x);
+			}
+			if (!drag.vertical) return;
+			const elapsed = event.timeStamp - drag.lastTime;
+			if (elapsed > 0) drag.speed = (touch.clientY - drag.lastY) / elapsed;
+			drag.lastY = touch.clientY;
+			drag.lastTime = event.timeStamp;
+			move(resist(y));
+		},
+		{ passive: true },
+	);
+	const endDrag = () => {
+		const ended = drag;
+		drag = undefined;
+		if (!ended?.vertical || busy) return;
+		const far = Math.abs(offset) > viewer.clientHeight * 0.3;
+		const flick = Math.abs(ended.speed) > 0.6 && Math.sign(ended.speed) === Math.sign(offset);
+		if (offset && (far || flick)) step(offset < 0 ? 1 : -1);
+		else spring();
+	};
+	viewer.addEventListener('touchend', endDrag);
+	viewer.addEventListener('touchcancel', endDrag);
 
 	// ---- player
 
@@ -506,7 +722,8 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 		const duration = player!.getDuration() ?? 0;
 		const looped = duration > 3 && lastTime > duration - 1.5 && time < 1.5;
 		lastTime = time;
-		if (looped) show(1);
+		if (iframe.classList.contains('loading') && Date.now() - loadingSince > 2500) reveal();
+		if (looped) step(1);
 	}
 
 	function attach() {
@@ -523,13 +740,18 @@ const data = JSON.stringify({ shorts, current: current.id }).replaceAll('<', '\\
 					}, 2500);
 				},
 				onStateChange: ({ data }) => {
+					// A new video first reports itself unstarted or buffering: a PLAYING before that is
+					// still the old one
+					if (data !== PLAYING) sawLoading = true;
+					else if (sawLoading) reveal();
 					if (data === PLAYING) failures = 0;
-					if (data === ENDED) show(1);
+					if (data === ENDED) step(1);
 				},
 				// Deleted, private, or embedding not allowed
 				onError: () => {
+					reveal();
 					failures += 1;
-					if (failures < shorts.length) show(1);
+					if (failures < shorts.length) step(1);
 				},
 				onAutoplayBlocked: playMuted,
 			},
